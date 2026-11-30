@@ -11,7 +11,7 @@ FORCE="${FORCE:-0}"
 RETRIES="${RETRIES:-1}"
 
 if [[ -z "$VIEW" ]]; then
-  echo "Usage: VIEW=<anthropic-on|openai-on|anthropic-off|openai-off|gemini-on|gemini-off|perplexity-on> MONTH=2026-08 FORCE=1 $0" >&2
+  echo "Usage: VIEW=<anthropic-on|openai-on|anthropic-off|openai-off|gemini-on|gemini-off|perplexity-on|deepseek-on|deepseek-off> MONTH=2026-08 FORCE=1 $0" >&2
   exit 2
 fi
 
@@ -60,9 +60,21 @@ case "$VIEW" in
     WEB_SEARCH="on"
     EXPECTED_MODEL="sonar"
     ;;
+  deepseek-on)
+    DATA_DIR="geo-benchmark-websearch-on"
+    PROVIDERS="deepseek"
+    WEB_SEARCH="on"
+    EXPECTED_MODEL="deepseek-flash"
+    ;;
+  deepseek-off)
+    DATA_DIR="geo-benchmark-deepseek"
+    PROVIDERS="deepseek"
+    WEB_SEARCH="off"
+    EXPECTED_MODEL="deepseek-flash"
+    ;;
   *)
     echo "Unknown VIEW: $VIEW" >&2
-    echo "Valid views: anthropic-on, openai-on, anthropic-off, openai-off, gemini-on, gemini-off, perplexity-on" >&2
+    echo "Valid views: anthropic-on, openai-on, anthropic-off, openai-off, gemini-on, gemini-off, perplexity-on, deepseek-on, deepseek-off" >&2
     exit 2
     ;;
 esac

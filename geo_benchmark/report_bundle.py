@@ -9,7 +9,7 @@ from pathlib import Path
 
 DEFAULT_RUN_DIRS = (
     "geo-benchmark", "geo-benchmark-openai", "geo-benchmark-gemini",
-    "geo-benchmark-websearch-on",
+    "geo-benchmark-websearch-on", "geo-benchmark-deepseek",
 )
 REQUIRED_PROVIDERS = {"openai", "anthropic", "gemini"}
 

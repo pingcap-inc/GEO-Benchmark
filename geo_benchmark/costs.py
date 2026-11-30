@@ -7,7 +7,7 @@ from .io_utils import estimate_tokens
 from .providers import SYSTEM_PROMPT
 
 
-WEB_SEARCH_OPTIONAL_PROVIDERS = {"openai", "anthropic", "gemini"}
+WEB_SEARCH_OPTIONAL_PROVIDERS = {"openai", "anthropic", "gemini", "deepseek"}
 
 
 def estimate_planned_cost(

@@ -51,6 +51,16 @@ DEFAULT_MODELS = {
         "env_var": "PERPLEXITY_API_KEY",
         "search_context_size": "low",
     },
+    "deepseek": {
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "temperature": None,
+        "thinking": "disabled",
+        "max_output_tokens": 1600,
+        "assumed_output_tokens": 1600,
+        "searches_per_answer": 1.0,
+        "env_var": "DEEPSEEK_API_KEY",
+    },
 }
 
 
@@ -121,6 +131,23 @@ DEFAULT_PRICING = {
             "output_per_1m": 15.00,
             "request_fee": 0.006,
             "source": "https://docs.perplexity.ai/docs/getting-started/pricing",
+        },
+        "deepseek-flash": {
+            # Peak rates (off-peak is half). Since 2026-11-18 server-side web
+            # search is not billed per call; returned results are billed as
+            # input tokens, which the usage counts already include.
+            "input_per_1m": 0.30,
+            "output_per_1m": 1.20,
+            "request_fee": 0.0,
+            "web_search_fee": 0.0,
+            "source": "https://api-docs.deepseek.com/quick_start/pricing",
+        },
+        "deepseek-v4-pro": {
+            "input_per_1m": 1.32,
+            "output_per_1m": 3.96,
+            "request_fee": 0.0,
+            "web_search_fee": 0.0,
+            "source": "https://api-docs.deepseek.com/quick_start/pricing",
         },
         "mock-geo-buyer-v1": {
             "input_per_1m": 0.0,

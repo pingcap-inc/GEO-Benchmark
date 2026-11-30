@@ -289,11 +289,23 @@ class PerplexityProvider(OpenAIProvider):
 
 class AnthropicProvider(BaseProvider):
     endpoint = "https://api.anthropic.com/v1/messages"
+    default_env_var = "ANTHROPIC_API_KEY"
+    label = "Anthropic"
+
+    def _auth_headers(self, api_key: str) -> dict[str, str]:
+        return {"x-api-key": api_key, "anthropic-version": "2023-06-01"}
+
+    def _extra_payload(self) -> dict[str, Any]:
+        return {}
+
+    def _result_model(self, data: dict[str, Any]) -> tuple[str, str | None]:
+        return data.get("model", self.model), None
 
     def generate(self, prompt: dict[str, Any], run_index: int) -> ProviderResult:
-        api_key = os.getenv(self.config.get("env_var") or "ANTHROPIC_API_KEY")
+        env_var = self.config.get("env_var") or self.default_env_var
+        api_key = os.getenv(env_var)
         if not api_key:
-            raise ProviderError("Missing ANTHROPIC_API_KEY")
+            raise ProviderError(f"Missing {env_var}")
         payload: dict[str, Any] = {
             "model": self.model,
             # Existing data directories may still contain the former 700-token
@@ -315,14 +327,9 @@ class AnthropicProvider(BaseProvider):
                     "max_uses": int(self.config.get("web_search_max_tool_calls", 5)),
                 }
             ]
-        data = _post_json(
-            self.endpoint,
-            payload,
-            {
-                "x-api-key": api_key,
-                "anthropic-version": "2023-06-01",
-            },
-        )
+        payload.update(self._extra_payload())
+        data = _post_json(self.endpoint, payload, self._auth_headers(api_key))
+        model_name, model_version = self._result_model(data)
         blocks = data.get("content", [])
         answer = "\n".join(block.get("text", "") for block in blocks if block.get("type") == "text")
         usage = data.get("usage", {})
@@ -334,7 +341,8 @@ class AnthropicProvider(BaseProvider):
             citations=extract_urls_from_value(data),
             input_tokens=usage.get("input_tokens", estimate_tokens(self._input_text(prompt))),
             output_tokens=usage.get("output_tokens", estimate_tokens(answer)),
-            model_name=data.get("model", self.model),
+            model_name=model_name,
+            model_version=model_version,
             web_search_requests=web_search_requests,
             fan_out_queries=fan_out_queries,
             fan_out_status=fan_out_status(
@@ -347,12 +355,39 @@ class AnthropicProvider(BaseProvider):
         )
         if stop_reason == "max_tokens":
             raise ProviderError(
-                "Anthropic response incomplete: stop_reason=max_tokens",
+                f"{self.label} response incomplete: stop_reason=max_tokens",
                 retryable=True,
                 stop_reason=stop_reason,
                 partial_result=result,
             )
         return result
+
+
+class DeepSeekProvider(AnthropicProvider):
+    """DeepSeek through its Anthropic-compatible Messages endpoint.
+
+    That endpoint accepts the same web_search_20250305 server tool and returns
+    server_tool_use / web_search_tool_result blocks, so citation, search-count
+    and fan-out extraction are shared with AnthropicProvider.
+    """
+
+    endpoint = "https://api.deepseek.com/anthropic/v1/messages"
+    default_env_var = "DEEPSEEK_API_KEY"
+    label = "DeepSeek"
+
+    def _auth_headers(self, api_key: str) -> dict[str, str]:
+        return {"x-api-key": api_key}
+
+    def _extra_payload(self) -> dict[str, Any]:
+        # Thinking is on by default at DeepSeek. Default to off: it matches the
+        # consumer app's default (DeepThink toggled off), keeps temperature
+        # effective, and avoids paying for reasoning tokens.
+        return {"thinking": {"type": self.config.get("thinking", "disabled")}}
+
+    def _result_model(self, data: dict[str, Any]) -> tuple[str, str | None]:
+        # Record the requested alias so canonical audits stay stable; keep the
+        # served model id (DeepSeek rolls aliases to new versions) separately.
+        return self.model, data.get("model")
 
 
 class GeminiProvider(BaseProvider):
@@ -411,6 +446,8 @@ def provider_for(name: str, config: dict[str, Any]) -> BaseProvider:
         return GeminiProvider(name, config)
     if provider == "perplexity":
         return PerplexityProvider(name, config)
+    if provider == "deepseek":
+        return DeepSeekProvider(name, config)
     raise ValueError(f"Unknown provider: {provider}")
 
 
