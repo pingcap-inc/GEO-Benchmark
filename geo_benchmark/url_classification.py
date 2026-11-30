@@ -35,6 +35,7 @@ COMPETITOR_CODE_ORGS = {
 PINGCAP_BASE_DOMAINS = {
     "pingcap.com",
     "pingcap.co.jp",
+    "pingkai.cn",
     "tidbcloud.com",
     "tidb.io",
     "tidb.net",

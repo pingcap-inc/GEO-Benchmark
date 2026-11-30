@@ -64,6 +64,11 @@ DEFAULT_TARGETS = {
         "TimescaleDB", "StarRocks", "MongoDB", "Snowflake", "Databricks",
         "MySQL", "PostgreSQL",
         "Prisma Postgres", "Vercel Drives", "Turso AgentFS", "E2B", "Daytona",
+        # APAC: China-based customers going global
+        "Cloud SQL", "Redshift", "Doris",
+        # APAC: China domestic, compared against PingkaiDB
+        "PingkaiDB", "PolarDB", "PolarDB PG", "ApsaraDB RDS", "TencentDB",
+        "Huawei Cloud RDS", "TDSQL", "TDSQL-C", "TDSQL PG", "GaussDB", "GoldenDB",
     ],
     "minimum_non_branded_prompts_per_cluster": 3,
 }
@@ -133,6 +138,7 @@ DEFAULT_SOURCE_AUTHORITY = {
         {"contains": "docs.pingcap.com", "weight": 1.0, "label": "official_docs"},
         {"contains": "pingcap.com", "weight": 1.0, "label": "official_site"},
         {"contains": "pingcap.co.jp", "weight": 1.0, "label": "official_site"},
+        {"contains": "pingkai.cn", "weight": 1.0, "label": "official_site"},
         {"contains": "tidbcloud.com", "weight": 1.0, "label": "official_site"},
         {
             "contains": "tidbcloudzerobrowser.vercel.app",
