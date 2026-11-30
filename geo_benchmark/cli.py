@@ -124,7 +124,7 @@ def main(argv: list[str] | None = None) -> int:
     research_p.add_argument("--skip-semrush", action="store_true")
 
     env_p = sub.add_parser("check-env", help="Check configured provider API keys without printing secrets.")
-    env_p.add_argument("--providers", default="openai,anthropic,gemini,perplexity")
+    env_p.add_argument("--providers", default="openai,anthropic,gemini,perplexity,deepseek")
 
     args = parser.parse_args(argv)
     root = Path(args.data_dir)
