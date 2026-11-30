@@ -200,11 +200,14 @@ VIEW=anthropic-off MONTH=2026-08 FORCE=1 ./scripts/run-canonical-provider-benchm
 VIEW=gemini-on MONTH=2026-08 FORCE=1 ./scripts/run-canonical-provider-benchmark.sh
 VIEW=gemini-off MONTH=2026-08 FORCE=1 ./scripts/run-canonical-provider-benchmark.sh
 VIEW=perplexity-on MONTH=2026-08 FORCE=1 ./scripts/run-canonical-provider-benchmark.sh
+VIEW=deepseek-on MONTH=2026-08 FORCE=1 ./scripts/run-canonical-provider-benchmark.sh
+VIEW=deepseek-off MONTH=2026-08 FORCE=1 ./scripts/run-canonical-provider-benchmark.sh
 ```
 
 This command collects raw answers, scores them, writes reports, and audits that the run has one successful answer per prompt in that month's prompt set (six scored target rows each), the expected provider/mode, and the expected model. The expected answer count is derived from the month's `prompts.json`; override it with `--expected-answers` on `audit-canonical-provider-run.py` if needed. Fallback is disabled for canonical runs.
 For OpenAI, canonical on/off runs both use the Responses API; the only intended difference is whether the web search tool is enabled.
 Gemini grounds through the `google_search` tool, so it has both `gemini-on` and `gemini-off` views; Perplexity Sonar is always web-grounded, so its only canonical view is `perplexity-on`.
+DeepSeek runs through DeepSeek's Anthropic-compatible endpoint (`DEEPSEEK_API_KEY`), with thinking mode off by default (`"thinking": "enabled"` in `models.json` turns it on). `deepseek-on` writes to `geo-benchmark-websearch-on` and `deepseek-off` to `geo-benchmark-deepseek`. Pricing also covers `deepseek-v4-pro`, so changing the model in `models.json` keeps cost estimates working.
 
 The audit step runs after local collection because raw answer files are not committed to this repository.
 

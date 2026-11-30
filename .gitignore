@@ -13,3 +13,6 @@ __pycache__/
 
 # Generated report bundles can be large and contain complete model responses.
 reports/*/*.zip
+
+# Scratch data dirs for live smoke tests; never commit their runs or reports.
+geo-benchmark-*-smoke/
