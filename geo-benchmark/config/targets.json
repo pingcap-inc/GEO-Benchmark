@@ -40,7 +40,21 @@
     "Vercel Drives",
     "Turso AgentFS",
     "E2B",
-    "Daytona"
+    "Daytona",
+    "Cloud SQL",
+    "Redshift",
+    "Doris",
+    "PingkaiDB",
+    "PolarDB",
+    "PolarDB PG",
+    "ApsaraDB RDS",
+    "TencentDB",
+    "Huawei Cloud RDS",
+    "TDSQL",
+    "TDSQL-C",
+    "TDSQL PG",
+    "GaussDB",
+    "GoldenDB"
   ],
   "minimum_non_branded_prompts_per_cluster": 3
 }

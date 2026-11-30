@@ -19,7 +19,13 @@ PRODUCT_ALIASES = {
         "tidb cloud premium", "tidb cloud dedicated", "tidb cloud filesystem",
         "tidb x", "pytidb", "tikv", "tiflash", "ticdc", "tidb operator",
         "tidb lightning", "chat2query", "mem9", "drive9",
+        # Longer span than Google's "cloud sql", so "TiDB Cloud SQL Editor"
+        # is not counted as a Cloud SQL mention.
+        "tidb cloud sql",
     ],
+    # PingCAP's China enterprise edition (TiDB 企业版). Own brand, scored on
+    # its own so domestic China visibility is reported separately from TiDB.
+    "PingkaiDB": ["pingkaidb", "pingkai db", "pingkai database", "平凯数据库", "平凯星辰"],
 
     # --- Distributed SQL -----------------------------------------------
     "CockroachDB": ["cockroachdb", "cockroach"],
@@ -77,6 +83,29 @@ PRODUCT_ALIASES = {
     "Snowflake": ["snowflake"],
     "Databricks": ["databricks"],
 
+    # --- APAC: China-based customers going global ------------------------
+    # Aurora, OceanBase, ClickHouse, Snowflake, Databricks and Milvus/Zilliz
+    # were already tracked above.
+    "Cloud SQL": ["cloud sql", "google cloud sql", "gcp cloud sql"],
+    "Redshift": ["redshift", "amazon redshift", "aws redshift"],
+    "Doris": ["apache doris", "doris", "selectdb", "velodb"],
+
+    # --- APAC: China domestic (compared against PingkaiDB) ---------------
+    # Bare "polardb" (and PolarDB-X) count as PolarDB; PG editions are split
+    # out because MySQL-family and PG-family serverless are separate tracks.
+    "PolarDB": ["polardb", "alibaba polardb", "polardb mysql", "polardb for mysql", "polardb-x"],
+    "PolarDB PG": ["polardb pg", "polardb-pg", "polardb for postgresql", "polardb postgresql", "polardb for pg"],
+    "ApsaraDB RDS": ["apsaradb rds", "apsaradb for rds", "alibaba cloud rds", "aliyun rds", "阿里云rds"],
+    "TencentDB": ["tencentdb", "tencentdb for mysql", "tencent cloud rds", "腾讯云rds"],
+    "Huawei Cloud RDS": ["huawei cloud rds", "huaweicloud rds", "华为云rds"],
+    # TDSQL is Tencent's distributed database; TDSQL-C is the cloud-native
+    # MySQL service (formerly CynosDB); the longer alias wins on overlap.
+    "TDSQL": ["tdsql", "tencent tdsql", "tdsql mysql", "tdsql for mysql"],
+    "TDSQL-C": ["tdsql-c", "tdsql c", "cynosdb"],
+    "TDSQL PG": ["tdsql pg", "tdsql-pg", "tdsql for postgresql", "tdsql postgresql", "tbase"],
+    "GaussDB": ["gaussdb", "huawei gaussdb", "opengauss"],
+    "GoldenDB": ["goldendb", "golden db"],
+
     # --- Incumbents -----------------------------------------------------
     "MySQL": ["mysql", "my sql"],
     "PostgreSQL": ["postgresql", "postgres", "pgsql"],
@@ -88,6 +117,7 @@ PRODUCT_URL_MARKERS = {
         "pingcap.com", "pingcap.co.jp", "github.com/pingcap", "mem9.ai", "drive9.ai",
         "tidb.io", "tidbcloud.com", "tidbcloudzerobrowser.vercel.app", "docs.pingcap.com",
     ],
+    "PingkaiDB": ["pingkai.cn"],
 
     # --- Distributed SQL -----------------------------------------------
     "CockroachDB": ["cockroachlabs.com", "github.com/cockroachdb"],
@@ -148,6 +178,31 @@ PRODUCT_URL_MARKERS = {
     "MongoDB": ["mongodb.com", "github.com/mongodb"],
     "Snowflake": ["docs.snowflake.com", "snowflake.com"],
     "Databricks": ["docs.databricks.com", "databricks.com"],
+
+    # --- APAC: China-based customers going global ------------------------
+    "Cloud SQL": ["cloud.google.com/sql"],
+    "Redshift": ["aws.amazon.com/redshift", "docs.aws.amazon.com/redshift"],
+    "Doris": ["doris.apache.org", "velodb.io", "selectdb.com"],
+
+    # --- APAC: China domestic --------------------------------------------
+    # Empty lists are mention-only until the official domains are confirmed;
+    # without an entry the scorer would fall back to a name substring match.
+    "PolarDB": [
+        "alibabacloud.com/product/polardb", "alibabacloud.com/help/en/polardb",
+        "aliyun.com/product/polardb", "help.aliyun.com/zh/polardb",
+    ],
+    "PolarDB PG": ["polardb-for-postgresql"],
+    "ApsaraDB RDS": [],
+    "TencentDB": [],
+    "Huawei Cloud RDS": [],
+    "TDSQL": [],
+    "TDSQL-C": [
+        "cloud.tencent.com/product/cynosdb", "intl.cloud.tencent.com/products/tdsqlc",
+        "tencentcloud.com/products/tdsqlc", "tencentcloud.com/document/product/1098",
+    ],
+    "TDSQL PG": [],
+    "GaussDB": ["huaweicloud.com/product/gaussdb", "opengauss.org"],
+    "GoldenDB": [],
 
     # --- Incumbents -----------------------------------------------------
     "MySQL": ["dev.mysql.com", "mysql.com"],
@@ -297,7 +352,7 @@ def product_positions(text: str) -> dict[str, list[int]]:
     matches: list[tuple[int, int, str]] = []
     for product, aliases in PRODUCT_ALIASES.items():
         for alias in aliases:
-            pattern = r"\b" + re.escape(alias.lower()) + r"\b"
+            pattern = rf"(?<![a-z0-9_]){re.escape(alias.lower())}(?![a-z0-9_])"
             matches.extend((match.start(), match.end(), product) for match in re.finditer(pattern, lower))
 
     # Prefer the more specific product when aliases overlap across product
@@ -754,7 +809,7 @@ def product_in_prompt(prompt: dict[str, Any], product: str) -> bool:
         return True
     lower = prompt.get("prompt_text", "").lower()
     return any(
-        re.search(r"\b" + re.escape(alias.lower()) + r"\b", lower)
+        re.search(rf"(?<![a-z0-9_]){re.escape(alias.lower())}(?![a-z0-9_])", lower)
         for alias in PRODUCT_ALIASES.get(product, [product])
     )
 

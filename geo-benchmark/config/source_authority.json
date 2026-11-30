@@ -17,6 +17,11 @@
       "label": "official_site"
     },
     {
+      "contains": "pingkai.cn",
+      "weight": 1.0,
+      "label": "official_site"
+    },
+    {
       "contains": "tidbcloud.com",
       "weight": 1.0,
       "label": "official_site"
