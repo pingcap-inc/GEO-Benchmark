@@ -961,7 +961,7 @@ def split_csv(value: str) -> list[str]:
 
 def with_web_search_mode(config: dict[str, Any], web_search_mode: str) -> dict[str, Any]:
     updated = dict(config)
-    if updated.get("provider") in {"openai", "anthropic", "gemini"}:
+    if updated.get("provider") in {"openai", "anthropic", "gemini", "deepseek"}:
         updated["web_search"] = web_search_mode
     return updated
 

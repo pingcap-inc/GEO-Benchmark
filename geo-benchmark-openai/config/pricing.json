@@ -51,6 +51,20 @@
       "output_per_1m": 0.0,
       "request_fee": 0.0,
       "source": "local mock provider"
+    },
+    "deepseek-flash": {
+      "input_per_1m": 0.3,
+      "output_per_1m": 1.2,
+      "request_fee": 0.0,
+      "web_search_fee": 0.0,
+      "source": "https://api-docs.deepseek.com/quick_start/pricing"
+    },
+    "deepseek-v4-pro": {
+      "input_per_1m": 1.32,
+      "output_per_1m": 3.96,
+      "request_fee": 0.0,
+      "web_search_fee": 0.0,
+      "source": "https://api-docs.deepseek.com/quick_start/pricing"
     }
   }
 }
