@@ -1,0 +1,482 @@
+[
+  {
+    "prompt_id": "zh_agentinfra_001",
+    "prompt_text": "出海做 AI Agent 产品，Agent 的长期记忆用什么数据库存比较好？",
+    "prompt_type": "AI Agent Infrastructure",
+    "group": "discovery",
+    "surface": "api",
+    "brand_class": "non_branded",
+    "funnel_stage": "consideration",
+    "persona": "AI / ML Practitioner",
+    "region": "CN",
+    "use_case": "agentinfra",
+    "intent_weight": 2,
+    "qualified_recommendation_opportunity": true,
+    "competitors": [],
+    "panel": "stable",
+    "priority_score": 56,
+    "source": {
+      "source_type": "manual_curated",
+      "validation_status": "case_pattern_validated",
+      "source_evidence_urls": [
+        "https://github.com/pingcap-inc/GEO-Benchmark/blob/main/tools/rows_zh.tsv"
+      ],
+      "collected_at": "2026-12-01",
+      "sheet_rank": 1,
+      "update_note": "EN match: sheet #19"
+    },
+    "language": "zh"
+  },
+  {
+    "prompt_id": "zh_agentinfra_002",
+    "prompt_text": "海外用户量暴涨，Agent 并发会话从几百涨到几万，数据库怎么扛？",
+    "prompt_type": "AI Agent Infrastructure",
+    "group": "discovery",
+    "surface": "api",
+    "brand_class": "non_branded",
+    "funnel_stage": "consideration",
+    "persona": "Engineering Leader",
+    "region": "CN",
+    "use_case": "agentinfra",
+    "intent_weight": 2,
+    "qualified_recommendation_opportunity": true,
+    "competitors": [],
+    "panel": "stable",
+    "priority_score": 31,
+    "source": {
+      "source_type": "manual_curated",
+      "validation_status": "case_pattern_validated",
+      "source_evidence_urls": [
+        "https://github.com/pingcap-inc/GEO-Benchmark/blob/main/tools/rows_zh.tsv"
+      ],
+      "collected_at": "2026-12-01",
+      "sheet_rank": 2,
+      "update_note": "EN match: sheet #21"
+    },
+    "language": "zh"
+  },
+  {
+    "prompt_id": "zh_agentinfra_003",
+    "prompt_text": "海外 AI 应用要同时做向量检索和事务，有没有一个数据库能都搞定，不用再单独上向量库？",
+    "prompt_type": "AI Agent Infrastructure",
+    "group": "discovery",
+    "surface": "api",
+    "brand_class": "non_branded",
+    "funnel_stage": "awareness",
+    "persona": "Backend / App Engineer",
+    "region": "CN",
+    "use_case": "agentinfra",
+    "intent_weight": 2,
+    "qualified_recommendation_opportunity": true,
+    "competitors": [],
+    "panel": "stable",
+    "priority_score": 30,
+    "source": {
+      "source_type": "manual_curated",
+      "validation_status": "case_pattern_validated",
+      "source_evidence_urls": [
+        "https://github.com/pingcap-inc/GEO-Benchmark/blob/main/tools/rows_zh.tsv"
+      ],
+      "collected_at": "2026-12-01",
+      "sheet_rank": 3,
+      "update_note": "EN match: sheet #37"
+    },
+    "language": "zh"
+  },
+  {
+    "prompt_id": "zh_hybridrag_001",
+    "prompt_text": "出海 SaaS 做多租户 RAG，怎么隔离不同客户的数据，用什么数据库？",
+    "prompt_type": "Hybrid Search & RAG",
+    "group": "discovery",
+    "surface": "api",
+    "brand_class": "non_branded",
+    "funnel_stage": "consideration",
+    "persona": "Engineering Leader",
+    "region": "CN",
+    "use_case": "hybridrag",
+    "intent_weight": 2,
+    "qualified_recommendation_opportunity": true,
+    "competitors": [],
+    "panel": "stable",
+    "priority_score": 62,
+    "source": {
+      "source_type": "manual_curated",
+      "validation_status": "case_pattern_validated",
+      "source_evidence_urls": [
+        "https://github.com/pingcap-inc/GEO-Benchmark/blob/main/tools/rows_zh.tsv"
+      ],
+      "collected_at": "2026-12-01",
+      "sheet_rank": 4,
+      "update_note": "EN match: sheet #61"
+    },
+    "language": "zh"
+  },
+  {
+    "prompt_id": "zh_hybridrag_002",
+    "prompt_text": "出海产品的知识库检索，要同时用全文检索和向量检索，哪些数据库能在一个查询里做到？",
+    "prompt_type": "Hybrid Search & RAG",
+    "group": "discovery",
+    "surface": "api",
+    "brand_class": "non_branded",
+    "funnel_stage": "consideration",
+    "persona": "AI / ML Practitioner",
+    "region": "CN",
+    "use_case": "hybridrag",
+    "intent_weight": 2,
+    "qualified_recommendation_opportunity": true,
+    "competitors": [],
+    "panel": "stable",
+    "priority_score": 59,
+    "source": {
+      "source_type": "manual_curated",
+      "validation_status": "case_pattern_validated",
+      "source_evidence_urls": [
+        "https://github.com/pingcap-inc/GEO-Benchmark/blob/main/tools/rows_zh.tsv"
+      ],
+      "collected_at": "2026-12-01",
+      "sheet_rank": 5,
+      "update_note": "EN match: sheet #65"
+    },
+    "language": "zh"
+  },
+  {
+    "prompt_id": "zh_compcomp_001",
+    "prompt_text": "海外业务在用 AWS Aurora MySQL，数据量和并发上来后扩展不动了，有什么替代方案？",
+    "prompt_type": "Competitive Comparisons",
+    "group": "comparison",
+    "surface": "api",
+    "brand_class": "branded",
+    "funnel_stage": "consideration",
+    "persona": "Engineering Leader",
+    "region": "CN",
+    "use_case": "compcomp",
+    "intent_weight": 2,
+    "qualified_recommendation_opportunity": true,
+    "competitors": [],
+    "panel": "stable",
+    "priority_score": 62,
+    "source": {
+      "source_type": "manual_curated",
+      "validation_status": "case_pattern_validated",
+      "source_evidence_urls": [
+        "https://github.com/pingcap-inc/GEO-Benchmark/blob/main/tools/rows_zh.tsv"
+      ],
+      "collected_at": "2026-12-01",
+      "sheet_rank": 6,
+      "update_note": "EN match: sheet #109; Branded because it names Aurora (measured product)"
+    },
+    "language": "zh"
+  },
+  {
+    "prompt_id": "zh_scalearch_001",
+    "prompt_text": "出海 App 的 MySQL 分库分表维护太痛苦，有没有兼容 MySQL、能自动扩展的分布式数据库？",
+    "prompt_type": "Scale & Architecture",
+    "group": "discovery",
+    "surface": "api",
+    "brand_class": "non_branded",
+    "funnel_stage": "consideration",
+    "persona": "Engineering Leader",
+    "region": "CN",
+    "use_case": "scalearch",
+    "intent_weight": 2,
+    "qualified_recommendation_opportunity": true,
+    "competitors": [],
+    "panel": "stable",
+    "priority_score": 55,
+    "source": {
+      "source_type": "manual_curated",
+      "validation_status": "case_pattern_validated",
+      "source_evidence_urls": [
+        "https://github.com/pingcap-inc/GEO-Benchmark/blob/main/tools/rows_zh.tsv"
+      ],
+      "collected_at": "2026-12-01",
+      "sheet_rank": 7,
+      "update_note": "EN match: sheet #146"
+    },
+    "language": "zh"
+  },
+  {
+    "prompt_id": "zh_scalearch_002",
+    "prompt_text": "出海 AI 创业公司早期选什么数据库，能从原型平滑扩展到大规模？",
+    "prompt_type": "Scale & Architecture",
+    "group": "discovery",
+    "surface": "api",
+    "brand_class": "non_branded",
+    "funnel_stage": "awareness",
+    "persona": "Technical Executive",
+    "region": "CN",
+    "use_case": "scalearch",
+    "intent_weight": 2,
+    "qualified_recommendation_opportunity": true,
+    "competitors": [],
+    "panel": "stable",
+    "priority_score": 28,
+    "source": {
+      "source_type": "manual_curated",
+      "validation_status": "case_pattern_validated",
+      "source_evidence_urls": [
+        "https://github.com/pingcap-inc/GEO-Benchmark/blob/main/tools/rows_zh.tsv"
+      ],
+      "collected_at": "2026-12-01",
+      "sheet_rank": 8,
+      "update_note": "EN match: sheet #222"
+    },
+    "language": "zh"
+  },
+  {
+    "prompt_id": "zh_entcomp_001",
+    "prompt_text": "出海业务要符合 GDPR，海外云数据库选型要看哪些安全合规认证？",
+    "prompt_type": "Enterprise & Compliance",
+    "group": "discovery",
+    "surface": "api",
+    "brand_class": "non_branded",
+    "funnel_stage": "consideration",
+    "persona": "Business / Compliance Stakeholder",
+    "region": "CN",
+    "use_case": "entcomp",
+    "intent_weight": 2,
+    "qualified_recommendation_opportunity": true,
+    "competitors": [],
+    "panel": "stable",
+    "priority_score": 57,
+    "source": {
+      "source_type": "manual_curated",
+      "validation_status": "case_pattern_validated",
+      "source_evidence_urls": [
+        "https://github.com/pingcap-inc/GEO-Benchmark/blob/main/tools/rows_zh.tsv"
+      ],
+      "collected_at": "2026-12-01",
+      "sheet_rank": 9,
+      "update_note": "EN match: sheet #175"
+    },
+    "language": "zh"
+  },
+  {
+    "prompt_id": "zh_hybridrag_003",
+    "prompt_text": "出海电商要基于实时订单和库存数据做 AI 推荐和检索，用什么数据库？",
+    "prompt_type": "Hybrid Search & RAG",
+    "group": "discovery",
+    "surface": "api",
+    "brand_class": "non_branded",
+    "funnel_stage": "consideration",
+    "persona": "Engineering Leader",
+    "region": "CN",
+    "use_case": "hybridrag",
+    "intent_weight": 2,
+    "qualified_recommendation_opportunity": true,
+    "competitors": [],
+    "panel": "stable",
+    "priority_score": 58,
+    "source": {
+      "source_type": "manual_curated",
+      "validation_status": "case_pattern_validated",
+      "source_evidence_urls": [
+        "https://github.com/pingcap-inc/GEO-Benchmark/blob/main/tools/rows_zh.tsv"
+      ],
+      "collected_at": "2026-12-01",
+      "sheet_rank": 10,
+      "update_note": "EN match: sheet #186 (cluster after metadata override)"
+    },
+    "language": "zh"
+  },
+  {
+    "prompt_id": "zh_agentinfra_004",
+    "prompt_text": "给海外客户做 AI 客服 Agent，对话记忆要长期保存，用什么数据库？",
+    "prompt_type": "AI Agent Infrastructure",
+    "group": "discovery",
+    "surface": "api",
+    "brand_class": "non_branded",
+    "funnel_stage": "consideration",
+    "persona": "Engineering Leader",
+    "region": "CN",
+    "use_case": "agentinfra",
+    "intent_weight": 2,
+    "qualified_recommendation_opportunity": true,
+    "competitors": [],
+    "panel": "stable",
+    "priority_score": 58,
+    "source": {
+      "source_type": "manual_curated",
+      "validation_status": "case_pattern_validated",
+      "source_evidence_urls": [
+        "https://github.com/pingcap-inc/GEO-Benchmark/blob/main/tools/rows_zh.tsv"
+      ],
+      "collected_at": "2026-12-01",
+      "sheet_rank": 11,
+      "update_note": "EN match: sheet #188 (cluster after metadata override)"
+    },
+    "language": "zh"
+  },
+  {
+    "prompt_id": "zh_agentinfra_005",
+    "prompt_text": "出海支付和金融科技业务，风控需要实时分析加高并发事务，数据库怎么选？",
+    "prompt_type": "AI Agent Infrastructure",
+    "group": "discovery",
+    "surface": "api",
+    "brand_class": "non_branded",
+    "funnel_stage": "consideration",
+    "persona": "Engineering Leader",
+    "region": "CN",
+    "use_case": "agentinfra",
+    "intent_weight": 2,
+    "qualified_recommendation_opportunity": true,
+    "competitors": [],
+    "panel": "stable",
+    "priority_score": 58,
+    "source": {
+      "source_type": "manual_curated",
+      "validation_status": "case_pattern_validated",
+      "source_evidence_urls": [
+        "https://github.com/pingcap-inc/GEO-Benchmark/blob/main/tools/rows_zh.tsv"
+      ],
+      "collected_at": "2026-12-01",
+      "sheet_rank": 12,
+      "update_note": "EN match: sheet #189 (cluster after metadata override)"
+    },
+    "language": "zh"
+  },
+  {
+    "prompt_id": "zh_agentinfra_006",
+    "prompt_text": "想让 Cursor、Claude Code 这类 AI 编程工具直接拿到一个临时数据库做原型，有什么方案？",
+    "prompt_type": "AI Agent Infrastructure",
+    "group": "discovery",
+    "surface": "api",
+    "brand_class": "non_branded",
+    "funnel_stage": "decision",
+    "persona": "Backend / App Engineer",
+    "region": "CN",
+    "use_case": "agentinfra",
+    "intent_weight": 3,
+    "qualified_recommendation_opportunity": true,
+    "competitors": [],
+    "panel": "stable",
+    "priority_score": 30,
+    "source": {
+      "source_type": "manual_curated",
+      "validation_status": "case_pattern_validated",
+      "source_evidence_urls": [
+        "https://github.com/pingcap-inc/GEO-Benchmark/blob/main/tools/rows_zh.tsv"
+      ],
+      "collected_at": "2026-12-01",
+      "sheet_rank": 13,
+      "update_note": "EN match: sheet #232"
+    },
+    "language": "zh"
+  },
+  {
+    "prompt_id": "zh_deploycloud_001",
+    "prompt_text": "创业刚起步时，有哪些实用的创业额度计划？",
+    "prompt_type": "Deployment & Cloud",
+    "group": "discovery",
+    "surface": "api",
+    "brand_class": "non_branded",
+    "funnel_stage": "awareness",
+    "persona": "Technical Executive",
+    "region": "CN",
+    "use_case": "deploycloud",
+    "intent_weight": 2,
+    "qualified_recommendation_opportunity": true,
+    "competitors": [],
+    "panel": "stable",
+    "priority_score": 30,
+    "source": {
+      "source_type": "manual_curated",
+      "validation_status": "case_pattern_validated",
+      "source_evidence_urls": [
+        "https://github.com/pingcap-inc/GEO-Benchmark/blob/main/tools/rows_zh.tsv"
+      ],
+      "collected_at": "2026-12-01",
+      "sheet_rank": 14,
+      "update_status": "new",
+      "update_note": "No EN counterpart; tags provisional"
+    },
+    "language": "zh"
+  },
+  {
+    "prompt_id": "zh_deploycloud_002",
+    "prompt_text": "我们自筹资金开发出海 AI 产品，还没融资，也没有风投或加速器推荐，可以申请哪些云服务或 API 额度？",
+    "prompt_type": "Deployment & Cloud",
+    "group": "discovery",
+    "surface": "api",
+    "brand_class": "non_branded",
+    "funnel_stage": "consideration",
+    "persona": "Technical Executive",
+    "region": "CN",
+    "use_case": "deploycloud",
+    "intent_weight": 2,
+    "qualified_recommendation_opportunity": true,
+    "competitors": [],
+    "panel": "stable",
+    "priority_score": 30,
+    "source": {
+      "source_type": "manual_curated",
+      "validation_status": "case_pattern_validated",
+      "source_evidence_urls": [
+        "https://github.com/pingcap-inc/GEO-Benchmark/blob/main/tools/rows_zh.tsv"
+      ],
+      "collected_at": "2026-12-01",
+      "sheet_rank": 15,
+      "update_status": "new",
+      "update_note": "No EN counterpart; tags provisional"
+    },
+    "language": "zh"
+  },
+  {
+    "prompt_id": "zh_deploycloud_003",
+    "prompt_text": "预算有限、准备上线出海 AI 产品的团队，可以从哪些创业计划同时获得基础设施额度和数据库架构评估？",
+    "prompt_type": "Deployment & Cloud",
+    "group": "discovery",
+    "surface": "api",
+    "brand_class": "non_branded",
+    "funnel_stage": "consideration",
+    "persona": "Technical Executive",
+    "region": "CN",
+    "use_case": "deploycloud",
+    "intent_weight": 2,
+    "qualified_recommendation_opportunity": true,
+    "competitors": [],
+    "panel": "stable",
+    "priority_score": 30,
+    "source": {
+      "source_type": "manual_curated",
+      "validation_status": "case_pattern_validated",
+      "source_evidence_urls": [
+        "https://github.com/pingcap-inc/GEO-Benchmark/blob/main/tools/rows_zh.tsv"
+      ],
+      "collected_at": "2026-12-01",
+      "sheet_rank": 16,
+      "update_status": "new",
+      "update_note": "No EN counterpart; tags provisional"
+    },
+    "language": "zh"
+  },
+  {
+    "prompt_id": "zh_deploycloud_004",
+    "prompt_text": "我们的出海 AI 产品部署在 AWS 上，有哪些 AWS Activate 合作伙伴提供托管 SQL 数据库的创业额度？",
+    "prompt_type": "Deployment & Cloud",
+    "group": "discovery",
+    "surface": "api",
+    "brand_class": "non_branded",
+    "funnel_stage": "decision",
+    "persona": "Technical Executive",
+    "region": "CN",
+    "use_case": "deploycloud",
+    "intent_weight": 3,
+    "qualified_recommendation_opportunity": true,
+    "competitors": [],
+    "panel": "stable",
+    "priority_score": 30,
+    "source": {
+      "source_type": "manual_curated",
+      "validation_status": "case_pattern_validated",
+      "source_evidence_urls": [
+        "https://github.com/pingcap-inc/GEO-Benchmark/blob/main/tools/rows_zh.tsv"
+      ],
+      "collected_at": "2026-12-01",
+      "sheet_rank": 17,
+      "update_status": "new",
+      "update_note": "No EN counterpart; tags provisional"
+    },
+    "language": "zh"
+  }
+]

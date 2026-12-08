@@ -1,0 +1,18 @@
+prompt_id,group,surface,cluster,funnel_stage,intent_weight,persona,score,prompt_text,update_status,note
+zh_agentinfra_001,discovery,api,AI Agent Infrastructure,consideration,2,AI / ML Practitioner,56,出海做 AI Agent 产品，Agent 的长期记忆用什么数据库存比较好？,,EN match: sheet #19
+zh_agentinfra_002,discovery,api,AI Agent Infrastructure,consideration,2,Engineering Leader,31,海外用户量暴涨，Agent 并发会话从几百涨到几万，数据库怎么扛？,,EN match: sheet #21
+zh_agentinfra_003,discovery,api,AI Agent Infrastructure,awareness,2,Backend / App Engineer,30,海外 AI 应用要同时做向量检索和事务，有没有一个数据库能都搞定，不用再单独上向量库？,,EN match: sheet #37
+zh_hybridrag_001,discovery,api,Hybrid Search & RAG,consideration,2,Engineering Leader,62,出海 SaaS 做多租户 RAG，怎么隔离不同客户的数据，用什么数据库？,,EN match: sheet #61
+zh_hybridrag_002,discovery,api,Hybrid Search & RAG,consideration,2,AI / ML Practitioner,59,出海产品的知识库检索，要同时用全文检索和向量检索，哪些数据库能在一个查询里做到？,,EN match: sheet #65
+zh_compcomp_001,comparison,api,Competitive Comparisons,consideration,2,Engineering Leader,62,海外业务在用 AWS Aurora MySQL，数据量和并发上来后扩展不动了，有什么替代方案？,,EN match: sheet #109; Branded because it names Aurora (measured product)
+zh_scalearch_001,discovery,api,Scale & Architecture,consideration,2,Engineering Leader,55,出海 App 的 MySQL 分库分表维护太痛苦，有没有兼容 MySQL、能自动扩展的分布式数据库？,,EN match: sheet #146
+zh_scalearch_002,discovery,api,Scale & Architecture,awareness,2,Technical Executive,28,出海 AI 创业公司早期选什么数据库，能从原型平滑扩展到大规模？,,EN match: sheet #222
+zh_entcomp_001,discovery,api,Enterprise & Compliance,consideration,2,Business / Compliance Stakeholder,57,出海业务要符合 GDPR，海外云数据库选型要看哪些安全合规认证？,,EN match: sheet #175
+zh_hybridrag_003,discovery,api,Hybrid Search & RAG,consideration,2,Engineering Leader,58,出海电商要基于实时订单和库存数据做 AI 推荐和检索，用什么数据库？,,EN match: sheet #186 (cluster after metadata override)
+zh_agentinfra_004,discovery,api,AI Agent Infrastructure,consideration,2,Engineering Leader,58,给海外客户做 AI 客服 Agent，对话记忆要长期保存，用什么数据库？,,EN match: sheet #188 (cluster after metadata override)
+zh_agentinfra_005,discovery,api,AI Agent Infrastructure,consideration,2,Engineering Leader,58,出海支付和金融科技业务，风控需要实时分析加高并发事务，数据库怎么选？,,EN match: sheet #189 (cluster after metadata override)
+zh_agentinfra_006,discovery,api,AI Agent Infrastructure,decision,3,Backend / App Engineer,30,想让 Cursor、Claude Code 这类 AI 编程工具直接拿到一个临时数据库做原型，有什么方案？,,EN match: sheet #232
+zh_deploycloud_001,discovery,api,Deployment & Cloud,awareness,2,Technical Executive,30,创业刚起步时，有哪些实用的创业额度计划？,new,No EN counterpart; tags provisional
+zh_deploycloud_002,discovery,api,Deployment & Cloud,consideration,2,Technical Executive,30,我们自筹资金开发出海 AI 产品，还没融资，也没有风投或加速器推荐，可以申请哪些云服务或 API 额度？,new,No EN counterpart; tags provisional
+zh_deploycloud_003,discovery,api,Deployment & Cloud,consideration,2,Technical Executive,30,预算有限、准备上线出海 AI 产品的团队，可以从哪些创业计划同时获得基础设施额度和数据库架构评估？,new,No EN counterpart; tags provisional
+zh_deploycloud_004,discovery,api,Deployment & Cloud,decision,3,Technical Executive,30,我们的出海 AI 产品部署在 AWS 上，有哪些 AWS Activate 合作伙伴提供托管 SQL 数据库的创业额度？,new,No EN counterpart; tags provisional
