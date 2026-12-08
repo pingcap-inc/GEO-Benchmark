@@ -39,6 +39,7 @@ def system_prompt_for(prompt: dict[str, Any], config: dict[str, Any] | None = No
         return SYSTEM_PROMPT_ZH
     return SYSTEM_PROMPT
 
+
 ANTHROPIC_MIN_OUTPUT_TOKENS = 1600
 
 MOCK_PRODUCTS = [

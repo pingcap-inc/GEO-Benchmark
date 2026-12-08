@@ -162,6 +162,25 @@ class NullPricingTest(unittest.TestCase):
         self.assertIsNotNone(rows["deepseek"]["estimated_cost_usd"])
         self.assertIsNone(estimate["total_estimated_cost_usd"])
 
+    def test_planned_search_follows_fixed_config_mode(self):
+        pricing = {"models": {
+            "deepseek-v4.1-flash-1017": {"input_per_1m": 1.0, "output_per_1m": 2.0, "web_search_fee": 0.01},
+            "deepseek-v4.1-flash": {"input_per_1m": 1.0, "output_per_1m": 2.0, "web_search_fee": 0.01},
+        }}
+        for requested in ("on", "off"):
+            estimate = estimate_planned_cost(
+                [PROMPT], ["deepseek-zh-on", "deepseek-zh-off"], 2, DEFAULT_MODELS, pricing, None, requested
+            )
+            rows = {row["provider"]: row for row in estimate["providers"]}
+            on, off = rows["deepseek-zh-on"], rows["deepseek-zh-off"]
+            self.assertEqual(on["web_search_mode"], "on")
+            self.assertEqual(on["web_search_requests"], 2.0)
+            self.assertEqual(on["web_search_fee"], 0.01)
+            self.assertEqual(on["web_search_cost_usd"], 0.02)
+            self.assertEqual(off["web_search_mode"], "off")
+            self.assertEqual(off["web_search_requests"], 0.0)
+            self.assertEqual(off["web_search_cost_usd"], 0.0)
+
     def test_actual_cost_does_not_crash(self):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")

@@ -9,6 +9,19 @@ from .providers import SYSTEM_PROMPT
 
 
 WEB_SEARCH_OPTIONAL_PROVIDERS = {"openai", "anthropic", "gemini", "deepseek"}
+# Providers whose search mode is fixed per models.json entry (deepseek-zh-on /
+# deepseek-zh-off) rather than set by --web-search. Matched on the entry's
+# "provider" field, since the entry key is not the provider type.
+FIXED_WEB_SEARCH_PROVIDERS = {"modelstudio"}
+
+
+def planned_web_search_mode(provider_name: str, provider_config: dict[str, Any], requested_mode: str) -> str | None:
+    """Search mode to plan for, or None when the provider has no optional search."""
+    if provider_config.get("provider") in FIXED_WEB_SEARCH_PROVIDERS:
+        return str(provider_config.get("web_search") or "off")
+    if provider_name in WEB_SEARCH_OPTIONAL_PROVIDERS:
+        return requested_mode
+    return None
 
 
 def estimate_planned_cost(
@@ -29,6 +42,7 @@ def estimate_planned_cost(
         provider_config = models_config[provider_name]
         model_name = provider_config["model"]
         price = price_for_model(pricing_config, model_name, provider_name)
+        search_mode = planned_web_search_mode(provider_name, provider_config, web_search_mode)
         known = pricing_known(price, model_name)
         pricing_complete = pricing_complete and known
         input_rate = rate(price, "input_per_1m")
@@ -36,7 +50,7 @@ def estimate_planned_cost(
         request_fee = rate(price, "request_fee")
         web_search_fee = (
             rate(price, "web_search_fee")
-            if provider_name in WEB_SEARCH_OPTIONAL_PROVIDERS
+            if search_mode is not None
             else 0.0
         )
         history = observed.get(provider_name)
@@ -62,7 +76,7 @@ def estimate_planned_cost(
         request_count = len(prompts) * runs
         web_search_requests = (
             request_count * searches_per_answer
-            if web_search_mode == "on" and provider_name in WEB_SEARCH_OPTIONAL_PROVIDERS
+            if search_mode == "on"
             else 0.0
         )
         for prompt in prompts:
@@ -88,9 +102,7 @@ def estimate_planned_cost(
                 "input_rate_per_1m": input_rate,
                 "output_rate_per_1m": output_rate,
                 "request_fee": request_fee,
-                "web_search_mode": (
-                    web_search_mode if provider_name in WEB_SEARCH_OPTIONAL_PROVIDERS else "off"
-                ),
+                "web_search_mode": search_mode or "off",
                 "web_search_requests": web_search_requests,
                 "searches_per_answer": round(searches_per_answer, 4),
                 "searches_per_answer_source": search_assumption_source,

@@ -209,6 +209,8 @@ For OpenAI, canonical on/off runs both use the Responses API; the only intended 
 Gemini grounds through the `google_search` tool, so it has both `gemini-on` and `gemini-off` views; Perplexity Sonar is always web-grounded, so its only canonical view is `perplexity-on`.
 DeepSeek runs through DeepSeek's Anthropic-compatible endpoint (`DEEPSEEK_API_KEY`), with thinking mode off by default (`"thinking": "enabled"` in `models.json` turns it on). `deepseek-on` writes to `geo-benchmark-websearch-on` and `deepseek-off` to `geo-benchmark-deepseek`. Pricing also covers `deepseek-v4-pro`, so changing the model in `models.json` keeps cost estimates working.
 
+DeepSeek is also available through Alibaba Cloud Model Studio (Beijing) as `deepseek-zh-on` (`deepseek-v4.1-flash-1017`, the only model documented with the `web_search` tool) and `deepseek-zh-off` (`deepseek-v4.1-flash`). These use `DASHSCOPE_API_KEY` and `DASHSCOPE_WORKSPACE_ID` (the workspace ID fills `{WorkspaceId}` in `base_url`). Search is fixed per entry in `models.json`, so pass the matching `--web-search on|off` to label saved rows correctly. Thinking is off by default (`"thinking": "enabled"` sends `enable_thinking: true`). Prompts or model entries with `"language": "zh"` get the Chinese system prompt, and scoring recognises Chinese recommendation, negative and conditional wording. These entries have no canonical view yet, and their pricing in `pricing.json` is `null` until filled in from the Model Studio console, so cost estimates report them as unknown.
+
 The audit step runs after local collection because raw answer files are not committed to this repository.
 
 Regenerate the canonical KPI report from committed scored outputs:
