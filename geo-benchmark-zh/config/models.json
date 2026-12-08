@@ -1,0 +1,82 @@
+{
+  "mock": {
+    "provider": "mock",
+    "model": "mock-geo-buyer-v1",
+    "temperature": 0.2,
+    "max_output_tokens": 700,
+    "assumed_output_tokens": 700,
+    "searches_per_answer": 0.0,
+    "env_var": null
+  },
+  "openai": {
+    "provider": "openai",
+    "model": "gpt-5-mini",
+    "temperature": null,
+    "max_output_tokens": 1600,
+    "assumed_output_tokens": 1600,
+    "searches_per_answer": 1.0,
+    "env_var": "OPENAI_API_KEY"
+  },
+  "anthropic": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5",
+    "temperature": null,
+    "max_output_tokens": 1600,
+    "assumed_output_tokens": 1600,
+    "searches_per_answer": 1.0,
+    "env_var": "ANTHROPIC_API_KEY"
+  },
+  "gemini": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.2,
+    "max_output_tokens": 700,
+    "assumed_output_tokens": 700,
+    "searches_per_answer": 1.0,
+    "env_var": "GEMINI_API_KEY"
+  },
+  "perplexity": {
+    "provider": "perplexity",
+    "model": "sonar",
+    "temperature": 0.2,
+    "max_output_tokens": 700,
+    "assumed_output_tokens": 700,
+    "searches_per_answer": 1.0,
+    "env_var": "PERPLEXITY_API_KEY",
+    "search_context_size": "low"
+  },
+  "deepseek": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "temperature": null,
+    "thinking": "disabled",
+    "max_output_tokens": 1600,
+    "assumed_output_tokens": 1600,
+    "searches_per_answer": 1.0,
+    "env_var": "DEEPSEEK_API_KEY"
+  },
+  "deepseek-zh-on": {
+    "provider": "modelstudio",
+    "model": "deepseek-v4.1-flash-1017",
+    "temperature": null,
+    "web_search": "on",
+    "thinking": "disabled",
+    "max_output_tokens": 1600,
+    "assumed_output_tokens": 1600,
+    "searches_per_answer": 1.0,
+    "env_var": "DASHSCOPE_API_KEY",
+    "base_url": "https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+  },
+  "deepseek-zh-off": {
+    "provider": "modelstudio",
+    "model": "deepseek-v4.1-flash",
+    "temperature": null,
+    "web_search": "off",
+    "thinking": "disabled",
+    "max_output_tokens": 1600,
+    "assumed_output_tokens": 1600,
+    "searches_per_answer": 0.0,
+    "env_var": "DASHSCOPE_API_KEY",
+    "base_url": "https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+  }
+}

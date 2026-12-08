@@ -211,6 +211,13 @@ DeepSeek runs through DeepSeek's Anthropic-compatible endpoint (`DEEPSEEK_API_KE
 
 DeepSeek is also available through Alibaba Cloud Model Studio (Beijing) as `deepseek-zh-on` (`deepseek-v4.1-flash-1017`, the only model documented with the `web_search` tool) and `deepseek-zh-off` (`deepseek-v4.1-flash`). These use `DASHSCOPE_API_KEY` and `DASHSCOPE_WORKSPACE_ID` (the workspace ID fills `{WorkspaceId}` in `base_url`). Search is fixed per entry in `models.json`, so pass the matching `--web-search on|off` to label saved rows correctly. Thinking is off by default (`"thinking": "enabled"` sends `enable_thinking: true`). Prompts or model entries with `"language": "zh"` get the Chinese system prompt, and scoring recognises Chinese recommendation, negative and conditional wording. These entries have no canonical view yet, and their pricing in `pricing.json` is `null` until filled in from the Model Studio console, so cost estimates report them as unknown.
 
+The Chinese models run on a separate Chinese prompt set in `geo-benchmark-zh/prompts/<month>/prompts.json`, built from its own sheet with `tools/build_prompts.py --language zh` (see `geo-benchmark-zh/prompts/README.md`). Run folders named `geo-benchmark-zh-*` read that set; every other `geo-benchmark-*` folder still reads the English set, so English runs and KPIs are unchanged. A missing Chinese month stops the run rather than being generated from English seeds. For example:
+
+```bash
+./geo-bench --data-dir geo-benchmark-zh-on run --month 2026-12 --providers deepseek-zh-on --web-search on
+./geo-bench --data-dir geo-benchmark-zh-off run --month 2026-12 --providers deepseek-zh-off --web-search off
+```
+
 The audit step runs after local collection because raw answer files are not committed to this repository.
 
 Regenerate the canonical KPI report from committed scored outputs:
