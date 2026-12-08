@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import socket
 import time
 import urllib.error
@@ -323,6 +324,12 @@ class ModelStudioProvider(OpenAIProvider):
                 raise ProviderError(
                     f"Missing {self.workspace_env_var}: base_url for {self.name} "
                     "contains {WorkspaceId} (find it in the Model Studio console)"
+                )
+            if not re.fullmatch(r"[A-Za-z0-9-]+", workspace_id):
+                # It becomes part of the hostname; anything else could send
+                # the API key to another host.
+                raise ProviderError(
+                    f"Invalid {self.workspace_env_var}: only letters, digits and hyphens are allowed"
                 )
             base_url = base_url.replace("{WorkspaceId}", workspace_id)
         return f"{base_url}/responses"

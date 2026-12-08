@@ -109,6 +109,26 @@ class ModelStudioProviderTest(unittest.TestCase):
         with self.assertRaisesRegex(ProviderError, "DASHSCOPE_API_KEY"):
             run("deepseek-zh-on", SEARCH_RESPONSE, env={"DASHSCOPE_WORKSPACE_ID": "ws-123"})
 
+    def test_workspace_id_cannot_change_host(self):
+        for bad in ("evil.example/#", "ws.evil", "ws:1", "ws@evil"):
+            with self.assertRaisesRegex(ProviderError, "Invalid DASHSCOPE_WORKSPACE_ID"):
+                run("deepseek-zh-on", SEARCH_RESPONSE, env={"DASHSCOPE_API_KEY": "sk-test", "DASHSCOPE_WORKSPACE_ID": bad})
+
+    def test_env_file_loads_workspace_id(self):
+        import tempfile
+        from pathlib import Path
+
+        from geo_benchmark.cli import load_env_files
+
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, ".env.local").write_text(
+                "DASHSCOPE_API_KEY=sk-file\nDASHSCOPE_WORKSPACE_ID=ws-file\n", encoding="utf-8"
+            )
+            with patch.dict(os.environ, {}, clear=True):
+                load_env_files([Path(tmp)])
+                self.assertEqual(os.environ.get("DASHSCOPE_API_KEY"), "sk-file")
+                self.assertEqual(os.environ.get("DASHSCOPE_WORKSPACE_ID"), "ws-file")
+
     def test_missing_workspace_id(self):
         with self.assertRaisesRegex(ProviderError, "DASHSCOPE_WORKSPACE_ID"):
             run("deepseek-zh-on", SEARCH_RESPONSE, env={"DASHSCOPE_API_KEY": "sk-test"})

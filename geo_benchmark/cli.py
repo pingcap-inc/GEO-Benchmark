@@ -299,6 +299,9 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 ALLOWED_ENV_FILE_KEYS = frozenset(
     {str(cfg["env_var"]) for cfg in DEFAULT_MODELS.values() if cfg.get("env_var")}
     | {"SEMRUSH_API_KEY", "DATAFORSEO_LOGIN", "DATAFORSEO_PASSWORD"}
+    # Part of the Model Studio hostname; ModelStudioProvider rejects anything
+    # but letters, digits and hyphens so it cannot redirect requests.
+    | {"DASHSCOPE_WORKSPACE_ID"}
 )
 
 
