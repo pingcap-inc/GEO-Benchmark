@@ -54,5 +54,29 @@
     "assumed_output_tokens": 1600,
     "searches_per_answer": 1.0,
     "env_var": "DEEPSEEK_API_KEY"
+  },
+  "deepseek-zh-on": {
+    "provider": "modelstudio",
+    "model": "deepseek-v4.1-flash-1017",
+    "temperature": null,
+    "web_search": "on",
+    "thinking": "disabled",
+    "max_output_tokens": 1600,
+    "assumed_output_tokens": 1600,
+    "searches_per_answer": 1.0,
+    "env_var": "DASHSCOPE_API_KEY",
+    "base_url": "https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+  },
+  "deepseek-zh-off": {
+    "provider": "modelstudio",
+    "model": "deepseek-v4.1-flash",
+    "temperature": null,
+    "web_search": "off",
+    "thinking": "disabled",
+    "max_output_tokens": 1600,
+    "assumed_output_tokens": 1600,
+    "searches_per_answer": 0.0,
+    "env_var": "DASHSCOPE_API_KEY",
+    "base_url": "https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
   }
 }

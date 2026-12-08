@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import warnings
 from collections import defaultdict
 from typing import Any
 
@@ -28,13 +29,13 @@ def estimate_planned_cost(
         provider_config = models_config[provider_name]
         model_name = provider_config["model"]
         price = price_for_model(pricing_config, model_name, provider_name)
-        known = all(key in price for key in ("input_per_1m", "output_per_1m"))
+        known = pricing_known(price, model_name)
         pricing_complete = pricing_complete and known
-        input_rate = float(price.get("input_per_1m", 0.0))
-        output_rate = float(price.get("output_per_1m", 0.0))
-        request_fee = float(price.get("request_fee", 0.0))
+        input_rate = rate(price, "input_per_1m")
+        output_rate = rate(price, "output_per_1m")
+        request_fee = rate(price, "request_fee")
         web_search_fee = (
-            float(price.get("web_search_fee", 0.0))
+            rate(price, "web_search_fee")
             if provider_name in WEB_SEARCH_OPTIONAL_PROVIDERS
             else 0.0
         )
@@ -165,12 +166,12 @@ def estimate_actual_cost(
     pricing_complete = True
     for (provider, model), usage in sorted(grouped.items()):
         price = price_for_model(pricing_config, model, provider)
-        known = all(key in price for key in ("input_per_1m", "output_per_1m"))
+        known = pricing_known(price, model)
         pricing_complete = pricing_complete and known
-        input_rate = float(price.get("input_per_1m", 0.0))
-        output_rate = float(price.get("output_per_1m", 0.0))
-        request_fee = float(price.get("request_fee", 0.0))
-        web_search_fee = float(price.get("web_search_fee", 0.0))
+        input_rate = rate(price, "input_per_1m")
+        output_rate = rate(price, "output_per_1m")
+        request_fee = rate(price, "request_fee")
+        web_search_fee = rate(price, "web_search_fee")
         input_cost = usage["input_tokens"] / 1_000_000 * input_rate
         output_cost = usage["output_tokens"] / 1_000_000 * output_rate
         request_cost = usage["requests"] * request_fee
@@ -201,6 +202,27 @@ def estimate_actual_cost(
         "providers": rows,
         "pricing_version": pricing_config.get("pricing_version"),
     }
+
+
+def rate(price: dict[str, Any], key: str) -> float:
+    """A price field as a float; missing or null (not yet known) counts as 0."""
+    value = price.get(key)
+    return float(value) if value is not None else 0.0
+
+
+def pricing_known(price: dict[str, Any], model: str) -> bool:
+    """True when token rates are set. Warns on null rates instead of failing."""
+    keys = ("input_per_1m", "output_per_1m")
+    if not all(key in price for key in keys):
+        return False
+    if any(price[key] is None for key in keys):
+        warnings.warn(
+            f"Pricing for {model} has null token rates ({price.get('source') or 'no source'}); "
+            "its cost is reported as unknown.",
+            stacklevel=3,
+        )
+        return False
+    return True
 
 
 def price_for_model(pricing_config: dict[str, Any], model: str, provider: str) -> dict[str, Any]:

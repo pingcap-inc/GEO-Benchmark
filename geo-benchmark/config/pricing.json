@@ -65,6 +65,20 @@
       "request_fee": 0.0,
       "web_search_fee": 0.0,
       "source": "https://api-docs.deepseek.com/quick_start/pricing"
+    },
+    "deepseek-v4.1-flash-1017": {
+      "input_per_1m": null,
+      "output_per_1m": null,
+      "request_fee": 0.0,
+      "web_search_fee": 0.0,
+      "source": "Model Studio console, fill in before canonical runs"
+    },
+    "deepseek-v4.1-flash": {
+      "input_per_1m": null,
+      "output_per_1m": null,
+      "request_fee": 0.0,
+      "web_search_fee": 0.0,
+      "source": "Model Studio console, fill in before canonical runs"
     }
   }
 }
