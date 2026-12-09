@@ -373,6 +373,8 @@ class DoubaoProvider(ModelStudioProvider):
     """
 
     default_env_var = "ARK_API_KEY"
+    # Ark URLs have no {WorkspaceId}; don't inherit DASHSCOPE_WORKSPACE_ID.
+    workspace_env_var = ""
     label = "Volcano Engine Ark"
     key_description = "Volcano Engine Ark API key"
 
@@ -386,8 +388,10 @@ class DoubaoProvider(ModelStudioProvider):
 
     def _extra_payload(self) -> dict[str, Any]:
         # Doubao Seed models think by default; Ark takes a thinking object.
-        # Default to off, matching the DeepSeek providers.
-        return {"thinking": {"type": self.config.get("thinking", "disabled")}}
+        # Default to off, matching the DeepSeek providers; any value other
+        # than "enabled" (including typos) stays off.
+        enabled = self.config.get("thinking") == "enabled"
+        return {"thinking": {"type": "enabled" if enabled else "disabled"}}
 
 
 class PerplexityProvider(OpenAIProvider):

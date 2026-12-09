@@ -9,8 +9,8 @@ from .providers import SYSTEM_PROMPT
 
 
 WEB_SEARCH_OPTIONAL_PROVIDERS = {"openai", "anthropic", "gemini", "deepseek"}
-# Providers whose search mode is fixed per models.json entry (deepseek-zh-on /
-# deepseek-zh-off, doubao-zh-on / doubao-zh-off) rather than set by --web-search. Matched on the entry's
+# Providers whose search mode is fixed per models.json entry rather than set
+# by --web-search: deepseek-zh-on/-off and doubao-zh-on/-off. Matched on the entry's
 # "provider" field, since the entry key is not the provider type.
 FIXED_WEB_SEARCH_PROVIDERS = {"modelstudio", "doubao"}
 

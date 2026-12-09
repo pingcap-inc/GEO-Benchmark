@@ -87,6 +87,16 @@ class DoubaoProviderTest(unittest.TestCase):
         captured, _ = run("doubao-zh-on", SEARCH_RESPONSE, config=config)
         self.assertEqual(captured["payload"]["thinking"], {"type": "enabled"})
 
+    def test_unexpected_thinking_value_stays_disabled(self):
+        config = dict(DEFAULT_MODELS["doubao-zh-on"], thinking="Enabled")
+        captured, _ = run("doubao-zh-on", SEARCH_RESPONSE, config=config)
+        self.assertEqual(captured["payload"]["thinking"], {"type": "disabled"})
+
+    def test_workspace_placeholder_is_not_filled_from_dashscope(self):
+        config = dict(DEFAULT_MODELS["doubao-zh-on"], base_url="https://{WorkspaceId}.example.com/api/v3")
+        with self.assertRaises(ProviderError):
+            run("doubao-zh-on", SEARCH_RESPONSE, env={"ARK_API_KEY": "ark-test", "DASHSCOPE_WORKSPACE_ID": "ws-1"}, config=config)
+
     def test_no_workspace_id_needed(self):
         # The Ark base_url has no {WorkspaceId}; DASHSCOPE_* must not be required.
         captured, _ = run("doubao-zh-on", SEARCH_RESPONSE, env={"ARK_API_KEY": "ark-test"})
