@@ -12,7 +12,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-from .costs import estimate_actual_cost, estimate_planned_cost
+from .costs import FIXED_WEB_SEARCH_PROVIDERS, estimate_actual_cost, estimate_planned_cost
 from .defaults import DEFAULT_FACTS, DEFAULT_MODELS, DEFAULT_PRICING, DEFAULT_SOURCE_AUTHORITY, DEFAULT_TARGETS
 from .fact_judge import (
     CoverageValidationError,
@@ -50,7 +50,7 @@ def main(argv: list[str] | None = None) -> int:
     run_p.add_argument("--update-ratio", type=float, default=0.3)
     run_p.add_argument("--assumed-output-tokens", type=int, default=None)
     run_p.add_argument("--retries", type=int, default=1)
-    run_p.add_argument("--web-search", choices=["off", "on"], default="off", help="Enable provider web search in low mode where supported.")
+    run_p.add_argument("--web-search", choices=["off", "on"], default=None, help="Enable provider web search in low mode where supported. " + WEB_SEARCH_DEFAULT_HELP)
     run_p.add_argument("--force", action="store_true", help="Overwrite raw/scored/report outputs for the month.")
     run_p.add_argument("--no-fallback", action="store_true", help="Do not auto-retry failed answers with configured fallback models.")
     run_p.add_argument("--only-prompt-type", default=None, help="Only collect prompts of this prompt_type, preserving other raw answers.")
@@ -65,7 +65,7 @@ def main(argv: list[str] | None = None) -> int:
     retry_p.add_argument("--max-output-tokens", type=int, default=None)
     retry_p.add_argument("--retries", type=int, default=1)
     retry_p.add_argument("--targets", default=None)
-    retry_p.add_argument("--web-search", choices=["off", "on"], default="off")
+    retry_p.add_argument("--web-search", choices=["off", "on"], default=None, help=WEB_SEARCH_DEFAULT_HELP)
     add_fact_judge_args(retry_p)
 
     estimate_p = sub.add_parser("estimate-cost", help="Estimate planned cost without calling providers.")
@@ -74,14 +74,14 @@ def main(argv: list[str] | None = None) -> int:
     estimate_p.add_argument("--runs", type=int, default=3)
     estimate_p.add_argument("--prompts", type=int, default=120)
     estimate_p.add_argument("--assumed-output-tokens", type=int, default=None)
-    estimate_p.add_argument("--web-search", choices=["off", "on"], default="off")
+    estimate_p.add_argument("--web-search", choices=["off", "on"], default=None, help=WEB_SEARCH_DEFAULT_HELP)
     estimate_p.add_argument("--only-prompt-type", default=None)
     estimate_p.add_argument("--only-prompt-ids", default=None)
 
     score_p = sub.add_parser("score", help="Score existing raw answers.")
     score_p.add_argument("--month", required=True)
     score_p.add_argument("--targets", default=None)
-    score_p.add_argument("--web-search", choices=["off", "on"], default="off")
+    score_p.add_argument("--web-search", choices=["off", "on"], default=None, help=WEB_SEARCH_DEFAULT_HELP)
     add_fact_judge_args(score_p)
 
     report_p = sub.add_parser("report", help="Generate reports from scored answers.")
@@ -138,6 +138,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.fact_judge != "off":
             prepare_and_validate_fact_coverage(root, args.month)
         providers = split_csv(args.providers)
+        args.web_search = resolve_web_search_mode(root, providers, args.web_search)
         prompt_ids = selected_prompt_ids(root, args.month, args.only_prompt_type, args.only_prompt_ids)
         planned = planned_cost(root, args.month, providers, args.runs, args.assumed_output_tokens, args.web_search, prompt_ids)
         confirm_live_run(root, providers, planned, args.yes)
@@ -162,6 +163,7 @@ def main(argv: list[str] | None = None) -> int:
         print_run_summary(root, args.month, summary, cost, planned, len(scored))
         return 0
     if args.command == "retry-errors":
+        args.web_search = resolve_web_search_mode(root, [args.provider], args.web_search)
         if args.fact_judge != "off":
             prepare_and_validate_fact_coverage(root, args.month)
         result = retry_errors(
@@ -193,11 +195,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "estimate-cost":
         prepare(root, args.month, args.prompts, 0.3, force=False)
         prompt_ids = selected_prompt_ids(root, args.month, args.only_prompt_type, args.only_prompt_ids)
+        args.web_search = resolve_web_search_mode(root, split_csv(args.providers), args.web_search)
         estimate = planned_cost(root, args.month, split_csv(args.providers), args.runs, args.assumed_output_tokens, args.web_search, prompt_ids)
         write_json(month_report_dir(root, args.month) / "planned_cost_summary.json", estimate)
         print_cost_estimate(estimate)
         return 0
     if args.command == "score":
+        args.web_search = saved_web_search_mode(root, args.month, args.web_search)
         scored, summary, cost = score_and_report(
             root,
             args.month,
@@ -967,6 +971,50 @@ def month_report_dir(root: Path, month: str) -> Path:
 
 def split_csv(value: str) -> list[str]:
     return [item.strip() for item in value.split(",") if item.strip()]
+
+
+WEB_SEARCH_DEFAULT_HELP = (
+    "Default: the mode fixed in models.json for providers that set it "
+    "(doubao-zh-on / deepseek-zh-on search, the -off entries do not), otherwise off."
+)
+
+
+def resolve_web_search_mode(root: Path, providers: list[str], requested: str | None) -> str:
+    """Pick the run's web search mode, which labels every saved answer.
+
+    Model Studio and Doubao entries fix their mode in models.json; --web-search
+    does not change it. So the default follows them, and a flag that
+    contradicts them stops the run instead of mislabelling its answers.
+    Runs without such providers keep the old default, off.
+    """
+    models = read_json(root / "config" / "models.json", default=DEFAULT_MODELS)
+    fixed = {
+        name: str(models[name].get("web_search") or "off")
+        for name in providers
+        if name in models and models[name].get("provider") in FIXED_WEB_SEARCH_PROVIDERS
+    }
+    modes = set(fixed.values())
+    if len(modes) > 1:
+        detail = ", ".join(f"{name} = {mode}" for name, mode in sorted(fixed.items()))
+        raise SystemExit(f"These providers have different fixed web search modes ({detail}). Run search-on and search-off entries separately.")
+    if requested is None:
+        return modes.pop() if modes else "off"
+    conflicting = sorted(name for name, mode in fixed.items() if mode != requested)
+    if conflicting:
+        raise SystemExit(
+            f"--web-search {requested} conflicts with {', '.join(conflicting)}, whose search mode is fixed to "
+            f"{fixed[conflicting[0]]} in models.json. Drop --web-search, or use the matching -on/-off entry."
+        )
+    return requested
+
+
+def saved_web_search_mode(root: Path, month: str, requested: str | None) -> str:
+    """Default for rescoring: the mode of the saved answers, if they share one."""
+    if requested is not None:
+        return requested
+    rows = read_jsonl(month_run_dir(root, month) / "raw_answers.jsonl")
+    modes = {raw_web_search_mode(row) for row in rows}
+    return modes.pop() if len(modes) == 1 else "off"
 
 
 def with_web_search_mode(config: dict[str, Any], web_search_mode: str) -> dict[str, Any]:
