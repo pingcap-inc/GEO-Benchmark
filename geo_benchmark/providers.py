@@ -376,6 +376,14 @@ class DoubaoProvider(ModelStudioProvider):
     label = "Volcano Engine Ark"
     key_description = "Volcano Engine Ark API key"
 
+    def _web_search_tool(self) -> dict[str, Any]:
+        # Ark rejects the bare tool (ToolNotOpen) unless a search source the
+        # account has activated is named, e.g. "doubao" (Doubao Search Custom).
+        tool = super()._web_search_tool()
+        if self.config.get("web_search_sources"):
+            tool["sources"] = list(self.config["web_search_sources"])
+        return tool
+
     def _extra_payload(self) -> dict[str, Any]:
         # Doubao Seed models think by default; Ark takes a thinking object.
         # Default to off, matching the DeepSeek providers.

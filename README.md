@@ -218,7 +218,7 @@ The Chinese models run on a separate Chinese prompt set in `geo-benchmark-zh/pro
 ./geo-bench --data-dir geo-benchmark-zh-off run --month 2026-12 --providers deepseek-zh-off --web-search off
 ```
 
-Doubao runs through Volcano Engine Ark (China, `https://ark.cn-beijing.volces.com/api/v3`) as `doubao-zh-on` and `doubao-zh-off`, using `ARK_API_KEY`. It uses Ark's Responses API with the bare `web_search` tool, and thinking is off by default (`"thinking": {"type": "disabled"}`; `"thinking": "enabled"` in `models.json` turns it on). Set `model` to the model or endpoint ID (`ep-...`) activated in the Ark console; `doubao-seed-1-6-250615` is a placeholder until it is confirmed there. Pricing is `null` until filled in from the console. Run it on the Chinese prompt set the same way:
+Doubao runs through Volcano Engine Ark (China, `https://ark.cn-beijing.volces.com/api/v3`) as `doubao-zh-on` and `doubao-zh-off`, using `ARK_API_KEY`. It uses Ark's Responses API with the `web_search` tool and `"sources": ["doubao"]` (from `web_search_sources` in `models.json`; Ark returns `ToolNotOpen` without an activated source), and thinking is off by default (`"thinking": {"type": "disabled"}`; `"thinking": "enabled"` in `models.json` turns it on). Set `model` to the model or endpoint ID (`ep-...`) activated in the Ark console; the default `doubao-seed-2-1-pro-260915` is confirmed working on our account. Pricing is `null` until filled in from the console. Run it on the Chinese prompt set the same way:
 
 ```bash
 ./geo-bench --data-dir geo-benchmark-zh-doubao-on run --month 2026-12 --providers doubao-zh-on --web-search on

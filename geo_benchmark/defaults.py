@@ -91,7 +91,7 @@ DEFAULT_MODELS = {
     # ID (ep-...) activated in the Ark console.
     "doubao-zh-on": {
         "provider": "doubao",
-        "model": "doubao-seed-1-6-250615",
+        "model": "doubao-seed-2-1-pro-260915",
         "temperature": None,
         "web_search": "on",
         "thinking": "disabled",
@@ -99,11 +99,12 @@ DEFAULT_MODELS = {
         "assumed_output_tokens": 1600,
         "searches_per_answer": 1.0,
         "env_var": "ARK_API_KEY",
+        "web_search_sources": ["doubao"],
         "base_url": "https://ark.cn-beijing.volces.com/api/v3",
     },
     "doubao-zh-off": {
         "provider": "doubao",
-        "model": "doubao-seed-1-6-250615",
+        "model": "doubao-seed-2-1-pro-260915",
         "temperature": None,
         "web_search": "off",
         "thinking": "disabled",
@@ -111,6 +112,7 @@ DEFAULT_MODELS = {
         "assumed_output_tokens": 1600,
         "searches_per_answer": 0.0,
         "env_var": "ARK_API_KEY",
+        "web_search_sources": ["doubao"],
         "base_url": "https://ark.cn-beijing.volces.com/api/v3",
     },
 }
@@ -217,7 +219,7 @@ DEFAULT_PRICING = {
             "web_search_fee": 0.0,
             "source": "Model Studio console, fill in before canonical runs",
         },
-        "doubao-seed-1-6-250615": {
+        "doubao-seed-2-1-pro-260915": {
             # Unknown until read from the console; cost estimates warn on null.
             "input_per_1m": None,
             "output_per_1m": None,

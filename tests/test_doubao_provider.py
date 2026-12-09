@@ -19,7 +19,7 @@ PROMPT = {
 ENV = {"ARK_API_KEY": "ark-test"}
 
 SEARCH_RESPONSE = {
-    "model": "doubao-seed-1-6-250615-served",
+    "model": "doubao-seed-2-1-pro-260915-served",
     "output": [
         {"type": "web_search_call", "status": "completed",
          "action": {"type": "search", "query": "AI Agent 长期记忆 数据库",
@@ -54,10 +54,10 @@ class DoubaoProviderTest(unittest.TestCase):
         self.assertEqual(captured["endpoint"], "https://ark.cn-beijing.volces.com/api/v3/responses")
         self.assertEqual(captured["headers"], {"Authorization": "Bearer ark-test"})
         payload = captured["payload"]
-        self.assertEqual(payload["model"], "doubao-seed-1-6-250615")
+        self.assertEqual(payload["model"], "doubao-seed-2-1-pro-260915")
         self.assertEqual(payload["thinking"], {"type": "disabled"})
         self.assertNotIn("enable_thinking", payload)
-        self.assertEqual(payload["tools"], [{"type": "web_search"}])
+        self.assertEqual(payload["tools"], [{"type": "web_search", "sources": ["doubao"]}])
         self.assertNotIn("max_tool_calls", payload)
         self.assertEqual(payload["max_output_tokens"], 1600)
         self.assertEqual(payload["input"][0]["content"], SYSTEM_PROMPT_ZH)
@@ -65,8 +65,8 @@ class DoubaoProviderTest(unittest.TestCase):
         self.assertEqual(result.citations, ["https://docs.pingcap.com/zh/tidb/stable"])
         self.assertEqual(result.web_search_requests, 1)
         self.assertEqual(result.fan_out_queries, ["AI Agent 长期记忆 数据库"])
-        self.assertEqual(result.model_name, "doubao-seed-1-6-250615")
-        self.assertEqual(result.model_version, "doubao-seed-1-6-250615-served")
+        self.assertEqual(result.model_name, "doubao-seed-2-1-pro-260915")
+        self.assertEqual(result.model_version, "doubao-seed-2-1-pro-260915-served")
 
     def test_search_off_sends_no_tools(self):
         captured, result = run(
@@ -76,6 +76,11 @@ class DoubaoProviderTest(unittest.TestCase):
         self.assertNotIn("tools", captured["payload"])
         self.assertEqual(captured["payload"]["thinking"], {"type": "disabled"})
         self.assertEqual(result.fan_out_status, "disabled")
+
+    def test_sources_omitted_when_not_configured(self):
+        config = {k: v for k, v in DEFAULT_MODELS["doubao-zh-on"].items() if k != "web_search_sources"}
+        captured, _ = run("doubao-zh-on", SEARCH_RESPONSE, config=config)
+        self.assertEqual(captured["payload"]["tools"], [{"type": "web_search"}])
 
     def test_thinking_enabled(self):
         config = dict(DEFAULT_MODELS["doubao-zh-on"], thinking="enabled")
@@ -95,7 +100,7 @@ class DoubaoProviderTest(unittest.TestCase):
         self.assertIn("ARK_API_KEY", ALLOWED_ENV_FILE_KEYS)
 
     def test_planned_search_follows_fixed_config_mode(self):
-        pricing = {"models": {"doubao-seed-1-6-250615": {"input_per_1m": 1.0, "output_per_1m": 2.0, "web_search_fee": 0.01}}}
+        pricing = {"models": {"doubao-seed-2-1-pro-260915": {"input_per_1m": 1.0, "output_per_1m": 2.0, "web_search_fee": 0.01}}}
         estimate = estimate_planned_cost(
             [PROMPT], ["doubao-zh-on", "doubao-zh-off"], 2, DEFAULT_MODELS, pricing, None, "off"
         )
