@@ -127,8 +127,13 @@ def classify_surface(prompt_text: str) -> str:
 
 
 def stable_hash(payload) -> str:
-    """Fingerprint of the exact prompt set. Changes if any prompt changes."""
-    blob = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+    """Fingerprint of the exact prompt set. Changes if any prompt changes.
+
+    Must match geo_benchmark.io_utils.stable_hash (ensure_ascii=False, UTF-8),
+    which reports compare it with. ASCII-only English sets hash the same
+    either way; Chinese sets only match this way.
+    """
+    blob = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(blob).hexdigest()
 
 
