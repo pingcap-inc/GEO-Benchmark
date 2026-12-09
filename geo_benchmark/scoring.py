@@ -223,7 +223,9 @@ RECOMMEND_WORDS = [
     "建议",
     "最佳选择",
     "最适合",
-    "适合",
+    # Not bare 适合 ("suited to"): it describes most listed options
+    # ("TiDB：适合多区域写入") and appears in nearly every Chinese answer,
+    # which made the first-listed product "best" by default.
     "优先考虑",
 ]
 

@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from geo_benchmark.cli import load_prompts, prepare
-from geo_benchmark.io_utils import canonical_data_root
+from geo_benchmark.io_utils import canonical_data_root, stable_hash
 
 MODULE_PATH = Path(__file__).resolve().parents[1] / "tools" / "build_prompts.py"
 SPEC = importlib.util.spec_from_file_location("build_prompts", MODULE_PATH)
@@ -81,6 +81,23 @@ class BuildZhPromptsTest(unittest.TestCase):
         ]
         groups = [p["group"] for p in build_prompts.build(rows, "2026-12", "zh", SHEET)]
         self.assertEqual(groups, ["comparison", "comparison", "accuracy"])
+
+
+class PromptSetHashTest(unittest.TestCase):
+    def test_saved_hashes_match_runtime_hash(self):
+        # Reports print the saved hash next to the runtime one; Chinese text
+        # must hash the same way in tools/build_prompts.py and io_utils.
+        repo = Path(__file__).resolve().parents[1]
+        for hash_file in list(repo.glob("geo-benchmark/prompts/*/prompt_set_hash.txt")) + list(
+            repo.glob("geo-benchmark-zh/prompts/*/prompt_set_hash.txt")
+        ):
+            data = json.loads((hash_file.parent / "prompts.json").read_text(encoding="utf-8"))
+            prompts = data["prompts"] if isinstance(data, dict) else data
+            self.assertEqual(hash_file.read_text().strip(), stable_hash(prompts), hash_file)
+
+    def test_builder_hash_matches_runtime_for_chinese(self):
+        sample = [{"prompt_text": "出海做 AI Agent 产品，用什么数据库？"}]
+        self.assertEqual(build_prompts.stable_hash(sample), stable_hash(sample))
 
 
 class PrepareZhSetTest(unittest.TestCase):

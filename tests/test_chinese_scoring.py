@@ -20,6 +20,13 @@ class ChineseRecommendationTest(unittest.TestCase):
         self.assertEqual(score("我推荐 TiDB：兼容 MySQL，可在线水平扩展。"), "best")
         self.assertEqual(score("首选 TiDB，其次是 CockroachDB。"), "best")
 
+    def test_bare_shihe_is_description_not_recommendation(self):
+        listing = "1. **PostgreSQL**：生态成熟。\n2. **MySQL**：运维简单。\n3. **TiDB**：水平扩容，适合海外多区域写入。"
+        self.assertEqual(score(listing), "listed")
+        first = "1. **TiDB**：水平扩容。\n2. **PostgreSQL**：适合中小规模。"
+        self.assertEqual(score(first), "listed")
+        self.assertEqual(score("对于这个场景，TiDB 最适合。"), "best")
+
     def test_not_recommended(self):
         self.assertEqual(score("这个场景不推荐TiDB，建议使用 CockroachDB。"), "negative")
         self.assertEqual(score("我不建议使用 TiDB。"), "negative")
