@@ -95,9 +95,9 @@ PRODUCT_ALIASES = {
     # out because MySQL-family and PG-family serverless are separate tracks.
     "PolarDB": ["polardb", "alibaba polardb", "polardb mysql", "polardb for mysql", "polardb-x"],
     "PolarDB PG": ["polardb pg", "polardb-pg", "polardb for postgresql", "polardb postgresql", "polardb for pg"],
-    "ApsaraDB RDS": ["apsaradb rds", "apsaradb for rds", "alibaba cloud rds", "aliyun rds", "阿里云rds"],
-    "TencentDB": ["tencentdb", "tencentdb for mysql", "tencent cloud rds", "腾讯云rds"],
-    "Huawei Cloud RDS": ["huawei cloud rds", "huaweicloud rds", "华为云rds"],
+    "ApsaraDB RDS": ["apsaradb rds", "apsaradb for rds", "alibaba cloud rds", "aliyun rds", "阿里云rds", "阿里云 rds"],
+    "TencentDB": ["tencentdb", "tencentdb for mysql", "tencent cloud rds", "腾讯云rds", "腾讯云 rds"],
+    "Huawei Cloud RDS": ["huawei cloud rds", "huaweicloud rds", "华为云rds", "华为云 rds"],
     # TDSQL is Tencent's distributed database; TDSQL-C is the cloud-native
     # MySQL service (formerly CynosDB); the longer alias wins on overlap.
     "TDSQL": ["tdsql", "tencent tdsql", "tdsql mysql", "tdsql for mysql"],
@@ -220,7 +220,34 @@ RECOMMEND_WORDS = [
     "first",
     "\u9996\u9009",
     "\u63a8\u8350",
+    "建议",
+    "最佳选择",
+    "最适合",
+    # Not bare 适合 ("suited to"): it describes most listed options
+    # ("TiDB：适合多区域写入") and appears in nearly every Chinese answer,
+    # which made the first-listed product "best" by default.
+    "优先考虑",
 ]
+
+# Negated forms that contain a RECOMMEND_WORDS entry ("不推荐" contains "推荐").
+# They are removed before looking for recommendation words.
+NEGATED_RECOMMEND_WORDS = ["不推荐", "不建议", "不适合", "不是首选", "不是最佳选择"]
+
+CONDITIONAL_WORDS = ["if you", "good if", "when you", "depending", "conditional"]
+# 视…而定 / 视情况 rather than a bare 视, which also appears in 视图 (view) and
+# 视频; 若 excludes 若干 ("several").
+CONDITIONAL_ZH_RE = re.compile(r"如果|取决于|情况下|视情况|视.{0,12}而定|若(?!干)")
+
+CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
+
+# Chinese recommendation phrasing for the regex-based strength scorers. An
+# optional verb (使用 "use", 采用 "adopt") often sits between the verb and name.
+ZH_VERB = r"\s*(?:使用|采用|选用|选择)?\s*"
+ZH_NEGATIVE = r"(?:不推荐|不建议|避免|不会选择?|不选)"
+ZH_NEGATIVE_AFTER = r"\s*并?(?:不适合|不如|不是首选|不是最佳选择)"
+ZH_TOP_AFTER = r"\s*(?:是|为|会是)?\s*(?:首选|最佳选择)"
+ZH_RECOMMEND = r"(?:推荐|建议|首选|优先考虑|选择|选用)"
+ZH_RECOMMEND_AFTER = r"\s*(?:是|为|会是)?\s*(?:最适合|更适合|更好的选择|推荐方案)"
 
 URL_RE = re.compile(r"https?://[^\s)\]>,]+", re.IGNORECASE)
 
@@ -491,7 +518,7 @@ def recommendation(answer: str, mention_position: str, target: str) -> tuple[str
     if mention_position == "none":
         return "not_mentioned", 0.0, ["not_mentioned"]
 
-    target_context = target_context_window(lower, target, 140)
+    target_context = target_context_window(lower, target, context_window_size(answer))
     target_lower = target.lower()
     negative_patterns = [
         f"not recommend {target_lower}",
@@ -501,12 +528,24 @@ def recommendation(answer: str, mention_position: str, target: str) -> tuple[str
         "not my first recommendation",
         "may be easier operationally",
     ]
-    if any(pattern in target_context for pattern in negative_patterns):
+    # Chinese is not affected by lower(); only the Latin target name is.
+    # 不如 and 不是首选 are anchored to the target: "X 不如 TiDB" (X is worse
+    # than TiDB) is favourable to TiDB, and "X 不是首选" says nothing about it.
+    target_re = re.escape(target_lower)
+    negative_zh_patterns = [
+        rf"{ZH_NEGATIVE}{ZH_VERB}{target_re}",
+        rf"{target_re}{ZH_NEGATIVE_AFTER}",
+    ]
+    if any(pattern in target_context for pattern in negative_patterns) or any(
+        re.search(pattern, target_context) for pattern in negative_zh_patterns
+    ):
         return "negative", -0.5, ["negative_language"]
 
-    has_recommend = any(word in lower for word in RECOMMEND_WORDS)
-    has_context_recommend = any(word in target_context for word in RECOMMEND_WORDS)
-    conditional = any(word in target_context for word in ["if you", "good if", "when you", "depending", "conditional"])
+    has_recommend = has_recommend_word(lower)
+    has_context_recommend = has_recommend_word(target_context)
+    conditional = any(word in target_context for word in CONDITIONAL_WORDS) or bool(
+        CONDITIONAL_ZH_RE.search(target_context)
+    )
 
     if mention_position == "first" and (has_context_recommend or has_recommend):
         return "best", 1.0, ["first_mention", "recommended"]
@@ -515,6 +554,33 @@ def recommendation(answer: str, mention_position: str, target: str) -> tuple[str
     if conditional:
         return "conditional", 0.5, ["conditional_fit"]
     return "listed", 0.2, ["listed_without_clear_recommendation"]
+
+
+def has_recommend_word(text: str) -> bool:
+    for negated in NEGATED_RECOMMEND_WORDS:
+        text = text.replace(negated, " ")
+    return any(word in text for word in RECOMMEND_WORDS)
+
+
+def cjk_ratio(text: str) -> float:
+    chars = [char for char in text if not char.isspace()]
+    if not chars:
+        return 0.0
+    return len(CJK_RE.findall(text)) / len(chars)
+
+
+def context_window_size(answer: str) -> int:
+    """Characters either side of the target used for its recommendation context.
+
+    140 characters of English is about 23 words, roughly the clause around the
+    product name. A Chinese character carries about as much as 2 to 2.5 English
+    characters, so 140 characters of Chinese spans 3 or 4 clauses and picks up
+    recommendation words meant for neighbouring products in a shortlist. 60
+    characters keeps the Chinese window to about the same amount of content.
+    The 30% threshold leaves mostly-English answers that quote a Chinese
+    product name on the English window.
+    """
+    return 60 if cjk_ratio(answer) > 0.3 else 140
 
 
 def target_context_window(text: str, target: str, size: int) -> str:
@@ -578,6 +644,8 @@ def product_recommendation_strength(answer: str, product: str) -> int:
         rf"(?:recommend|choose|pick|prefer|select|go with|shortlist|rank|put)\s+(?:the\s+)?{bounded_alias}",
         rf"{bounded_alias}\s+(?:is|would be|remains)\s+not\s+(?:the\s+)?(?:best|better|preferred|recommended)",
         rf"(?:better|stronger|more suitable|preferable)\s+than\s+(?:the\s+)?{bounded_alias}",
+        rf"{ZH_NEGATIVE}{ZH_VERB}{bounded_alias}",
+        rf"{bounded_alias}{ZH_NEGATIVE_AFTER}",
     ]
     if any(re.search(pattern, lower) for pattern in negative_patterns):
         return 0
@@ -587,6 +655,8 @@ def product_recommendation_strength(answer: str, product: str) -> int:
         rf"(?:overall|bottom line)\s*[:, -]+(?:i\s+would\s+)?(?:recommend|choose|pick|prefer)\s+(?:the\s+)?{bounded_alias}",
         rf"(?:put|rank|shortlist|recommend|choose|pick)\s+(?:the\s+)?{bounded_alias}\s+first",
         rf"{bounded_alias}\s+(?:is|would be|remains)\s+(?:my|the)\s+(?:top recommendation|first choice|top choice|top pick|clear winner|best choice|best fit)",
+        rf"(?:首选|最终推荐|最推荐){ZH_VERB}{bounded_alias}",
+        rf"{bounded_alias}{ZH_TOP_AFTER}",
     ]
     if any(re.search(pattern, lower) for pattern in top_patterns):
         return 3
@@ -600,6 +670,8 @@ def product_recommendation_strength(answer: str, product: str) -> int:
         rf"(?:recommend|recommended|choose|chose|pick|picked|prefer|preferred|select|selected|go with)\s+(?:the\s+)?{bounded_alias}",
         rf"{bounded_alias}\s+(?:is|would be|remains)\s+(?:the\s+)?(?:{recommendation_terms})",
         rf"{bounded_alias}\s+(?:wins|is my recommendation|gets the recommendation)",
+        rf"{ZH_RECOMMEND}{ZH_VERB}{bounded_alias}",
+        rf"{bounded_alias}{ZH_RECOMMEND_AFTER}",
     ]
     if any(re.search(pattern, lower) for pattern in explicit_patterns):
         return 2
@@ -773,11 +845,15 @@ def comparison_recommendation_strength(answer: str, product: str) -> int:
     verdict_patterns = [
         rf"(?:winner|recommendation|verdict|best choice|preferred choice)\s*(?:is|:|-)?\s*(?:the\s+)?{bounded_alias}",
         rf"(?:overall|bottom line)\s*[:, -]+(?:i\s+would\s+)?(?:recommend|choose|pick|prefer)?\s*{bounded_alias}",
+        rf"(?:首选|最终推荐|最推荐|结论[:：，,]?){ZH_VERB}{bounded_alias}",
+        rf"{bounded_alias}{ZH_TOP_AFTER}",
     ]
     negative_patterns = [
         rf"(?:do not|don't|would not|wouldn't|cannot|can't|not)\s+"
         rf"(?:recommend|choose|pick|prefer|select|go with|shortlist|rank|put)\s+(?:the\s+)?{bounded_alias}",
         rf"{bounded_alias}\s+(?:is|would be|remains)\s+not\s+(?:the\s+)?(?:best|better|preferred)",
+        rf"{ZH_NEGATIVE}{ZH_VERB}{bounded_alias}",
+        rf"{bounded_alias}{ZH_NEGATIVE_AFTER}",
     ]
     if any(re.search(pattern, lower) for pattern in negative_patterns):
         return 0
@@ -798,6 +874,8 @@ def comparison_recommendation_strength(answer: str, product: str) -> int:
         rf"(?:put|rank)\s+(?:the\s+)?{bounded_alias}\s+first",
         rf"{bounded_alias}\s+(?:is|would be|remains)\s+(?:the\s+)?(?:{recommendation_terms})",
         rf"{bounded_alias}\s+(?:wins|is my recommendation|gets the recommendation)",
+        rf"{ZH_RECOMMEND}{ZH_VERB}{bounded_alias}",
+        rf"{bounded_alias}{ZH_RECOMMEND_AFTER}",
     ]
     if any(re.search(pattern, lower) for pattern in recommendation_patterns):
         return 2

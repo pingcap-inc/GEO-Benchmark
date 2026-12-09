@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import socket
 import time
 import urllib.error
@@ -22,6 +23,23 @@ SYSTEM_PROMPT = (
     "and include source URLs when making factual product claims. "
     "Keep each answer under 220 words with a ranked shortlist when relevant."
 )
+
+# Same constraints as SYSTEM_PROMPT. The length limit is in Chinese characters
+# because a 220-word English answer is roughly 350-450 characters of Chinese.
+SYSTEM_PROMPT_ZH = (
+    "你是一名中立的技术选型顾问。"
+    "在合适时推荐具体的数据库产品，并给出简明的理由；"
+    "对产品做事实性陈述时请附上来源 URL。"
+    "每个回答请控制在 400 个汉字以内，相关时给出排序后的候选清单。"
+)
+
+
+def system_prompt_for(prompt: dict[str, Any], config: dict[str, Any] | None = None) -> str:
+    """Pick the system prompt language; English unless the prompt or model asks for zh."""
+    if prompt.get("language") == "zh" or (config or {}).get("language") == "zh":
+        return SYSTEM_PROMPT_ZH
+    return SYSTEM_PROMPT
+
 
 ANTHROPIC_MIN_OUTPUT_TOKENS = 1600
 
@@ -207,6 +225,25 @@ def mock_reasoning(products: list[str], use_case: str) -> str:
 
 class OpenAIProvider(BaseProvider):
     responses_endpoint = "https://api.openai.com/v1/responses"
+    label = "OpenAI"
+
+    def _endpoint(self) -> str:
+        return self.responses_endpoint
+
+    def _web_search_tool(self) -> dict[str, Any]:
+        return {"type": "web_search", "search_context_size": "low"}
+
+    def _max_tool_calls(self) -> int | None:
+        return int(self.config.get("web_search_max_tool_calls", 1))
+
+    def _max_output_tokens(self) -> int:
+        return max(int(self.config.get("max_output_tokens", 700)), int(self.config.get("responses_max_output_tokens", 4000)))
+
+    def _extra_payload(self) -> dict[str, Any]:
+        return {}
+
+    def _result_model(self, data: dict[str, Any]) -> tuple[str, str | None]:
+        return data.get("model", self.model), None
 
     def generate(self, prompt: dict[str, Any], run_index: int) -> ProviderResult:
         api_key = os.getenv(self.config.get("env_var") or "OPENAI_API_KEY")
@@ -217,30 +254,35 @@ class OpenAIProvider(BaseProvider):
     def _generate_with_responses_api(self, prompt: dict[str, Any], api_key: str) -> ProviderResult:
         payload = {
             "model": self.model,
-            "max_output_tokens": max(int(self.config.get("max_output_tokens", 700)), int(self.config.get("responses_max_output_tokens", 4000))),
+            "max_output_tokens": self._max_output_tokens(),
             "input": [
-                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "system", "content": system_prompt_for(prompt, self.config)},
                 {"role": "user", "content": self._input_text(prompt)},
             ],
         }
         if web_search_enabled(self.config):
-            payload["max_tool_calls"] = int(self.config.get("web_search_max_tool_calls", 1))
-            payload["tools"] = [{"type": "web_search", "search_context_size": "low"}]
+            max_tool_calls = self._max_tool_calls()
+            if max_tool_calls is not None:
+                payload["max_tool_calls"] = max_tool_calls
+            payload["tools"] = [self._web_search_tool()]
         if self.config.get("temperature") is not None:
             payload["temperature"] = self.config.get("temperature")
-        data = _post_json(self.responses_endpoint, payload, {"Authorization": f"Bearer {api_key}"})
+        payload.update(self._extra_payload())
+        data = _post_json(self._endpoint(), payload, {"Authorization": f"Bearer {api_key}"})
         answer = extract_openai_response_text(data)
         if not answer:
-            raise ProviderError(f"OpenAI returned empty content: {data.get('incomplete_details')}", retryable=False)
+            raise ProviderError(f"{self.label} returned empty content: {data.get('incomplete_details')}", retryable=False)
         usage = data.get("usage", {})
         web_search_requests = openai_web_search_request_count(data)
         fan_out_queries = extract_openai_fan_out_queries(data)
+        model_name, model_version = self._result_model(data)
         return ProviderResult(
             answer=answer,
             citations=extract_urls_from_value(data),
             input_tokens=usage.get("input_tokens", estimate_tokens(self._input_text(prompt))),
             output_tokens=usage.get("output_tokens", estimate_tokens(answer)),
-            model_name=data.get("model", self.model),
+            model_name=model_name,
+            model_version=model_version,
             web_search_requests=web_search_requests,
             fan_out_queries=fan_out_queries,
             fan_out_status=fan_out_status(
@@ -250,6 +292,74 @@ class OpenAIProvider(BaseProvider):
             ),
             raw_response=data,
         )
+
+
+class ModelStudioProvider(OpenAIProvider):
+    """DeepSeek on Alibaba Cloud Model Studio (DashScope) via its Responses API.
+
+    Separate from DeepSeekProvider (api.deepseek.com): different endpoint,
+    auth, model ids and request shape. Response parsing is OpenAI Responses
+    format, so text, citation, search-count and fan-out extraction are shared
+    with OpenAIProvider.
+    """
+
+    default_env_var = "DASHSCOPE_API_KEY"
+    workspace_env_var = "DASHSCOPE_WORKSPACE_ID"
+    label = "Model Studio"
+
+    def generate(self, prompt: dict[str, Any], run_index: int) -> ProviderResult:
+        env_var = self.config.get("env_var") or self.default_env_var
+        api_key = os.getenv(env_var)
+        if not api_key:
+            raise ProviderError(f"Missing {env_var} (Alibaba Cloud Model Studio API key)")
+        return self._generate_with_responses_api(prompt, api_key)
+
+    def _endpoint(self) -> str:
+        base_url = str(self.config.get("base_url") or "").rstrip("/")
+        if not base_url:
+            raise ProviderError(f"Missing base_url in models.json for {self.name}")
+        if "{WorkspaceId}" in base_url:
+            workspace_id = os.getenv(self.workspace_env_var)
+            if not workspace_id:
+                raise ProviderError(
+                    f"Missing {self.workspace_env_var}: base_url for {self.name} "
+                    "contains {WorkspaceId} (find it in the Model Studio console)"
+                )
+            if not re.fullmatch(r"[A-Za-z0-9-]+", workspace_id):
+                # It becomes part of the hostname; anything else could send
+                # the API key to another host.
+                raise ProviderError(
+                    f"Invalid {self.workspace_env_var}: only letters, digits and hyphens are allowed"
+                )
+            base_url = base_url.replace("{WorkspaceId}", workspace_id)
+        return f"{base_url}/responses"
+
+    def _max_tool_calls(self) -> int | None:
+        # Not documented for Model Studio; send it only when configured.
+        value = self.config.get("web_search_max_tool_calls")
+        return int(value) if value is not None else None
+
+    def _max_output_tokens(self) -> int:
+        # The 4000-token floor in OpenAIProvider covers OpenAI reasoning
+        # tokens. Thinking is off here by default, so honour models.json.
+        return int(self.config.get("max_output_tokens", 1600))
+
+    def _web_search_tool(self) -> dict[str, Any]:
+        # Model Studio documents only the bare tool. search_context_size is an
+        # OpenAI option; send it only when models.json sets it explicitly.
+        tool: dict[str, Any] = {"type": "web_search"}
+        if self.config.get("search_context_size"):
+            tool["search_context_size"] = self.config["search_context_size"]
+        return tool
+
+    def _extra_payload(self) -> dict[str, Any]:
+        # Thinking is on by default at Model Studio. Default to off, matching
+        # DeepSeekProvider: no reasoning-token cost and temperature stays live.
+        return {"enable_thinking": self.config.get("thinking") == "enabled"}
+
+    def _result_model(self, data: dict[str, Any]) -> tuple[str, str | None]:
+        # Record the requested model so audits stay stable; keep the served id.
+        return self.model, data.get("model")
 
 
 class PerplexityProvider(OpenAIProvider):
@@ -448,6 +558,8 @@ def provider_for(name: str, config: dict[str, Any]) -> BaseProvider:
         return PerplexityProvider(name, config)
     if provider == "deepseek":
         return DeepSeekProvider(name, config)
+    if provider == "modelstudio":
+        return ModelStudioProvider(name, config)
     raise ValueError(f"Unknown provider: {provider}")
 
 

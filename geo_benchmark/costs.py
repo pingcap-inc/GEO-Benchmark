@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import warnings
 from collections import defaultdict
 from typing import Any
 
@@ -8,6 +9,19 @@ from .providers import SYSTEM_PROMPT
 
 
 WEB_SEARCH_OPTIONAL_PROVIDERS = {"openai", "anthropic", "gemini", "deepseek"}
+# Providers whose search mode is fixed per models.json entry (deepseek-zh-on /
+# deepseek-zh-off) rather than set by --web-search. Matched on the entry's
+# "provider" field, since the entry key is not the provider type.
+FIXED_WEB_SEARCH_PROVIDERS = {"modelstudio"}
+
+
+def planned_web_search_mode(provider_name: str, provider_config: dict[str, Any], requested_mode: str) -> str | None:
+    """Search mode to plan for, or None when the provider has no optional search."""
+    if provider_config.get("provider") in FIXED_WEB_SEARCH_PROVIDERS:
+        return str(provider_config.get("web_search") or "off")
+    if provider_name in WEB_SEARCH_OPTIONAL_PROVIDERS:
+        return requested_mode
+    return None
 
 
 def estimate_planned_cost(
@@ -28,14 +42,15 @@ def estimate_planned_cost(
         provider_config = models_config[provider_name]
         model_name = provider_config["model"]
         price = price_for_model(pricing_config, model_name, provider_name)
-        known = all(key in price for key in ("input_per_1m", "output_per_1m"))
+        search_mode = planned_web_search_mode(provider_name, provider_config, web_search_mode)
+        known = pricing_known(price, model_name)
         pricing_complete = pricing_complete and known
-        input_rate = float(price.get("input_per_1m", 0.0))
-        output_rate = float(price.get("output_per_1m", 0.0))
-        request_fee = float(price.get("request_fee", 0.0))
+        input_rate = rate(price, "input_per_1m")
+        output_rate = rate(price, "output_per_1m")
+        request_fee = rate(price, "request_fee")
         web_search_fee = (
-            float(price.get("web_search_fee", 0.0))
-            if provider_name in WEB_SEARCH_OPTIONAL_PROVIDERS
+            rate(price, "web_search_fee")
+            if search_mode is not None
             else 0.0
         )
         history = observed.get(provider_name)
@@ -61,7 +76,7 @@ def estimate_planned_cost(
         request_count = len(prompts) * runs
         web_search_requests = (
             request_count * searches_per_answer
-            if web_search_mode == "on" and provider_name in WEB_SEARCH_OPTIONAL_PROVIDERS
+            if search_mode == "on"
             else 0.0
         )
         for prompt in prompts:
@@ -87,9 +102,7 @@ def estimate_planned_cost(
                 "input_rate_per_1m": input_rate,
                 "output_rate_per_1m": output_rate,
                 "request_fee": request_fee,
-                "web_search_mode": (
-                    web_search_mode if provider_name in WEB_SEARCH_OPTIONAL_PROVIDERS else "off"
-                ),
+                "web_search_mode": search_mode or "off",
                 "web_search_requests": web_search_requests,
                 "searches_per_answer": round(searches_per_answer, 4),
                 "searches_per_answer_source": search_assumption_source,
@@ -165,12 +178,12 @@ def estimate_actual_cost(
     pricing_complete = True
     for (provider, model), usage in sorted(grouped.items()):
         price = price_for_model(pricing_config, model, provider)
-        known = all(key in price for key in ("input_per_1m", "output_per_1m"))
+        known = pricing_known(price, model)
         pricing_complete = pricing_complete and known
-        input_rate = float(price.get("input_per_1m", 0.0))
-        output_rate = float(price.get("output_per_1m", 0.0))
-        request_fee = float(price.get("request_fee", 0.0))
-        web_search_fee = float(price.get("web_search_fee", 0.0))
+        input_rate = rate(price, "input_per_1m")
+        output_rate = rate(price, "output_per_1m")
+        request_fee = rate(price, "request_fee")
+        web_search_fee = rate(price, "web_search_fee")
         input_cost = usage["input_tokens"] / 1_000_000 * input_rate
         output_cost = usage["output_tokens"] / 1_000_000 * output_rate
         request_cost = usage["requests"] * request_fee
@@ -201,6 +214,27 @@ def estimate_actual_cost(
         "providers": rows,
         "pricing_version": pricing_config.get("pricing_version"),
     }
+
+
+def rate(price: dict[str, Any], key: str) -> float:
+    """A price field as a float; missing or null (not yet known) counts as 0."""
+    value = price.get(key)
+    return float(value) if value is not None else 0.0
+
+
+def pricing_known(price: dict[str, Any], model: str) -> bool:
+    """True when token rates are set. Warns on null rates instead of failing."""
+    keys = ("input_per_1m", "output_per_1m")
+    if not all(key in price for key in keys):
+        return False
+    if any(price[key] is None for key in keys):
+        warnings.warn(
+            f"Pricing for {model} has null token rates ({price.get('source') or 'no source'}); "
+            "its cost is reported as unknown.",
+            stacklevel=3,
+        )
+        return False
+    return True
 
 
 def price_for_model(pricing_config: dict[str, Any], model: str, provider: str) -> dict[str, Any]:
