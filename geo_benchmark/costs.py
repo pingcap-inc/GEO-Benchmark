@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import warnings
 from collections import defaultdict
+from datetime import date
 from typing import Any
 
 from .io_utils import estimate_tokens
@@ -9,10 +10,12 @@ from .providers import SYSTEM_PROMPT
 
 
 WEB_SEARCH_OPTIONAL_PROVIDERS = {"openai", "anthropic", "gemini", "deepseek"}
-# Providers whose search mode is fixed per models.json entry (deepseek-zh-on /
-# deepseek-zh-off) rather than set by --web-search. Matched on the entry's
+# Providers whose search mode is fixed per models.json entry rather than set
+# by --web-search: deepseek-zh-on/-off and doubao-zh-on/-off. Matched on the entry's
 # "provider" field, since the entry key is not the provider type.
-FIXED_WEB_SEARCH_PROVIDERS = {"modelstudio"}
+FIXED_WEB_SEARCH_PROVIDERS = {"modelstudio", "doubao"}
+# A price with a checked_on date older than this is flagged as stale.
+PRICING_MAX_AGE_DAYS = 45
 
 
 def planned_web_search_mode(provider_name: str, provider_config: dict[str, Any], requested_mode: str) -> str | None:
@@ -115,6 +118,8 @@ def estimate_planned_cost(
                 "estimated_cost_usd": round(cost, 4) if known else None,
                 "pricing_known": known,
                 "pricing_source": price.get("source"),
+                "pricing_checked_on": price.get("checked_on"),
+                "pricing_stale": pricing_stale(price, model_name),
             }
         )
     return {
@@ -204,6 +209,8 @@ def estimate_actual_cost(
                 "estimated_cost_usd": round(cost, 4) if known else None,
                 "pricing_known": known,
                 "pricing_source": price.get("source"),
+                "pricing_checked_on": price.get("checked_on"),
+                "pricing_stale": pricing_stale(price, model),
             }
         )
     return {
@@ -234,6 +241,25 @@ def pricing_known(price: dict[str, Any], model: str) -> bool:
             stacklevel=3,
         )
         return False
+    return True
+
+
+def pricing_stale(price: dict[str, Any], model: str, today: date | None = None) -> bool:
+    """True when the price's checked_on date is older than PRICING_MAX_AGE_DAYS.
+
+    Prices without a checked_on date are not flagged.
+    """
+    checked_on = price.get("checked_on")
+    if not checked_on:
+        return False
+    age = ((today or date.today()) - date.fromisoformat(checked_on)).days
+    if age <= PRICING_MAX_AGE_DAYS:
+        return False
+    warnings.warn(
+        f"Pricing for {model} was last checked on {checked_on} ({age} days ago); "
+        f"re-check {price.get('source') or 'the provider pricing page'} and update pricing.json.",
+        stacklevel=3,
+    )
     return True
 
 
