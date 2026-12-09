@@ -87,6 +87,32 @@ DEFAULT_MODELS = {
         "env_var": "DASHSCOPE_API_KEY",
         "base_url": "https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
     },
+    # Doubao on Volcano Engine Ark (China). Set model to the model or endpoint
+    # ID (ep-...) activated in the Ark console.
+    "doubao-zh-on": {
+        "provider": "doubao",
+        "model": "doubao-seed-1-6-250615",
+        "temperature": None,
+        "web_search": "on",
+        "thinking": "disabled",
+        "max_output_tokens": 1600,
+        "assumed_output_tokens": 1600,
+        "searches_per_answer": 1.0,
+        "env_var": "ARK_API_KEY",
+        "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+    },
+    "doubao-zh-off": {
+        "provider": "doubao",
+        "model": "doubao-seed-1-6-250615",
+        "temperature": None,
+        "web_search": "off",
+        "thinking": "disabled",
+        "max_output_tokens": 1600,
+        "assumed_output_tokens": 1600,
+        "searches_per_answer": 0.0,
+        "env_var": "ARK_API_KEY",
+        "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+    },
 }
 
 
@@ -190,6 +216,14 @@ DEFAULT_PRICING = {
             "request_fee": 0.0,
             "web_search_fee": 0.0,
             "source": "Model Studio console, fill in before canonical runs",
+        },
+        "doubao-seed-1-6-250615": {
+            # Unknown until read from the console; cost estimates warn on null.
+            "input_per_1m": None,
+            "output_per_1m": None,
+            "request_fee": 0.0,
+            "web_search_fee": 0.0,
+            "source": "Volcano Engine Ark console, fill in before canonical runs",
         },
         "mock-geo-buyer-v1": {
             "input_per_1m": 0.0,

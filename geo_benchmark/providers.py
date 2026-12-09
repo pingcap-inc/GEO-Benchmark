@@ -306,12 +306,13 @@ class ModelStudioProvider(OpenAIProvider):
     default_env_var = "DASHSCOPE_API_KEY"
     workspace_env_var = "DASHSCOPE_WORKSPACE_ID"
     label = "Model Studio"
+    key_description = "Alibaba Cloud Model Studio API key"
 
     def generate(self, prompt: dict[str, Any], run_index: int) -> ProviderResult:
         env_var = self.config.get("env_var") or self.default_env_var
         api_key = os.getenv(env_var)
         if not api_key:
-            raise ProviderError(f"Missing {env_var} (Alibaba Cloud Model Studio API key)")
+            raise ProviderError(f"Missing {env_var} ({self.key_description})")
         return self._generate_with_responses_api(prompt, api_key)
 
     def _endpoint(self) -> str:
@@ -360,6 +361,25 @@ class ModelStudioProvider(OpenAIProvider):
     def _result_model(self, data: dict[str, Any]) -> tuple[str, str | None]:
         # Record the requested model so audits stay stable; keep the served id.
         return self.model, data.get("model")
+
+
+class DoubaoProvider(ModelStudioProvider):
+    """Doubao on Volcano Engine Ark (China) via its OpenAI-style Responses API.
+
+    Same request and response shape as Model Studio: endpoint from base_url +
+    /responses, Bearer key, bare web_search tool, configured output limit and
+    requested model recorded as model_name. Only the key and the thinking
+    switch differ. base_url has no {WorkspaceId}, so no workspace ID is read.
+    """
+
+    default_env_var = "ARK_API_KEY"
+    label = "Volcano Engine Ark"
+    key_description = "Volcano Engine Ark API key"
+
+    def _extra_payload(self) -> dict[str, Any]:
+        # Doubao Seed models think by default; Ark takes a thinking object.
+        # Default to off, matching the DeepSeek providers.
+        return {"thinking": {"type": self.config.get("thinking", "disabled")}}
 
 
 class PerplexityProvider(OpenAIProvider):
@@ -560,6 +580,8 @@ def provider_for(name: str, config: dict[str, Any]) -> BaseProvider:
         return DeepSeekProvider(name, config)
     if provider == "modelstudio":
         return ModelStudioProvider(name, config)
+    if provider == "doubao":
+        return DoubaoProvider(name, config)
     raise ValueError(f"Unknown provider: {provider}")
 
 

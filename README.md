@@ -218,6 +218,13 @@ The Chinese models run on a separate Chinese prompt set in `geo-benchmark-zh/pro
 ./geo-bench --data-dir geo-benchmark-zh-off run --month 2026-12 --providers deepseek-zh-off --web-search off
 ```
 
+Doubao runs through Volcano Engine Ark (China, `https://ark.cn-beijing.volces.com/api/v3`) as `doubao-zh-on` and `doubao-zh-off`, using `ARK_API_KEY`. It uses Ark's Responses API with the bare `web_search` tool, and thinking is off by default (`"thinking": {"type": "disabled"}`; `"thinking": "enabled"` in `models.json` turns it on). Set `model` to the model or endpoint ID (`ep-...`) activated in the Ark console; `doubao-seed-1-6-250615` is a placeholder until it is confirmed there. Pricing is `null` until filled in from the console. Run it on the Chinese prompt set the same way:
+
+```bash
+./geo-bench --data-dir geo-benchmark-zh-doubao-on run --month 2026-12 --providers doubao-zh-on --web-search on
+./geo-bench --data-dir geo-benchmark-zh-doubao-off run --month 2026-12 --providers doubao-zh-off --web-search off
+```
+
 The audit step runs after local collection because raw answer files are not committed to this repository.
 
 Regenerate the canonical KPI report from committed scored outputs:
