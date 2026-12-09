@@ -13,6 +13,12 @@ Output: prompts.json          — the file geo-bench reads
 Usage:
     python3 build_prompts.py
     python3 build_prompts.py --month 2026-09 --out-dir geo-benchmark/prompts/2026-09
+
+Chinese prompt set (separate from the English one, read by geo-benchmark-zh*):
+    python3 build_prompts.py --language zh --tsv rows_zh.tsv --month 2026-12 \
+        --sheet-url <zh sheet URL> --out-dir ../geo-benchmark-zh/prompts/2026-12
+    Same columns; cluster, branded and funnel_stage keep their English values.
+    IDs become zh_<cluster>_NNN and each prompt gets "language": "zh".
 """
 
 import argparse
@@ -73,7 +79,24 @@ COMPARISON_MARKERS = [
     r"\binstead of\b",
     r"\breplace\b",
     r"\balternative to\b",
+    # Chinese: 对比/比较 (compare), 区别 (difference), 哪个好 (which is better),
+    # 还是 (A or B), 替代/取代/换成 (replace / switch to).
+    r"对比",
+    r"比较",
+    r"区别",
+    r"哪个(?:更)?好",
+    r"还是",
+    r"替代",
+    r"取代",
+    r"换成",
 ]
+
+LANGUAGES = {
+    # prompt_id prefix, region
+    "en": ("stable", "US"),
+    "zh": ("zh", "CN"),
+}
+DEFAULT_SHEET_URL = "https://docs.google.com/spreadsheets/d/12tyuVZkSQeK4mlSjrVn5abpOKdj7pyEHTSyCc0-3MoA"
 
 FUNNEL_WEIGHT = {"Decision": 3, "Consideration": 2, "Awareness": 2}
 
@@ -104,14 +127,24 @@ def classify_surface(prompt_text: str) -> str:
 
 
 def stable_hash(payload) -> str:
-    """Fingerprint of the exact prompt set. Changes if any prompt changes."""
-    blob = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+    """Fingerprint of the exact prompt set. Changes if any prompt changes.
+
+    Must match geo_benchmark.io_utils.stable_hash (ensure_ascii=False, UTF-8),
+    which reports compare it with. ASCII-only English sets hash the same
+    either way; Chinese sets only match this way.
+    """
+    blob = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(blob).hexdigest()
 
 
 # ---------------------------------------------------------------- build
 
-def build(rows, month: str):
+def build(rows, month: str, language: str = "en", sheet_url: str | None = None):
+    if language not in LANGUAGES:
+        raise SystemExit(f"Unknown language: {language!r}")
+    if language != "en" and not sheet_url:
+        raise SystemExit("--sheet-url is required for a non-English prompt set")
+    id_prefix, region = LANGUAGES[language]
     prompts = []
     per_cluster = Counter()
     seen_text = {}
@@ -132,7 +165,9 @@ def build(rows, month: str):
             raise SystemExit(f"Unknown funnel stage on row {rank}: {funnel!r}")
 
         # Duplicate detection: same wording twice would double-count in scoring.
-        key = re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+        # Keep CJK characters: stripping them would make every Chinese row
+        # an empty key and flag them all as duplicates.
+        key = re.sub(r"[^a-z0-9\u3400-\u4dbf\u4e00-\u9fff]+", " ", text.lower()).strip()
         if key in seen_text:
             print(f"  ! duplicate wording: row {rank} matches row {seen_text[key]}")
         else:
@@ -140,7 +175,7 @@ def build(rows, month: str):
 
         code = CLUSTER_CODES[cluster]
         per_cluster[code] += 1
-        prompt_id = f"stable_{code}_{per_cluster[code]:03d}"
+        prompt_id = f"{id_prefix}_{code}_{per_cluster[code]:03d}"
 
         if status == "retired":
             continue
@@ -153,10 +188,7 @@ def build(rows, month: str):
         source = {
             "source_type": "manual_curated",
             "validation_status": "case_pattern_validated",
-            "source_evidence_urls": [
-                "https://docs.google.com/spreadsheets/d/"
-                "12tyuVZkSQeK4mlSjrVn5abpOKdj7pyEHTSyCc0-3MoA"
-            ],
+            "source_evidence_urls": [sheet_url or DEFAULT_SHEET_URL],
             "collected_at": f"{month}-01",
             "sheet_rank": int(rank),
         }
@@ -165,7 +197,7 @@ def build(rows, month: str):
         if note:
             source["update_note"] = note
 
-        prompts.append({
+        prompt = {
             "prompt_id": prompt_id,
             "prompt_text": text,
             "prompt_type": cluster,
@@ -174,7 +206,7 @@ def build(rows, month: str):
             "brand_class": "non_branded" if group == "discovery" else "branded",
             "funnel_stage": funnel.lower(),
             "persona": icp.strip(),
-            "region": "US",
+            "region": region,
             "use_case": code,
             "intent_weight": FUNNEL_WEIGHT[funnel],
             "qualified_recommendation_opportunity": group != "accuracy",
@@ -182,7 +214,10 @@ def build(rows, month: str):
             "panel": "stable",
             "priority_score": int(score),
             "source": source,
-        })
+        }
+        if language != "en":
+            prompt["language"] = language
+        prompts.append(prompt)
 
     # Apply topic corrections only after reserving frozen cluster-based IDs.
     return apply_metadata_overrides(
@@ -195,6 +230,8 @@ def main():
     ap.add_argument("--month", default="2026-09")
     ap.add_argument("--tsv", default="rows.tsv")
     ap.add_argument("--out-dir", default=".")
+    ap.add_argument("--language", choices=sorted(LANGUAGES), default="en")
+    ap.add_argument("--sheet-url", default=None, help="Source sheet; required for --language zh.")
     args = ap.parse_args()
 
     rows = []
@@ -208,12 +245,15 @@ def main():
             rows.append(parts)
 
     print(f"Read {len(rows)} rows from {args.tsv}\n")
-    prompts = build(rows, args.month)
+    prompts = build(rows, args.month, args.language, args.sheet_url)
 
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
 
-    (out / "prompts.json").write_text(json.dumps(prompts, indent=2) + "\n")
+    # English output stays byte-identical; Chinese is written readably.
+    (out / "prompts.json").write_text(
+        json.dumps(prompts, indent=2, ensure_ascii=args.language == "en") + "\n", encoding="utf-8"
+    )
     (out / "prompt_set_hash.txt").write_text(stable_hash(prompts) + "\n")
 
     with open(out / "prompts_review.csv", "w", newline="", encoding="utf-8") as f:

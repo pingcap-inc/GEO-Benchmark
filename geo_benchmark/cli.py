@@ -380,6 +380,13 @@ def prepare(root: Path, month: str, prompt_count: int, update_ratio: float, forc
     prompts_path = prompt_dir / "prompts.json"
     if prompts_path.exists() and not force:
         return
+    if prompt_source_root(root).name.startswith("geo-benchmark-"):
+        # A separate prompt set (geo-benchmark-zh) is built from its own sheet;
+        # never fill it with the generated English seed prompts.
+        raise SystemExit(
+            f"No prompts for {month} in {prompt_dir}. Build them with "
+            "tools/build_prompts.py (see that folder's README); they are not generated."
+        )
     prompts = generate_prompts_with_previous_stable(root, month, prompt_count, update_ratio)
     prompt_hash = stable_hash(prompts)
     write_json(prompts_path, prompts)
