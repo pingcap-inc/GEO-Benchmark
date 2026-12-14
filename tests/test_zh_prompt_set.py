@@ -82,6 +82,17 @@ class BuildZhPromptsTest(unittest.TestCase):
         groups = [p["group"] for p in build_prompts.build(rows, "2026-12", "zh", SHEET)]
         self.assertEqual(groups, ["comparison", "comparison", "accuracy"])
 
+    def test_going_global_comparison_markers(self):
+        rows = [
+            zh_row(1, "TiDB Cloud 和 Aurora MySQL 应该怎么选？", branded="Branded", cluster="Competitive Comparisons"),
+            zh_row(2, "TiDB Cloud Lake、ClickHouse 和 Redshift 应该如何筛选？", branded="Branded", cluster="Competitive Comparisons"),
+            zh_row(3, "TiDB Cloud Lake、Snowflake 和 Databricks 分别适合什么工作负载？", branded="Branded", cluster="Competitive Comparisons"),
+            zh_row(4, "如何对 TiDB Cloud 与已入围的 OLTP 数据库进行测试？", branded="Branded", cluster="Competitive Comparisons"),
+            zh_row(5, "迁到 TiDB Cloud 前应该验证哪些 SQL？", branded="Branded", cluster="MySQL Scale & Migration"),
+        ]
+        groups = [p["group"] for p in build_prompts.build(rows, "2026-12", "zh", SHEET)]
+        self.assertEqual(groups, ["comparison"] * 4 + ["accuracy"])
+
 
 class PromptSetHashTest(unittest.TestCase):
     def test_saved_hashes_match_runtime_hash(self):
