@@ -89,6 +89,12 @@ COMPARISON_MARKERS = [
     r"替代",
     r"取代",
     r"换成",
+    # 怎么选 (how to choose), 筛选 (shortlist), 分别适合 (what each suits),
+    # 入围 (shortlisted options): used in the APAC team's going-global prompts.
+    r"怎么选",
+    r"筛选",
+    r"分别适合",
+    r"入围",
 ]
 
 LANGUAGES = {

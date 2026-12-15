@@ -78,5 +78,35 @@
     "searches_per_answer": 0.0,
     "env_var": "DASHSCOPE_API_KEY",
     "base_url": "https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+  },
+  "doubao-zh-on": {
+    "provider": "doubao",
+    "model": "doubao-seed-2-1-pro-260915",
+    "temperature": null,
+    "web_search": "on",
+    "thinking": "disabled",
+    "max_output_tokens": 1600,
+    "assumed_output_tokens": 1600,
+    "searches_per_answer": 1.0,
+    "env_var": "ARK_API_KEY",
+    "web_search_sources": [
+      "doubao"
+    ],
+    "base_url": "https://ark.cn-beijing.volces.com/api/v3"
+  },
+  "doubao-zh-off": {
+    "provider": "doubao",
+    "model": "doubao-seed-2-1-pro-260915",
+    "temperature": null,
+    "web_search": "off",
+    "thinking": "disabled",
+    "max_output_tokens": 1600,
+    "assumed_output_tokens": 1600,
+    "searches_per_answer": 0.0,
+    "env_var": "ARK_API_KEY",
+    "web_search_sources": [
+      "doubao"
+    ],
+    "base_url": "https://ark.cn-beijing.volces.com/api/v3"
   }
 }
