@@ -87,6 +87,34 @@ DEFAULT_MODELS = {
         "env_var": "DASHSCOPE_API_KEY",
         "base_url": "https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
     },
+    # Doubao on Volcano Engine Ark (China). Set model to the model or endpoint
+    # ID (ep-...) activated in the Ark console.
+    "doubao-zh-on": {
+        "provider": "doubao",
+        "model": "doubao-seed-2-1-pro-260915",
+        "temperature": None,
+        "web_search": "on",
+        "thinking": "disabled",
+        "max_output_tokens": 1600,
+        "assumed_output_tokens": 1600,
+        "searches_per_answer": 1.0,
+        "env_var": "ARK_API_KEY",
+        "web_search_sources": ["doubao"],
+        "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+    },
+    "doubao-zh-off": {
+        "provider": "doubao",
+        "model": "doubao-seed-2-1-pro-260915",
+        "temperature": None,
+        "web_search": "off",
+        "thinking": "disabled",
+        "max_output_tokens": 1600,
+        "assumed_output_tokens": 1600,
+        "searches_per_answer": 0.0,
+        "env_var": "ARK_API_KEY",
+        "web_search_sources": ["doubao"],
+        "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+    },
 }
 
 
@@ -111,7 +139,7 @@ DEFAULT_TARGETS = {
 
 
 DEFAULT_PRICING = {
-    "pricing_version": "2026-09-03",
+    "pricing_version": "2026-12-09",
     "currency": "USD",
     "notes": [
         "Prices are editable planning defaults; always verify provider billing pages before a production run.",
@@ -176,12 +204,15 @@ DEFAULT_PRICING = {
             "source": "https://api-docs.deepseek.com/quick_start/pricing",
         },
         "deepseek-v4.1-flash-1017": {
-            # Unknown until read from the console; cost estimates warn on null.
-            "input_per_1m": None,
-            "output_per_1m": None,
+            "input_per_1m": 0.30,
+            "output_per_1m": 1.20,
             "request_fee": 0.0,
             "web_search_fee": 0.0,
-            "source": "Model Studio console, fill in before canonical runs",
+            "source": "https://www.alibabacloud.com/help/en/model-studio/deepseek-v4-1-flash",
+            # Re-check after this date; estimates warn once it is older than
+            # PRICING_MAX_AGE_DAYS.
+            "checked_on": "2026-12-09",
+            "note": "Singapore (International) peak rate, which our key uses. Off-peak (22:00-08:00 UTC+8) is half. Beijing peak is 0.283/1.131. No separate web search fee is listed.",
         },
         "deepseek-v4.1-flash": {
             # Unknown until read from the console; cost estimates warn on null.
@@ -190,6 +221,22 @@ DEFAULT_PRICING = {
             "request_fee": 0.0,
             "web_search_fee": 0.0,
             "source": "Model Studio console, fill in before canonical runs",
+        },
+        "doubao-seed-2-1-pro-260915": {
+            # Ark bills in RMB; the USD rates are native / fx_cny_per_usd.
+            "input_per_1m": 0.9009,
+            "output_per_1m": 4.5045,
+            "request_fee": 0.0,
+            "web_search_fee": 0.000601,
+            "native_currency": "CNY",
+            "fx_cny_per_usd": 6.66,
+            "native_input_per_1m": 6.0,
+            "native_output_per_1m": 30.0,
+            "native_web_search_fee": 0.004,
+            "source": "https://docs.volcengine.com/docs/82379/1544106",
+            "web_search_source": "https://ark.volcengine.com/region:cn-beijing/docs/online-content-plugin-pricing",
+            "checked_on": "2026-12-09",
+            "note": "Ark regular online inference, input tier 0-1024K. Search fee is the published public-web rate (4 RMB per 1,000 calls, first 20K a month free); the Doubao Search Custom rate is not published and may differ. USD converted at fx_cny_per_usd.",
         },
         "mock-geo-buyer-v1": {
             "input_per_1m": 0.0,

@@ -11,10 +11,25 @@ def ensure_dir(path: Path) -> None:
 
 
 def canonical_data_root(root: Path) -> Path:
-    """Return the shared canonical data root for provider-specific run directories."""
-    if root.name.startswith("geo-benchmark-"):
-        return root.parent / "geo-benchmark"
-    return root
+    """Return the shared canonical data root for provider-specific run directories.
+
+    A ``geo-benchmark-*`` directory with its own ``prompts/`` folder is a
+    separate prompt set (``geo-benchmark-zh``) and is its own root. Run
+    directories map to the closest such set by name (``geo-benchmark-zh-on``
+    reads ``geo-benchmark-zh``), otherwise to the English ``geo-benchmark``.
+    ``prepare`` writes prompts only to the root, so run directories never gain
+    a ``prompts/`` folder of their own.
+    """
+    if not root.name.startswith("geo-benchmark-"):
+        return root
+    if (root / "prompts").is_dir():
+        return root
+    parts = root.name.split("-")
+    for end in range(len(parts) - 1, 2, -1):
+        candidate = root.parent / "-".join(parts[:end])
+        if (candidate / "prompts").is_dir():
+            return candidate
+    return root.parent / "geo-benchmark"
 
 
 def read_json(path: Path, default: Any | None = None) -> Any:

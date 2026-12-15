@@ -173,12 +173,13 @@ class NullPricingTest(unittest.TestCase):
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter("always")
             estimate = estimate_planned_cost(
-                [PROMPT], ["deepseek-zh-on", "deepseek"], 1, DEFAULT_MODELS, DEFAULT_PRICING, None, "on"
+                [PROMPT], ["deepseek-zh-off", "deepseek"], 1, DEFAULT_MODELS, DEFAULT_PRICING, None, "off"
             )
-        self.assertTrue(any("deepseek-v4.1-flash-1017" in str(w.message) for w in caught))
+        # deepseek-v4.1-flash (search off) is still unpriced.
+        self.assertTrue(any("deepseek-v4.1-flash " in str(w.message) for w in caught))
         rows = {row["provider"]: row for row in estimate["providers"]}
-        self.assertIsNone(rows["deepseek-zh-on"]["estimated_cost_usd"])
-        self.assertFalse(rows["deepseek-zh-on"]["pricing_known"])
+        self.assertIsNone(rows["deepseek-zh-off"]["estimated_cost_usd"])
+        self.assertFalse(rows["deepseek-zh-off"]["pricing_known"])
         self.assertIsNotNone(rows["deepseek"]["estimated_cost_usd"])
         self.assertIsNone(estimate["total_estimated_cost_usd"])
 
