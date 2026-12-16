@@ -99,7 +99,7 @@ class SemanticFactJudgeTests(unittest.TestCase):
         ) as request:
             result = judge.judge_answer({"prompt_id": "stable_agentinfra_007"}, "Agent state", "hash")
         payload = request.call_args.args[1]
-        self.assertEqual(payload["model"], "gpt-5-mini")
+        self.assertEqual(payload["model"], "gpt-5.4-mini")
         self.assertEqual(payload["max_output_tokens"], 4000)
         schema = payload["text"]["format"]
         self.assertEqual(schema["type"], "json_schema")

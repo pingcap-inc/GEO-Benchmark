@@ -123,7 +123,7 @@ DATA_DIR=geo-benchmark-dry-run MONTH=2026-09 PROVIDERS=mock FACT_JUDGE=mock ./sc
   --month 2026-09 \
   --fact-judge live \
   --fact-judge-provider openai \
-  --fact-judge-model gpt-5-mini
+  --fact-judge-model gpt-5.4-mini
 ```
 
 Only `READY_FOR_JUDGE` facts are evaluated. `REVIEW_REQUIRED` facts remain
@@ -191,7 +191,7 @@ After updating the code, re-score the existing five-answer canary:
 ./geo-bench --data-dir geo-benchmark-live-canary score \
   --month 2026-09 --targets TiDB --web-search off \
   --fact-judge live --fact-judge-provider openai \
-  --fact-judge-model gpt-5-mini --fact-judge-retries 1
+  --fact-judge-model gpt-5.4-mini --fact-judge-retries 1
 ```
 
 This does not collect answers again. It preserves the raw answers, reuses valid
@@ -295,7 +295,7 @@ Semantics:
 The standard OpenAI execution policy is:
 
 ```text
-primary:  gpt-5-mini, max_output_tokens=1600
+primary:  gpt-5.4-mini, max_output_tokens=1600
 fallback: gpt-4o-mini, max_output_tokens=1000
 ```
 

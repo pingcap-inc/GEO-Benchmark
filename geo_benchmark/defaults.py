@@ -13,7 +13,7 @@ DEFAULT_MODELS = {
     },
     "openai": {
         "provider": "openai",
-        "model": "gpt-5-mini",
+        "model": "gpt-5.4-mini",
         "temperature": None,
         "max_output_tokens": 1600,
         "assumed_output_tokens": 1600,
@@ -92,6 +92,15 @@ DEFAULT_PRICING = {
         "Per-token prices are per 1M tokens. Per-request prices are per request.",
     ],
     "models": {
+        "gpt-5.4-mini": {
+            "input_per_1m": 0.75,
+            "output_per_1m": 4.50,
+            "request_fee": 0.0,
+            "web_search_fee": 0.01,
+            "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini",
+            "web_search_source": "https://developers.openai.com/api/docs/pricing",
+            "checked_on": "2026-12-16",
+        },
         "gpt-5-mini": {
             "input_per_1m": 0.25,
             "output_per_1m": 2.00,

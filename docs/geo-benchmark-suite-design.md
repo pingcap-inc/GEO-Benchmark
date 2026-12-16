@@ -223,7 +223,7 @@ Flow:
 OpenAI default policy:
 
 ```text
-primary model: gpt-5-mini
+primary model: gpt-5.4-mini
 primary max output tokens: 1600
 fallback model: gpt-4o-mini
 fallback max output tokens: 1000
