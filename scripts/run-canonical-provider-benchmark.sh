@@ -8,10 +8,11 @@ PROMPTS="${PROMPTS:-120}"
 UPDATE_RATIO="${UPDATE_RATIO:-0.3}"
 ASSUMED_OUTPUT_TOKENS="${ASSUMED_OUTPUT_TOKENS:-}"
 FORCE="${FORCE:-0}"
-RETRIES="${RETRIES:-1}"
+# Empty RETRIES uses each provider's configured retries (default 1).
+RETRIES="${RETRIES:-}"
 
 if [[ -z "$VIEW" ]]; then
-  echo "Usage: VIEW=<anthropic-on|openai-on|anthropic-off|openai-off|gemini-on|gemini-off|perplexity-on|deepseek-on|deepseek-off> MONTH=2026-08 FORCE=1 $0" >&2
+  echo "Usage: VIEW=<anthropic-on|openai-on|anthropic-off|openai-off|gemini-on|gemini-off|perplexity-on|deepseek-on|deepseek-off|chatgpt-consumer-on> MONTH=2026-08 FORCE=1 $0" >&2
   exit 2
 fi
 
@@ -72,9 +73,15 @@ case "$VIEW" in
     WEB_SEARCH="off"
     EXPECTED_MODEL="deepseek-flash"
     ;;
+  chatgpt-consumer-on)
+    DATA_DIR="geo-benchmark-websearch-on"
+    PROVIDERS="chatgpt_consumer"
+    WEB_SEARCH="on"
+    EXPECTED_MODEL="chatgpt-consumer"
+    ;;
   *)
     echo "Unknown VIEW: $VIEW" >&2
-    echo "Valid views: anthropic-on, openai-on, anthropic-off, openai-off, gemini-on, gemini-off, perplexity-on, deepseek-on, deepseek-off" >&2
+    echo "Valid views: anthropic-on, openai-on, anthropic-off, openai-off, gemini-on, gemini-off, perplexity-on, deepseek-on, deepseek-off, chatgpt-consumer-on" >&2
     exit 2
     ;;
 esac
@@ -92,13 +99,16 @@ run_args=(
   --runs "$RUNS"
   --prompts "$PROMPTS"
   --update-ratio "$UPDATE_RATIO"
-  --retries "$RETRIES"
   --web-search "$WEB_SEARCH"
   --no-fallback
 )
 
 if [[ -n "$ASSUMED_OUTPUT_TOKENS" ]]; then
   run_args+=(--assumed-output-tokens "$ASSUMED_OUTPUT_TOKENS")
+fi
+
+if [[ -n "$RETRIES" ]]; then
+  run_args+=(--retries "$RETRIES")
 fi
 
 if [[ "$FORCE" == "1" ]]; then

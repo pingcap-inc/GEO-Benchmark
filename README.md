@@ -202,12 +202,14 @@ VIEW=gemini-off MONTH=2026-08 FORCE=1 ./scripts/run-canonical-provider-benchmark
 VIEW=perplexity-on MONTH=2026-08 FORCE=1 ./scripts/run-canonical-provider-benchmark.sh
 VIEW=deepseek-on MONTH=2026-08 FORCE=1 ./scripts/run-canonical-provider-benchmark.sh
 VIEW=deepseek-off MONTH=2026-08 FORCE=1 ./scripts/run-canonical-provider-benchmark.sh
+VIEW=chatgpt-consumer-on MONTH=2026-08 FORCE=1 ./scripts/run-canonical-provider-benchmark.sh
 ```
 
 This command collects raw answers, scores them, writes reports, and audits that the run has one successful answer per prompt in that month's prompt set (six scored target rows each), the expected provider/mode, and the expected model. The expected answer count is derived from the month's `prompts.json`; override it with `--expected-answers` on `audit-canonical-provider-run.py` if needed. Fallback is disabled for canonical runs.
 For OpenAI, canonical on/off runs both use the Responses API; the only intended difference is whether the web search tool is enabled.
 Gemini grounds through the `google_search` tool, so it has both `gemini-on` and `gemini-off` views; Perplexity Sonar is always web-grounded, so its only canonical view is `perplexity-on`.
 DeepSeek runs through DeepSeek's Anthropic-compatible endpoint (`DEEPSEEK_API_KEY`), with thinking mode off by default (`"thinking": "enabled"` in `models.json` turns it on). `deepseek-on` writes to `geo-benchmark-websearch-on` and `deepseek-off` to `geo-benchmark-deepseek`. Pricing also covers `deepseek-v4-pro`, so changing the model in `models.json` keeps cost estimates working.
+`chatgpt_consumer` captures what people see in the ChatGPT app: logged-out ChatGPT search answers collected through DataForSEO's ChatGPT LLM Scraper (`DATAFORSEO_LOGIN` and `DATAFORSEO_PASSWORD`). Its answers are scored like every other provider's, and the OpenAI API provider stays as a separate model-only check. Unlike the API providers, the prompt is sent exactly as a user would type it, with no advisor system prompt or persona preamble, so its scores are not a like-for-like comparison with the API views. ChatGPT decides for itself whether to search (`"force_web_search": true` in `models.json` forces it). Location and language default to the US (`location_code` 2840) and English. Each call can take up to about 120 seconds, so this provider runs 10 requests at a time (`max_concurrency`, capped at DataForSEO's limit of 30; `--concurrency` overrides it). It retries 3 times with jittered backoff on timeouts and on DataForSEO status codes that can succeed on retry. Cost is $0.004 per call and is included in the pre-run estimate. `chatgpt-consumer-on` writes to `geo-benchmark-websearch-on`; answers are recorded as model `chatgpt-consumer`, with the ChatGPT model DataForSEO reports in `model_version`.
 
 The audit step runs after local collection because raw answer files are not committed to this repository.
 

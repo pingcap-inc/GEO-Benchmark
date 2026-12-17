@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import socket
 import time
 import urllib.error
@@ -12,6 +13,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from typing import Any
 
+from .dataforseo import DataForSEOCredentialsError, dataforseo_auth_header
 from .io_utils import estimate_tokens, stable_hash
 from .scoring import comparison_products, is_comparison_prompt
 
@@ -390,6 +392,96 @@ class DeepSeekProvider(AnthropicProvider):
         return self.model, data.get("model")
 
 
+# DataForSEO task codes worth another attempt: upstream/engine failures,
+# timeouts (40107 and 50401 are not charged), rate and concurrency limits, and
+# tasks still queued. Everything else (auth, balance, invalid fields, no
+# results) fails the same way on retry.
+DATAFORSEO_RETRYABLE_CODES = {
+    40101, 40103, 40107, 40202, 40209, 40601, 40602,
+    50000, 50001, 50301, 50303, 50304, 50401,
+}
+# DataForSEO allows 30 simultaneous live requests per account.
+DATAFORSEO_MAX_CONCURRENCY = 30
+
+
+class ChatGPTConsumerProvider(BaseProvider):
+    """Logged-out ChatGPT search answers via DataForSEO's ChatGPT LLM Scraper.
+
+    Unlike the API providers this sends the prompt exactly as a user would
+    type it: no system prompt and no persona preamble. ChatGPT decides itself
+    whether to search unless force_web_search is set.
+    """
+
+    endpoint = "https://api.dataforseo.com/v3/ai_optimization/chat_gpt/llm_scraper/live/advanced"
+
+    def generate(self, prompt: dict[str, Any], run_index: int) -> ProviderResult:
+        try:
+            auth = dataforseo_auth_header()
+        except DataForSEOCredentialsError as exc:
+            raise ProviderError(str(exc)) from exc
+        task: dict[str, Any] = {
+            "keyword": prompt["prompt_text"],
+            "location_code": int(self.config.get("location_code", 2840)),
+            "language_code": self.config.get("language_code", "en"),
+        }
+        if self.config.get("force_web_search"):
+            task["force_web_search"] = True
+        data = _post_json(
+            self.endpoint,
+            [task],
+            {"Authorization": auth},
+            timeout=float(self.config.get("request_timeout_seconds", 180)),
+        )
+        result = dataforseo_single_result(data)
+        answer = str(result.get("markdown") or "")
+        if not answer.strip():
+            raise ProviderError("ChatGPT scraper returned an empty answer", retryable=True)
+        citations = unique_strings(
+            [str(source.get("url")) for source in result.get("sources") or [] if source.get("url")]
+        )
+        queries = unique_strings(string_values(result.get("fan_out_queries")))
+        searched = bool(result.get("search_results") or result.get("sources") or queries)
+        search_requests = 1 if searched else 0
+        return ProviderResult(
+            answer=answer,
+            citations=citations,
+            # Billed per call, not per token; these only feed usage reports.
+            input_tokens=estimate_tokens(prompt["prompt_text"]),
+            output_tokens=estimate_tokens(answer),
+            # Record a stable surface name so canonical audits do not churn
+            # when OpenAI changes the model behind logged-out ChatGPT.
+            model_name=self.model,
+            model_version=result.get("model"),
+            web_search_requests=search_requests,
+            fan_out_queries=queries,
+            fan_out_status=fan_out_status(True, search_requests, queries),
+            stop_reason=None,
+        )
+
+
+def dataforseo_single_result(data: Any) -> dict[str, Any]:
+    """Return the one result of a one-task live call, or raise ProviderError."""
+    if not isinstance(data, dict):
+        raise ProviderError("DataForSEO returned a non-object response", retryable=True)
+    for code, message in [(data.get("status_code"), data.get("status_message"))] + [
+        (task.get("status_code"), task.get("status_message")) for task in data.get("tasks") or []
+    ]:
+        try:
+            code_int = int(code)
+        except (TypeError, ValueError):
+            raise ProviderError(f"DataForSEO response without a status code: {message}", retryable=True)
+        if code_int != 20000:
+            raise ProviderError(
+                f"DataForSEO {code_int}: {message}",
+                retryable=code_int in DATAFORSEO_RETRYABLE_CODES,
+            )
+    tasks = data.get("tasks") or []
+    results = (tasks[0].get("result") or []) if tasks else []
+    if not results or not isinstance(results[0], dict):
+        raise ProviderError("DataForSEO task returned no result", retryable=True)
+    return results[0]
+
+
 class GeminiProvider(BaseProvider):
     def generate(self, prompt: dict[str, Any], run_index: int) -> ProviderResult:
         api_key = os.getenv(self.config.get("env_var") or "GEMINI_API_KEY")
@@ -448,6 +540,8 @@ def provider_for(name: str, config: dict[str, Any]) -> BaseProvider:
         return PerplexityProvider(name, config)
     if provider == "deepseek":
         return DeepSeekProvider(name, config)
+    if provider == "chatgpt_consumer":
+        return ChatGPTConsumerProvider(name, config)
     raise ValueError(f"Unknown provider: {provider}")
 
 
@@ -619,7 +713,12 @@ def perplexity_web_search_request_count(data: dict[str, Any]) -> int:
     return 1
 
 
-def _post_json(endpoint: str, payload: dict[str, Any], headers: dict[str, str]) -> dict[str, Any]:
+def _post_json(
+    endpoint: str,
+    payload: Any,
+    headers: dict[str, str],
+    timeout: float = 90,
+) -> dict[str, Any]:
     body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
         endpoint,
@@ -631,7 +730,7 @@ def _post_json(endpoint: str, payload: dict[str, Any], headers: dict[str, str]) 
         },
     )
     try:
-        with urllib.request.urlopen(req, timeout=90) as response:
+        with urllib.request.urlopen(req, timeout=timeout) as response:
             return json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")
@@ -659,4 +758,16 @@ def run_with_retries(provider: BaseProvider, prompt: dict[str, Any], run_index: 
                 raise
             if not exc.retryable or attempt > retries:
                 raise
-            time.sleep(min(2**attempt, 10))
+            time.sleep(retry_delay(provider.config, attempt))
+
+
+def retry_delay(config: dict[str, Any], attempt: int) -> float:
+    """Exponential backoff, capped by retry_backoff_max_seconds (default 10).
+
+    With retry_jitter set, add up to half the delay at random so concurrent
+    workers that failed together do not retry in lockstep.
+    """
+    delay = float(min(2**attempt, float(config.get("retry_backoff_max_seconds", 10))))
+    if config.get("retry_jitter"):
+        delay += random.uniform(0, delay / 2)
+    return delay
