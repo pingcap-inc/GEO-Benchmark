@@ -94,7 +94,7 @@ class CoverageValidationError(ValueError):
 class JudgeSettings:
     mode: str = "off"
     provider: str = "openai"
-    model: str = "gpt-5-mini"
+    model: str = "gpt-5.4-mini"
     retries: int = 1
 
 

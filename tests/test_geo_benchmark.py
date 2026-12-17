@@ -1529,6 +1529,11 @@ class GeoBenchmarkTests(unittest.TestCase):
     def test_auto_fallback_skips_auth_and_quota_errors(self):
         self.assertFalse(fallback_error_is_eligible({"error": "Missing OPENAI_API_KEY"}))
         self.assertFalse(fallback_error_is_eligible({"error": "HTTP 429: insufficient_quota"}))
+        self.assertFalse(
+            fallback_error_is_eligible(
+                {"error": 'HTTP 404: {"error": {"message": "The model `gpt-5-mini` has been deprecated", "code": "model_not_found"}}'}
+            )
+        )
         self.assertTrue(fallback_error_is_eligible({"error": "OpenAI returned empty content"}))
 
     def test_report_writes_single_markdown_with_stable_schema(self):

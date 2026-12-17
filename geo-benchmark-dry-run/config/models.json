@@ -10,7 +10,7 @@
   },
   "openai": {
     "provider": "openai",
-    "model": "gpt-5-mini",
+    "model": "gpt-5.4-mini",
     "temperature": null,
     "max_output_tokens": 1600,
     "assumed_output_tokens": 1600,

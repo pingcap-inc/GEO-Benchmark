@@ -319,7 +319,7 @@ def add_fact_judge_args(parser: argparse.ArgumentParser) -> None:
         help="Write semantic TiDB fact results beside the legacy score.",
     )
     parser.add_argument("--fact-judge-provider", default="openai")
-    parser.add_argument("--fact-judge-model", default="gpt-5-mini")
+    parser.add_argument("--fact-judge-model", default="gpt-5.4-mini")
     parser.add_argument("--fact-judge-retries", type=int, default=1)
 
 
@@ -765,6 +765,9 @@ def fallback_error_is_eligible(row: dict[str, Any]) -> bool:
         "unauthorized",
         "forbidden",
         "billing",
+        # A retired or unknown primary model must fail loudly, not be
+        # silently replaced by the fallback model (which may not search).
+        "model_not_found",
     ]
     return not any(term in error for term in blocked_terms)
 

@@ -27,7 +27,7 @@ case "$VIEW" in
     DATA_DIR="geo-benchmark-websearch-on"
     PROVIDERS="openai"
     WEB_SEARCH="on"
-    EXPECTED_MODEL="gpt-5-mini-2025-08-07"
+    EXPECTED_MODEL="gpt-5.4-mini-2026-03-17"
     ;;
   anthropic-off)
     DATA_DIR="geo-benchmark"
@@ -39,7 +39,7 @@ case "$VIEW" in
     DATA_DIR="geo-benchmark-openai"
     PROVIDERS="openai"
     WEB_SEARCH="off"
-    EXPECTED_MODEL="gpt-5-mini-2025-08-07"
+    EXPECTED_MODEL="gpt-5.4-mini-2026-03-17"
     ;;
   gemini-on)
     # Gemini grounds through the google_search tool.
