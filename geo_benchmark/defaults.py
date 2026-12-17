@@ -61,6 +61,23 @@ DEFAULT_MODELS = {
         "searches_per_answer": 1.0,
         "env_var": "DEEPSEEK_API_KEY",
     },
+    "chatgpt_consumer": {
+        # Logged-out ChatGPT search answers via DataForSEO's ChatGPT LLM
+        # Scraper (live mode, one task per call, up to ~120 s each).
+        "provider": "chatgpt_consumer",
+        "model": "chatgpt-consumer",
+        "location_code": 2840,
+        "language_code": "en",
+        "force_web_search": False,
+        "max_concurrency": 10,
+        "retries": 3,
+        "retry_backoff_max_seconds": 60,
+        "retry_jitter": True,
+        "request_timeout_seconds": 180,
+        "assumed_output_tokens": 600,
+        "searches_per_answer": 1.0,
+        "env_vars": ["DATAFORSEO_LOGIN", "DATAFORSEO_PASSWORD"],
+    },
 }
 
 
@@ -148,6 +165,14 @@ DEFAULT_PRICING = {
             "request_fee": 0.0,
             "web_search_fee": 0.0,
             "source": "https://api-docs.deepseek.com/quick_start/pricing",
+        },
+        "chatgpt-consumer": {
+            # Billed per live call, not per token.
+            "input_per_1m": 0.0,
+            "output_per_1m": 0.0,
+            "request_fee": 0.004,
+            "web_search_fee": 0.0,
+            "source": "https://dataforseo.com/pricing/ai-optimization/llm-scraper",
         },
         "mock-geo-buyer-v1": {
             "input_per_1m": 0.0,

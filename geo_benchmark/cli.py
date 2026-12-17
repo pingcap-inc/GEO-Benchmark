@@ -9,6 +9,7 @@ import os
 import re
 import sys
 import uuid
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
@@ -22,7 +23,7 @@ from .fact_judge import (
     validate_fact_coverage,
 )
 from .io_utils import canonical_data_root, ensure_dir, file_hash, previous_month, read_json, read_jsonl, stable_hash, write_json, write_jsonl
-from .providers import ProviderError, provider_for, run_with_retries
+from .providers import DATAFORSEO_MAX_CONCURRENCY, ProviderError, provider_for, run_with_retries
 from .prompt_research import PromptResearchError, ResearchSettings, run_prompt_research
 from .reports import write_reports, fmt_optional, format_cost
 from .scoring import aggregate_scores, score_answers
@@ -49,7 +50,8 @@ def main(argv: list[str] | None = None) -> int:
     run_p.add_argument("--prompts", type=int, default=120)
     run_p.add_argument("--update-ratio", type=float, default=0.3)
     run_p.add_argument("--assumed-output-tokens", type=int, default=None)
-    run_p.add_argument("--retries", type=int, default=1)
+    run_p.add_argument("--retries", type=int, default=None, help="Retries per answer (default: provider's configured retries, else 1).")
+    run_p.add_argument("--concurrency", type=int, default=None, help="Concurrent requests per provider (default: provider's max_concurrency, else 1).")
     run_p.add_argument("--web-search", choices=["off", "on"], default="off", help="Enable provider web search in low mode where supported.")
     run_p.add_argument("--force", action="store_true", help="Overwrite raw/scored/report outputs for the month.")
     run_p.add_argument("--no-fallback", action="store_true", help="Do not auto-retry failed answers with configured fallback models.")
@@ -124,7 +126,7 @@ def main(argv: list[str] | None = None) -> int:
     research_p.add_argument("--skip-semrush", action="store_true")
 
     env_p = sub.add_parser("check-env", help="Check configured provider API keys without printing secrets.")
-    env_p.add_argument("--providers", default="openai,anthropic,gemini,perplexity,deepseek")
+    env_p.add_argument("--providers", default="openai,anthropic,gemini,perplexity,deepseek,chatgpt_consumer")
 
     args = parser.parse_args(argv)
     root = Path(args.data_dir)
@@ -141,9 +143,9 @@ def main(argv: list[str] | None = None) -> int:
         prompt_ids = selected_prompt_ids(root, args.month, args.only_prompt_type, args.only_prompt_ids)
         planned = planned_cost(root, args.month, providers, args.runs, args.assumed_output_tokens, args.web_search, prompt_ids)
         confirm_live_run(root, providers, planned, args.yes)
-        collect(root, args.month, providers, args.runs, args.retries, args.force, prompt_ids, args.web_search)
+        collect(root, args.month, providers, args.runs, args.retries, args.force, prompt_ids, args.web_search, args.concurrency)
         if not args.no_fallback:
-            for result in retry_configured_errors(root, args.month, providers, args.retries, args.web_search):
+            for result in retry_configured_errors(root, args.month, providers, args.retries if args.retries is not None else 1, args.web_search):
                 if result["attempted"]:
                     print(
                         f"Auto fallback for {result['provider']} with {result['model']}: "
@@ -292,12 +294,19 @@ def main(argv: list[str] | None = None) -> int:
     return 1
 
 
+def provider_env_vars(config: dict[str, Any]) -> list[str]:
+    """Credential variables a provider needs: env_vars (a list) or env_var."""
+    if config.get("env_vars"):
+        return [str(name) for name in config["env_vars"]]
+    return [str(config["env_var"])] if config.get("env_var") else []
+
+
 ENV_LINE_RE = re.compile(r"^(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)=(.*)$")
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 # Only credentials are read from .env files. Anything else (HTTPS_PROXY,
 # SSL_CERT_FILE, PYTHON*, ...) could redirect or intercept provider traffic.
 ALLOWED_ENV_FILE_KEYS = frozenset(
-    {str(cfg["env_var"]) for cfg in DEFAULT_MODELS.values() if cfg.get("env_var")}
+    {name for cfg in DEFAULT_MODELS.values() for name in provider_env_vars(cfg)}
     | {"SEMRUSH_API_KEY", "DATAFORSEO_LOGIN", "DATAFORSEO_PASSWORD"}
 )
 
@@ -420,11 +429,17 @@ def collect(
     month: str,
     provider_names: list[str],
     runs: int,
-    retries: int,
+    retries: int | None,
     force: bool,
     prompt_ids: set[str] | None = None,
     web_search_mode: str = "off",
+    concurrency: int | None = None,
 ) -> None:
+    """Collect missing raw answers.
+
+    retries=None uses each provider's configured "retries" (default 1).
+    concurrency=None uses each provider's "max_concurrency" (default 1).
+    """
     prompts = load_prompts(root, month)
     if prompt_ids is not None:
         prompts = [prompt for prompt in prompts if prompt["prompt_id"] in prompt_ids]
@@ -443,83 +458,121 @@ def collect(
         ]
         write_jsonl(raw_path, retained)
     existing_ids = {row.get("answer_id") for row in read_jsonl(raw_path)}
-    rows: list[dict[str, Any]] = []
 
     for provider_name in provider_names:
         if provider_name not in models:
             raise SystemExit(f"Unknown provider '{provider_name}' in models.json")
         provider_config = with_web_search_mode(models[provider_name], web_search_mode)
         provider = provider_for(provider_name, provider_config)
+        provider_retries = retries if retries is not None else int(provider_config.get("retries", 1))
+        workers = provider_concurrency(provider_config, concurrency)
+        jobs = []
         for prompt in prompts:
             for run_index in range(1, runs + 1):
                 answer_id = stable_hash([month, prompt["prompt_id"], provider_name, run_index, web_search_mode])[:24]
-                if answer_id in existing_ids:
-                    continue
-                run_id = str(uuid.uuid4())
-                timestamp = dt.datetime.now(dt.timezone.utc).isoformat()
-                try:
-                    result = run_with_retries(provider, prompt, run_index, retries)
-                    row = {
-                        "answer_id": answer_id,
-                        "run_id": run_id,
-                        "status": "ok",
-                        "month": month,
-                        "prompt_id": prompt["prompt_id"],
-                        "prompt_text": prompt["prompt_text"],
-                        "model_surface": provider_name,
-                        "model_name": result.model_name,
-                        "model_version": result.model_version,
-                        "web_search_mode": web_search_mode,
-                        "web_search_requests": result.web_search_requests,
-                        "fan_out_queries": result.fan_out_queries or [],
-                        "fan_out_status": result.fan_out_status,
-                        "run_index": run_index,
-                        "timestamp": timestamp,
-                        "raw_answer": result.answer,
-                        "raw_citations": result.citations,
-                        "input_tokens": result.input_tokens,
-                        "output_tokens": result.output_tokens,
-                        "stop_reason": result.stop_reason,
-                        "raw_answer_hash": stable_hash(result.answer),
-                    }
-                except ProviderError as exc:
-                    partial = exc.partial_result
-                    row = {
-                        "answer_id": answer_id,
-                        "run_id": run_id,
-                        "status": "incomplete" if exc.stop_reason else "error",
-                        "month": month,
-                        "prompt_id": prompt["prompt_id"],
-                        "prompt_text": prompt["prompt_text"],
-                        "model_surface": provider_name,
-                        "model_name": partial.model_name if partial else provider_config.get("model"),
-                        "model_version": partial.model_version if partial else None,
-                        "web_search_mode": web_search_mode,
-                        "web_search_requests": partial.web_search_requests if partial else 0,
-                        "fan_out_queries": (partial.fan_out_queries or []) if partial else [],
-                        "fan_out_status": partial.fan_out_status if partial else "request_failed",
-                        "run_index": run_index,
-                        "timestamp": timestamp,
-                        "error": str(exc),
-                        "retryable": exc.retryable,
-                        "stop_reason": exc.stop_reason,
-                    }
-                    if partial:
-                        row.update(
-                            {
-                                "raw_answer": partial.answer,
-                                "raw_citations": partial.citations,
-                                "input_tokens": partial.input_tokens,
-                                "output_tokens": partial.output_tokens,
-                                "raw_answer_hash": stable_hash(partial.answer),
-                            }
-                        )
-                rows.append(row)
-                if len(rows) >= 1:
-                    write_jsonl_append(raw_path, rows)
-                    rows = []
-    if rows:
-        write_jsonl_append(raw_path, rows)
+                if answer_id not in existing_ids:
+                    jobs.append((prompt, run_index, answer_id))
+
+        def work(job: tuple[dict[str, Any], int, str]) -> dict[str, Any]:
+            prompt, run_index, answer_id = job
+            return collect_one(
+                provider, provider_name, provider_config, month, prompt, run_index,
+                answer_id, provider_retries, web_search_mode,
+            )
+
+        if workers <= 1:
+            for job in jobs:
+                write_jsonl_append(raw_path, [work(job)])
+            continue
+        print(f"Collecting {len(jobs)} {provider_name} answers with {workers} concurrent requests.")
+        # Workers only call the provider; rows are appended from this thread
+        # so raw_answers.jsonl never sees interleaved writes.
+        with ThreadPoolExecutor(max_workers=workers) as executor:
+            futures = [executor.submit(work, job) for job in jobs]
+            for done, future in enumerate(as_completed(futures), start=1):
+                write_jsonl_append(raw_path, [future.result()])
+                if done % 25 == 0 or done == len(jobs):
+                    print(f"  {provider_name}: {done}/{len(jobs)} collected")
+
+
+def provider_concurrency(config: dict[str, Any], override: int | None) -> int:
+    workers = override if override is not None else int(config.get("max_concurrency", 1))
+    if config.get("provider") == "chatgpt_consumer":
+        workers = min(workers, DATAFORSEO_MAX_CONCURRENCY)
+    return max(1, workers)
+
+
+def collect_one(
+    provider: Any,
+    provider_name: str,
+    provider_config: dict[str, Any],
+    month: str,
+    prompt: dict[str, Any],
+    run_index: int,
+    answer_id: str,
+    retries: int,
+    web_search_mode: str,
+) -> dict[str, Any]:
+    run_id = str(uuid.uuid4())
+    timestamp = dt.datetime.now(dt.timezone.utc).isoformat()
+    try:
+        result = run_with_retries(provider, prompt, run_index, retries)
+        return {
+            "answer_id": answer_id,
+            "run_id": run_id,
+            "status": "ok",
+            "month": month,
+            "prompt_id": prompt["prompt_id"],
+            "prompt_text": prompt["prompt_text"],
+            "model_surface": provider_name,
+            "model_name": result.model_name,
+            "model_version": result.model_version,
+            "web_search_mode": web_search_mode,
+            "web_search_requests": result.web_search_requests,
+            "fan_out_queries": result.fan_out_queries or [],
+            "fan_out_status": result.fan_out_status,
+            "run_index": run_index,
+            "timestamp": timestamp,
+            "raw_answer": result.answer,
+            "raw_citations": result.citations,
+            "input_tokens": result.input_tokens,
+            "output_tokens": result.output_tokens,
+            "stop_reason": result.stop_reason,
+            "raw_answer_hash": stable_hash(result.answer),
+        }
+    except ProviderError as exc:
+        partial = exc.partial_result
+        row = {
+            "answer_id": answer_id,
+            "run_id": run_id,
+            "status": "incomplete" if exc.stop_reason else "error",
+            "month": month,
+            "prompt_id": prompt["prompt_id"],
+            "prompt_text": prompt["prompt_text"],
+            "model_surface": provider_name,
+            "model_name": partial.model_name if partial else provider_config.get("model"),
+            "model_version": partial.model_version if partial else None,
+            "web_search_mode": web_search_mode,
+            "web_search_requests": partial.web_search_requests if partial else 0,
+            "fan_out_queries": (partial.fan_out_queries or []) if partial else [],
+            "fan_out_status": partial.fan_out_status if partial else "request_failed",
+            "run_index": run_index,
+            "timestamp": timestamp,
+            "error": str(exc),
+            "retryable": exc.retryable,
+            "stop_reason": exc.stop_reason,
+        }
+        if partial:
+            row.update(
+                {
+                    "raw_answer": partial.answer,
+                    "raw_citations": partial.citations,
+                    "input_tokens": partial.input_tokens,
+                    "output_tokens": partial.output_tokens,
+                    "raw_answer_hash": stable_hash(partial.answer),
+                }
+            )
+        return row
 
 
 def write_jsonl_append(path: Path, rows: list[dict[str, Any]]) -> None:
@@ -912,7 +965,7 @@ def confirm_live_run(
     Free provider sets (mock only) proceed silently so dry runs stay frictionless.
     """
     models = read_json(root / "config" / "models.json", default=DEFAULT_MODELS)
-    paid_providers = [name for name in providers if models.get(name, {}).get("env_var")]
+    paid_providers = [name for name in providers if provider_env_vars(models.get(name, {}))]
     if not paid_providers:
         return
 
@@ -1202,11 +1255,12 @@ def check_env(root: Path, provider_names: list[str]) -> None:
         if provider_name not in models:
             print(f"{provider_name}: unknown provider")
             continue
-        env_var = models[provider_name].get("env_var")
-        if not env_var:
+        env_vars = provider_env_vars(models[provider_name])
+        if not env_vars:
             print(f"{provider_name}: no API key required")
             continue
-        print(f"{provider_name}: {env_var}={bool(os.getenv(env_var))}")
+        print(f"{provider_name}: " + " ".join(f"{name}={bool(os.getenv(name))}" for name in env_vars))
+
 
 
 if __name__ == "__main__":

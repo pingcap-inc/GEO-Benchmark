@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import base64
 import csv
 import datetime as dt
 import difflib
@@ -16,6 +15,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
 
+from .dataforseo import DataForSEOCredentialsError, dataforseo_credentials
+from .dataforseo import dataforseo_auth_header as shared_dataforseo_auth_header
 from .io_utils import canonical_data_root, ensure_dir, read_json, read_jsonl, stable_hash, write_json
 from .scoring import PRODUCT_ALIASES
 
@@ -393,17 +394,11 @@ def request_json(url: str, method: str, payload: Any, headers: dict[str, str]) -
     return result
 
 
-def dataforseo_credentials() -> tuple[str, str] | None:
-    login = os.getenv("DATAFORSEO_LOGIN")
-    password = os.getenv("DATAFORSEO_PASSWORD")
-    return (login, password) if login and password else None
-
-
 def dataforseo_auth_header() -> str:
-    credentials = dataforseo_credentials()
-    if not credentials:
-        raise PromptResearchError("Missing DataForSEO credentials.")
-    return "Basic " + base64.b64encode(f"{credentials[0]}:{credentials[1]}".encode()).decode()
+    try:
+        return shared_dataforseo_auth_header()
+    except DataForSEOCredentialsError as exc:
+        raise PromptResearchError(str(exc)) from exc
 
 
 def dataforseo_cost(response: dict[str, Any]) -> float:

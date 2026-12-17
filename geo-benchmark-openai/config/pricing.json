@@ -65,6 +65,13 @@
       "request_fee": 0.0,
       "web_search_fee": 0.0,
       "source": "https://api-docs.deepseek.com/quick_start/pricing"
+    },
+    "chatgpt-consumer": {
+      "input_per_1m": 0.0,
+      "output_per_1m": 0.0,
+      "request_fee": 0.004,
+      "web_search_fee": 0.0,
+      "source": "https://dataforseo.com/pricing/ai-optimization/llm-scraper"
     }
   }
 }

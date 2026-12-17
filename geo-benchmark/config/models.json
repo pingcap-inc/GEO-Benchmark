@@ -54,5 +54,23 @@
     "assumed_output_tokens": 1600,
     "searches_per_answer": 1.0,
     "env_var": "DEEPSEEK_API_KEY"
+  },
+  "chatgpt_consumer": {
+    "provider": "chatgpt_consumer",
+    "model": "chatgpt-consumer",
+    "location_code": 2840,
+    "language_code": "en",
+    "force_web_search": false,
+    "max_concurrency": 10,
+    "retries": 3,
+    "retry_backoff_max_seconds": 60,
+    "retry_jitter": true,
+    "request_timeout_seconds": 180,
+    "assumed_output_tokens": 600,
+    "searches_per_answer": 1.0,
+    "env_vars": [
+      "DATAFORSEO_LOGIN",
+      "DATAFORSEO_PASSWORD"
+    ]
   }
 }
