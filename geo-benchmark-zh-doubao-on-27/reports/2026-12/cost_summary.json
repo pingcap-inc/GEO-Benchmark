@@ -1,0 +1,44 @@
+{
+  "mode": "actual_or_usage_estimated",
+  "total_estimated_cost_usd": 0.3189,
+  "pricing_complete": true,
+  "scope": "Usage estimate for successful saved answers in this report's search mode. Not a billing ledger; excludes failed or overwritten attempts and may include answers collected previously.",
+  "providers": [
+    {
+      "provider": "doubao-zh-on",
+      "model": "doubao-seed-2-1-pro-260915",
+      "requests": 27,
+      "input_tokens": 248564,
+      "output_tokens": 14675,
+      "web_search_requests": 48,
+      "input_cost_usd": 0.2239,
+      "output_cost_usd": 0.0661,
+      "token_cost_usd": 0.29,
+      "request_cost_usd": 0.0,
+      "web_search_cost_usd": 0.0288,
+      "estimated_cost_usd": 0.3189,
+      "pricing_known": true,
+      "pricing_source": "https://docs.volcengine.com/docs/82379/1544106",
+      "pricing_checked_on": "2026-12-09",
+      "pricing_stale": false
+    }
+  ],
+  "pricing_version": "2026-12-09",
+  "web_search_mode": "on",
+  "fact_judge": {
+    "mode": "off",
+    "calls": 0,
+    "estimated_cost_usd": 0.0
+  },
+  "combined_total_estimated_cost_usd": 0.3189,
+  "run_metadata": {
+    "prompt_set_hash": "9fb220060aa2436b55b7d911e56687fffb642ae96a0cbf751e8b4cfd3a848a6e",
+    "source_prompt_set_hash": "9fb220060aa2436b55b7d911e56687fffb642ae96a0cbf751e8b4cfd3a848a6e",
+    "prompt_metadata_overrides_version": null,
+    "legacy_facts_version": "2026-07-30",
+    "source_authority_version": "2026-09-25-path-aware",
+    "models_config_hash": "2217da6ea4a372b735588a3289fdf5a3781ad5ce54e5409d8562f43380a97a05",
+    "fact_base_version": null,
+    "fact_judge_mode": "off"
+  }
+}

@@ -1,0 +1,386 @@
+target,cluster,prompt_count,non_branded_prompt_count,branded_prompt_count,minimum_non_branded_prompts,below_minimum
+CockroachDB,AI Agent Infrastructure,1,1,0,3,True
+CockroachDB,Competitive Comparisons,11,11,0,3,False
+CockroachDB,Deployment & Cloud,2,2,0,3,True
+CockroachDB,Enterprise & Compliance,1,1,0,3,True
+CockroachDB,Hybrid Search & RAG,5,5,0,3,False
+CockroachDB,MySQL Scale & Migration,2,2,0,3,True
+CockroachDB,Scale & Architecture,5,5,0,3,False
+TiDB,AI Agent Infrastructure,1,0,1,3,True
+TiDB,Competitive Comparisons,11,0,11,3,True
+TiDB,Deployment & Cloud,2,2,0,3,True
+TiDB,Enterprise & Compliance,1,1,0,3,True
+TiDB,Hybrid Search & RAG,5,3,2,3,False
+TiDB,MySQL Scale & Migration,2,0,2,3,True
+TiDB,Scale & Architecture,5,4,1,3,False
+YugabyteDB,AI Agent Infrastructure,1,1,0,3,True
+YugabyteDB,Competitive Comparisons,11,11,0,3,False
+YugabyteDB,Deployment & Cloud,2,2,0,3,True
+YugabyteDB,Enterprise & Compliance,1,1,0,3,True
+YugabyteDB,Hybrid Search & RAG,5,5,0,3,False
+YugabyteDB,MySQL Scale & Migration,2,2,0,3,True
+YugabyteDB,Scale & Architecture,5,5,0,3,False
+Neon,AI Agent Infrastructure,1,1,0,3,True
+Neon,Competitive Comparisons,11,11,0,3,False
+Neon,Deployment & Cloud,2,2,0,3,True
+Neon,Enterprise & Compliance,1,1,0,3,True
+Neon,Hybrid Search & RAG,5,5,0,3,False
+Neon,MySQL Scale & Migration,2,2,0,3,True
+Neon,Scale & Architecture,5,5,0,3,False
+Supabase,AI Agent Infrastructure,1,1,0,3,True
+Supabase,Competitive Comparisons,11,11,0,3,False
+Supabase,Deployment & Cloud,2,2,0,3,True
+Supabase,Enterprise & Compliance,1,1,0,3,True
+Supabase,Hybrid Search & RAG,5,5,0,3,False
+Supabase,MySQL Scale & Migration,2,2,0,3,True
+Supabase,Scale & Architecture,5,5,0,3,False
+PlanetScale,AI Agent Infrastructure,1,1,0,3,True
+PlanetScale,Competitive Comparisons,11,11,0,3,False
+PlanetScale,Deployment & Cloud,2,2,0,3,True
+PlanetScale,Enterprise & Compliance,1,1,0,3,True
+PlanetScale,Hybrid Search & RAG,5,5,0,3,False
+PlanetScale,MySQL Scale & Migration,2,2,0,3,True
+PlanetScale,Scale & Architecture,5,5,0,3,False
+AlloyDB,AI Agent Infrastructure,1,1,0,3,True
+AlloyDB,Competitive Comparisons,11,11,0,3,False
+AlloyDB,Deployment & Cloud,2,2,0,3,True
+AlloyDB,Enterprise & Compliance,1,1,0,3,True
+AlloyDB,Hybrid Search & RAG,5,5,0,3,False
+AlloyDB,MySQL Scale & Migration,2,2,0,3,True
+AlloyDB,Scale & Architecture,5,5,0,3,False
+ApsaraDB RDS,AI Agent Infrastructure,1,1,0,3,True
+ApsaraDB RDS,Competitive Comparisons,11,11,0,3,False
+ApsaraDB RDS,Deployment & Cloud,2,2,0,3,True
+ApsaraDB RDS,Enterprise & Compliance,1,1,0,3,True
+ApsaraDB RDS,Hybrid Search & RAG,5,5,0,3,False
+ApsaraDB RDS,MySQL Scale & Migration,2,2,0,3,True
+ApsaraDB RDS,Scale & Architecture,5,5,0,3,False
+Aurora,AI Agent Infrastructure,1,1,0,3,True
+Aurora,Competitive Comparisons,11,10,1,3,False
+Aurora,Deployment & Cloud,2,2,0,3,True
+Aurora,Enterprise & Compliance,1,1,0,3,True
+Aurora,Hybrid Search & RAG,5,5,0,3,False
+Aurora,MySQL Scale & Migration,2,1,1,3,True
+Aurora,Scale & Architecture,5,5,0,3,False
+AuroraDSQL,AI Agent Infrastructure,1,1,0,3,True
+AuroraDSQL,Competitive Comparisons,11,11,0,3,False
+AuroraDSQL,Deployment & Cloud,2,2,0,3,True
+AuroraDSQL,Enterprise & Compliance,1,1,0,3,True
+AuroraDSQL,Hybrid Search & RAG,5,5,0,3,False
+AuroraDSQL,MySQL Scale & Migration,2,2,0,3,True
+AuroraDSQL,Scale & Architecture,5,5,0,3,False
+Chroma,AI Agent Infrastructure,1,1,0,3,True
+Chroma,Competitive Comparisons,11,11,0,3,False
+Chroma,Deployment & Cloud,2,2,0,3,True
+Chroma,Enterprise & Compliance,1,1,0,3,True
+Chroma,Hybrid Search & RAG,5,5,0,3,False
+Chroma,MySQL Scale & Migration,2,2,0,3,True
+Chroma,Scale & Architecture,5,5,0,3,False
+ClickHouse,AI Agent Infrastructure,1,0,1,3,True
+ClickHouse,Competitive Comparisons,11,9,2,3,False
+ClickHouse,Deployment & Cloud,2,2,0,3,True
+ClickHouse,Enterprise & Compliance,1,1,0,3,True
+ClickHouse,Hybrid Search & RAG,5,5,0,3,False
+ClickHouse,MySQL Scale & Migration,2,2,0,3,True
+ClickHouse,Scale & Architecture,5,4,1,3,False
+Cloud SQL,AI Agent Infrastructure,1,1,0,3,True
+Cloud SQL,Competitive Comparisons,11,10,1,3,False
+Cloud SQL,Deployment & Cloud,2,2,0,3,True
+Cloud SQL,Enterprise & Compliance,1,1,0,3,True
+Cloud SQL,Hybrid Search & RAG,5,5,0,3,False
+Cloud SQL,MySQL Scale & Migration,2,1,1,3,True
+Cloud SQL,Scale & Architecture,5,5,0,3,False
+Databricks,AI Agent Infrastructure,1,0,1,3,True
+Databricks,Competitive Comparisons,11,9,2,3,False
+Databricks,Deployment & Cloud,2,2,0,3,True
+Databricks,Enterprise & Compliance,1,1,0,3,True
+Databricks,Hybrid Search & RAG,5,5,0,3,False
+Databricks,MySQL Scale & Migration,2,2,0,3,True
+Databricks,Scale & Architecture,5,4,1,3,False
+Daytona,AI Agent Infrastructure,1,1,0,3,True
+Daytona,Competitive Comparisons,11,11,0,3,False
+Daytona,Deployment & Cloud,2,2,0,3,True
+Daytona,Enterprise & Compliance,1,1,0,3,True
+Daytona,Hybrid Search & RAG,5,5,0,3,False
+Daytona,MySQL Scale & Migration,2,2,0,3,True
+Daytona,Scale & Architecture,5,5,0,3,False
+Doris,AI Agent Infrastructure,1,1,0,3,True
+Doris,Competitive Comparisons,11,10,1,3,False
+Doris,Deployment & Cloud,2,2,0,3,True
+Doris,Enterprise & Compliance,1,1,0,3,True
+Doris,Hybrid Search & RAG,5,3,2,3,False
+Doris,MySQL Scale & Migration,2,2,0,3,True
+Doris,Scale & Architecture,5,5,0,3,False
+Druid,AI Agent Infrastructure,1,1,0,3,True
+Druid,Competitive Comparisons,11,11,0,3,False
+Druid,Deployment & Cloud,2,2,0,3,True
+Druid,Enterprise & Compliance,1,1,0,3,True
+Druid,Hybrid Search & RAG,5,5,0,3,False
+Druid,MySQL Scale & Migration,2,2,0,3,True
+Druid,Scale & Architecture,5,5,0,3,False
+E2B,AI Agent Infrastructure,1,1,0,3,True
+E2B,Competitive Comparisons,11,11,0,3,False
+E2B,Deployment & Cloud,2,2,0,3,True
+E2B,Enterprise & Compliance,1,1,0,3,True
+E2B,Hybrid Search & RAG,5,5,0,3,False
+E2B,MySQL Scale & Migration,2,2,0,3,True
+E2B,Scale & Architecture,5,5,0,3,False
+Elasticsearch,AI Agent Infrastructure,1,1,0,3,True
+Elasticsearch,Competitive Comparisons,11,11,0,3,False
+Elasticsearch,Deployment & Cloud,2,2,0,3,True
+Elasticsearch,Enterprise & Compliance,1,1,0,3,True
+Elasticsearch,Hybrid Search & RAG,5,5,0,3,False
+Elasticsearch,MySQL Scale & Migration,2,2,0,3,True
+Elasticsearch,Scale & Architecture,5,5,0,3,False
+GaussDB,AI Agent Infrastructure,1,1,0,3,True
+GaussDB,Competitive Comparisons,11,11,0,3,False
+GaussDB,Deployment & Cloud,2,2,0,3,True
+GaussDB,Enterprise & Compliance,1,1,0,3,True
+GaussDB,Hybrid Search & RAG,5,5,0,3,False
+GaussDB,MySQL Scale & Migration,2,2,0,3,True
+GaussDB,Scale & Architecture,5,5,0,3,False
+GoldenDB,AI Agent Infrastructure,1,1,0,3,True
+GoldenDB,Competitive Comparisons,11,11,0,3,False
+GoldenDB,Deployment & Cloud,2,2,0,3,True
+GoldenDB,Enterprise & Compliance,1,1,0,3,True
+GoldenDB,Hybrid Search & RAG,5,5,0,3,False
+GoldenDB,MySQL Scale & Migration,2,2,0,3,True
+GoldenDB,Scale & Architecture,5,5,0,3,False
+Huawei Cloud RDS,AI Agent Infrastructure,1,1,0,3,True
+Huawei Cloud RDS,Competitive Comparisons,11,11,0,3,False
+Huawei Cloud RDS,Deployment & Cloud,2,2,0,3,True
+Huawei Cloud RDS,Enterprise & Compliance,1,1,0,3,True
+Huawei Cloud RDS,Hybrid Search & RAG,5,5,0,3,False
+Huawei Cloud RDS,MySQL Scale & Migration,2,2,0,3,True
+Huawei Cloud RDS,Scale & Architecture,5,5,0,3,False
+MariaDB,AI Agent Infrastructure,1,1,0,3,True
+MariaDB,Competitive Comparisons,11,11,0,3,False
+MariaDB,Deployment & Cloud,2,2,0,3,True
+MariaDB,Enterprise & Compliance,1,1,0,3,True
+MariaDB,Hybrid Search & RAG,5,5,0,3,False
+MariaDB,MySQL Scale & Migration,2,2,0,3,True
+MariaDB,Scale & Architecture,5,5,0,3,False
+Milvus,AI Agent Infrastructure,1,1,0,3,True
+Milvus,Competitive Comparisons,11,10,1,3,False
+Milvus,Deployment & Cloud,2,2,0,3,True
+Milvus,Enterprise & Compliance,1,1,0,3,True
+Milvus,Hybrid Search & RAG,5,2,3,3,True
+Milvus,MySQL Scale & Migration,2,2,0,3,True
+Milvus,Scale & Architecture,5,5,0,3,False
+MongoDB,AI Agent Infrastructure,1,1,0,3,True
+MongoDB,Competitive Comparisons,11,11,0,3,False
+MongoDB,Deployment & Cloud,2,2,0,3,True
+MongoDB,Enterprise & Compliance,1,1,0,3,True
+MongoDB,Hybrid Search & RAG,5,5,0,3,False
+MongoDB,MySQL Scale & Migration,2,2,0,3,True
+MongoDB,Scale & Architecture,5,5,0,3,False
+MySQL,AI Agent Infrastructure,1,1,0,3,True
+MySQL,Competitive Comparisons,11,7,4,3,False
+MySQL,Deployment & Cloud,2,2,0,3,True
+MySQL,Enterprise & Compliance,1,1,0,3,True
+MySQL,Hybrid Search & RAG,5,5,0,3,False
+MySQL,MySQL Scale & Migration,2,1,1,3,True
+MySQL,Scale & Architecture,5,5,0,3,False
+OceanBase,AI Agent Infrastructure,1,1,0,3,True
+OceanBase,Competitive Comparisons,11,10,1,3,False
+OceanBase,Deployment & Cloud,2,2,0,3,True
+OceanBase,Enterprise & Compliance,1,1,0,3,True
+OceanBase,Hybrid Search & RAG,5,5,0,3,False
+OceanBase,MySQL Scale & Migration,2,1,1,3,True
+OceanBase,Scale & Architecture,5,5,0,3,False
+OpenSearch,AI Agent Infrastructure,1,1,0,3,True
+OpenSearch,Competitive Comparisons,11,11,0,3,False
+OpenSearch,Deployment & Cloud,2,2,0,3,True
+OpenSearch,Enterprise & Compliance,1,1,0,3,True
+OpenSearch,Hybrid Search & RAG,5,5,0,3,False
+OpenSearch,MySQL Scale & Migration,2,2,0,3,True
+OpenSearch,Scale & Architecture,5,5,0,3,False
+Percona,AI Agent Infrastructure,1,1,0,3,True
+Percona,Competitive Comparisons,11,11,0,3,False
+Percona,Deployment & Cloud,2,2,0,3,True
+Percona,Enterprise & Compliance,1,1,0,3,True
+Percona,Hybrid Search & RAG,5,5,0,3,False
+Percona,MySQL Scale & Migration,2,2,0,3,True
+Percona,Scale & Architecture,5,5,0,3,False
+Pinecone,AI Agent Infrastructure,1,1,0,3,True
+Pinecone,Competitive Comparisons,11,11,0,3,False
+Pinecone,Deployment & Cloud,2,2,0,3,True
+Pinecone,Enterprise & Compliance,1,1,0,3,True
+Pinecone,Hybrid Search & RAG,5,5,0,3,False
+Pinecone,MySQL Scale & Migration,2,2,0,3,True
+Pinecone,Scale & Architecture,5,5,0,3,False
+PingkaiDB,AI Agent Infrastructure,1,1,0,3,True
+PingkaiDB,Competitive Comparisons,11,11,0,3,False
+PingkaiDB,Deployment & Cloud,2,2,0,3,True
+PingkaiDB,Enterprise & Compliance,1,1,0,3,True
+PingkaiDB,Hybrid Search & RAG,5,5,0,3,False
+PingkaiDB,MySQL Scale & Migration,2,2,0,3,True
+PingkaiDB,Scale & Architecture,5,5,0,3,False
+Pinot,AI Agent Infrastructure,1,1,0,3,True
+Pinot,Competitive Comparisons,11,11,0,3,False
+Pinot,Deployment & Cloud,2,2,0,3,True
+Pinot,Enterprise & Compliance,1,1,0,3,True
+Pinot,Hybrid Search & RAG,5,5,0,3,False
+Pinot,MySQL Scale & Migration,2,2,0,3,True
+Pinot,Scale & Architecture,5,5,0,3,False
+PolarDB,AI Agent Infrastructure,1,1,0,3,True
+PolarDB,Competitive Comparisons,11,10,1,3,False
+PolarDB,Deployment & Cloud,2,2,0,3,True
+PolarDB,Enterprise & Compliance,1,1,0,3,True
+PolarDB,Hybrid Search & RAG,5,5,0,3,False
+PolarDB,MySQL Scale & Migration,2,1,1,3,True
+PolarDB,Scale & Architecture,5,5,0,3,False
+PolarDB PG,AI Agent Infrastructure,1,1,0,3,True
+PolarDB PG,Competitive Comparisons,11,11,0,3,False
+PolarDB PG,Deployment & Cloud,2,2,0,3,True
+PolarDB PG,Enterprise & Compliance,1,1,0,3,True
+PolarDB PG,Hybrid Search & RAG,5,5,0,3,False
+PolarDB PG,MySQL Scale & Migration,2,2,0,3,True
+PolarDB PG,Scale & Architecture,5,5,0,3,False
+PostgreSQL,AI Agent Infrastructure,1,1,0,3,True
+PostgreSQL,Competitive Comparisons,11,11,0,3,False
+PostgreSQL,Deployment & Cloud,2,2,0,3,True
+PostgreSQL,Enterprise & Compliance,1,1,0,3,True
+PostgreSQL,Hybrid Search & RAG,5,5,0,3,False
+PostgreSQL,MySQL Scale & Migration,2,2,0,3,True
+PostgreSQL,Scale & Architecture,5,5,0,3,False
+Prisma Postgres,AI Agent Infrastructure,1,1,0,3,True
+Prisma Postgres,Competitive Comparisons,11,11,0,3,False
+Prisma Postgres,Deployment & Cloud,2,2,0,3,True
+Prisma Postgres,Enterprise & Compliance,1,1,0,3,True
+Prisma Postgres,Hybrid Search & RAG,5,5,0,3,False
+Prisma Postgres,MySQL Scale & Migration,2,2,0,3,True
+Prisma Postgres,Scale & Architecture,5,5,0,3,False
+Qdrant,AI Agent Infrastructure,1,1,0,3,True
+Qdrant,Competitive Comparisons,11,11,0,3,False
+Qdrant,Deployment & Cloud,2,2,0,3,True
+Qdrant,Enterprise & Compliance,1,1,0,3,True
+Qdrant,Hybrid Search & RAG,5,5,0,3,False
+Qdrant,MySQL Scale & Migration,2,2,0,3,True
+Qdrant,Scale & Architecture,5,5,0,3,False
+RDS,AI Agent Infrastructure,1,1,0,3,True
+RDS,Competitive Comparisons,11,11,0,3,False
+RDS,Deployment & Cloud,2,2,0,3,True
+RDS,Enterprise & Compliance,1,1,0,3,True
+RDS,Hybrid Search & RAG,5,5,0,3,False
+RDS,MySQL Scale & Migration,2,2,0,3,True
+RDS,Scale & Architecture,5,5,0,3,False
+Redis,AI Agent Infrastructure,1,1,0,3,True
+Redis,Competitive Comparisons,11,11,0,3,False
+Redis,Deployment & Cloud,2,2,0,3,True
+Redis,Enterprise & Compliance,1,1,0,3,True
+Redis,Hybrid Search & RAG,5,5,0,3,False
+Redis,MySQL Scale & Migration,2,2,0,3,True
+Redis,Scale & Architecture,5,5,0,3,False
+Redshift,AI Agent Infrastructure,1,0,1,3,True
+Redshift,Competitive Comparisons,11,9,2,3,False
+Redshift,Deployment & Cloud,2,2,0,3,True
+Redshift,Enterprise & Compliance,1,1,0,3,True
+Redshift,Hybrid Search & RAG,5,5,0,3,False
+Redshift,MySQL Scale & Migration,2,2,0,3,True
+Redshift,Scale & Architecture,5,4,1,3,False
+SingleStore,AI Agent Infrastructure,1,1,0,3,True
+SingleStore,Competitive Comparisons,11,11,0,3,False
+SingleStore,Deployment & Cloud,2,2,0,3,True
+SingleStore,Enterprise & Compliance,1,1,0,3,True
+SingleStore,Hybrid Search & RAG,5,5,0,3,False
+SingleStore,MySQL Scale & Migration,2,2,0,3,True
+SingleStore,Scale & Architecture,5,5,0,3,False
+Snowflake,AI Agent Infrastructure,1,0,1,3,True
+Snowflake,Competitive Comparisons,11,9,2,3,False
+Snowflake,Deployment & Cloud,2,2,0,3,True
+Snowflake,Enterprise & Compliance,1,1,0,3,True
+Snowflake,Hybrid Search & RAG,5,5,0,3,False
+Snowflake,MySQL Scale & Migration,2,2,0,3,True
+Snowflake,Scale & Architecture,5,4,1,3,False
+Spanner,AI Agent Infrastructure,1,1,0,3,True
+Spanner,Competitive Comparisons,11,11,0,3,False
+Spanner,Deployment & Cloud,2,2,0,3,True
+Spanner,Enterprise & Compliance,1,1,0,3,True
+Spanner,Hybrid Search & RAG,5,5,0,3,False
+Spanner,MySQL Scale & Migration,2,2,0,3,True
+Spanner,Scale & Architecture,5,5,0,3,False
+StarRocks,AI Agent Infrastructure,1,1,0,3,True
+StarRocks,Competitive Comparisons,11,11,0,3,False
+StarRocks,Deployment & Cloud,2,2,0,3,True
+StarRocks,Enterprise & Compliance,1,1,0,3,True
+StarRocks,Hybrid Search & RAG,5,5,0,3,False
+StarRocks,MySQL Scale & Migration,2,2,0,3,True
+StarRocks,Scale & Architecture,5,5,0,3,False
+TDSQL,AI Agent Infrastructure,1,1,0,3,True
+TDSQL,Competitive Comparisons,11,11,0,3,False
+TDSQL,Deployment & Cloud,2,2,0,3,True
+TDSQL,Enterprise & Compliance,1,1,0,3,True
+TDSQL,Hybrid Search & RAG,5,5,0,3,False
+TDSQL,MySQL Scale & Migration,2,2,0,3,True
+TDSQL,Scale & Architecture,5,5,0,3,False
+TDSQL PG,AI Agent Infrastructure,1,1,0,3,True
+TDSQL PG,Competitive Comparisons,11,11,0,3,False
+TDSQL PG,Deployment & Cloud,2,2,0,3,True
+TDSQL PG,Enterprise & Compliance,1,1,0,3,True
+TDSQL PG,Hybrid Search & RAG,5,5,0,3,False
+TDSQL PG,MySQL Scale & Migration,2,2,0,3,True
+TDSQL PG,Scale & Architecture,5,5,0,3,False
+TDSQL-C,AI Agent Infrastructure,1,1,0,3,True
+TDSQL-C,Competitive Comparisons,11,11,0,3,False
+TDSQL-C,Deployment & Cloud,2,2,0,3,True
+TDSQL-C,Enterprise & Compliance,1,1,0,3,True
+TDSQL-C,Hybrid Search & RAG,5,5,0,3,False
+TDSQL-C,MySQL Scale & Migration,2,2,0,3,True
+TDSQL-C,Scale & Architecture,5,5,0,3,False
+TencentDB,AI Agent Infrastructure,1,1,0,3,True
+TencentDB,Competitive Comparisons,11,11,0,3,False
+TencentDB,Deployment & Cloud,2,2,0,3,True
+TencentDB,Enterprise & Compliance,1,1,0,3,True
+TencentDB,Hybrid Search & RAG,5,5,0,3,False
+TencentDB,MySQL Scale & Migration,2,2,0,3,True
+TencentDB,Scale & Architecture,5,5,0,3,False
+TimescaleDB,AI Agent Infrastructure,1,1,0,3,True
+TimescaleDB,Competitive Comparisons,11,11,0,3,False
+TimescaleDB,Deployment & Cloud,2,2,0,3,True
+TimescaleDB,Enterprise & Compliance,1,1,0,3,True
+TimescaleDB,Hybrid Search & RAG,5,5,0,3,False
+TimescaleDB,MySQL Scale & Migration,2,2,0,3,True
+TimescaleDB,Scale & Architecture,5,5,0,3,False
+Turso AgentFS,AI Agent Infrastructure,1,1,0,3,True
+Turso AgentFS,Competitive Comparisons,11,11,0,3,False
+Turso AgentFS,Deployment & Cloud,2,2,0,3,True
+Turso AgentFS,Enterprise & Compliance,1,1,0,3,True
+Turso AgentFS,Hybrid Search & RAG,5,5,0,3,False
+Turso AgentFS,MySQL Scale & Migration,2,2,0,3,True
+Turso AgentFS,Scale & Architecture,5,5,0,3,False
+Vercel Drives,AI Agent Infrastructure,1,1,0,3,True
+Vercel Drives,Competitive Comparisons,11,11,0,3,False
+Vercel Drives,Deployment & Cloud,2,2,0,3,True
+Vercel Drives,Enterprise & Compliance,1,1,0,3,True
+Vercel Drives,Hybrid Search & RAG,5,5,0,3,False
+Vercel Drives,MySQL Scale & Migration,2,2,0,3,True
+Vercel Drives,Scale & Architecture,5,5,0,3,False
+Vespa,AI Agent Infrastructure,1,1,0,3,True
+Vespa,Competitive Comparisons,11,11,0,3,False
+Vespa,Deployment & Cloud,2,2,0,3,True
+Vespa,Enterprise & Compliance,1,1,0,3,True
+Vespa,Hybrid Search & RAG,5,5,0,3,False
+Vespa,MySQL Scale & Migration,2,2,0,3,True
+Vespa,Scale & Architecture,5,5,0,3,False
+Vitess,AI Agent Infrastructure,1,1,0,3,True
+Vitess,Competitive Comparisons,11,11,0,3,False
+Vitess,Deployment & Cloud,2,2,0,3,True
+Vitess,Enterprise & Compliance,1,1,0,3,True
+Vitess,Hybrid Search & RAG,5,5,0,3,False
+Vitess,MySQL Scale & Migration,2,2,0,3,True
+Vitess,Scale & Architecture,5,5,0,3,False
+Weaviate,AI Agent Infrastructure,1,1,0,3,True
+Weaviate,Competitive Comparisons,11,11,0,3,False
+Weaviate,Deployment & Cloud,2,2,0,3,True
+Weaviate,Enterprise & Compliance,1,1,0,3,True
+Weaviate,Hybrid Search & RAG,5,5,0,3,False
+Weaviate,MySQL Scale & Migration,2,2,0,3,True
+Weaviate,Scale & Architecture,5,5,0,3,False
+pgvector,AI Agent Infrastructure,1,1,0,3,True
+pgvector,Competitive Comparisons,11,11,0,3,False
+pgvector,Deployment & Cloud,2,2,0,3,True
+pgvector,Enterprise & Compliance,1,1,0,3,True
+pgvector,Hybrid Search & RAG,5,5,0,3,False
+pgvector,MySQL Scale & Migration,2,2,0,3,True
+pgvector,Scale & Architecture,5,5,0,3,False

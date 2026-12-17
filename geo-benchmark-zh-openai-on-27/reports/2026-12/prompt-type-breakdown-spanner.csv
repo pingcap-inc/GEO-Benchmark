@@ -1,0 +1,8 @@
+segment,prompt_count,answer_count,mention_rate,prominence_score,answer_share,consideration_rate,consideration_coverage,consideration_answer_count,citation_authority,qualified_recommendation_rate,negative_recommendation_rate
+AI Agent Infrastructure,1,1,0.0,0.0,0.0,0.0,1.0,1,0.0,0.0,0.0
+Competitive Comparisons,11,11,0.0,0.0,0.0,0.0,1.0,11,0.0,0.0,0.0
+Deployment & Cloud,2,2,50.0,30.0,30.0,50.0,1.0,2,22.5,0.0,0.0
+Enterprise & Compliance,1,1,0.0,0.0,0.0,0.0,1.0,1,0.0,0.0,0.0
+Hybrid Search & RAG,5,5,0.0,0.0,0.0,0.0,1.0,5,0.0,0.0,0.0
+MySQL Scale & Migration,2,2,0.0,0.0,0.0,0.0,1.0,2,0.0,,
+Scale & Architecture,5,5,0.0,0.0,0.0,0.0,1.0,5,0.0,0.0,0.0

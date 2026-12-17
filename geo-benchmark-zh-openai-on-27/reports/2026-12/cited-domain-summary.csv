@@ -1,0 +1,26 @@
+domain,source_type,prompt_count,cited_answer_count,tidb_appeared_prompt_count,recommended_products,providers,brand_classes,groups,prompt_types,panels
+docs.pingcap.com,PingCAP,14,14,14,,openai,branded; non_branded,accuracy; comparison; discovery,Competitive Comparisons; Hybrid Search & RAG; MySQL Scale & Migration; Scale & Architecture,stable
+aws.amazon.com,Competitor,9,9,4,,openai,branded; non_branded,comparison; discovery,Competitive Comparisons; Deployment & Cloud; Enterprise & Compliance; Scale & Architecture,stable
+docs.aws.amazon.com,Competitor,5,5,1,,openai,branded; non_branded,comparison; discovery,AI Agent Infrastructure; Deployment & Cloud; Scale & Architecture,stable
+clickhouse.com,Competitor,4,4,4,,openai,branded,comparison,AI Agent Infrastructure; Competitive Comparisons,stable
+docs.cloud.google.com,Competitor,4,4,0,,openai,non_branded,discovery,Deployment & Cloud; Enterprise & Compliance; Scale & Architecture,stable
+cloud.google.com,Competitor,3,3,1,,openai,branded; non_branded,comparison; discovery,Competitive Comparisons; Deployment & Cloud; Scale & Architecture,stable
+doris.apache.org,Competitor,3,3,3,Doris (1),openai,branded,comparison,Competitive Comparisons; Hybrid Search & RAG,stable
+docs.databricks.com,Competitor,2,2,2,,openai,branded,comparison,AI Agent Infrastructure; Competitive Comparisons,stable
+docs.snowflake.com,Competitor,2,2,2,,openai,branded,comparison,AI Agent Infrastructure; Competitive Comparisons,stable
+learn.microsoft.com,Other,2,2,0,,openai,non_branded,discovery,Deployment & Cloud; Enterprise & Compliance,stable
+milvus.io,Competitor,2,2,1,Milvus (1),openai,branded; non_branded,comparison; discovery,Hybrid Search & RAG,stable
+mongodb.com,Competitor,2,2,1,,openai,non_branded,discovery,Hybrid Search & RAG; Scale & Architecture,stable
+oceanbase.com,Competitor,2,2,2,,openai,branded,accuracy; comparison,Competitive Comparisons; MySQL Scale & Migration,stable
+pingcap.com,PingCAP,2,2,2,,openai,branded; non_branded,comparison; discovery,Competitive Comparisons; Hybrid Search & RAG,stable
+alibabacloud.com,Competitor,1,1,1,,openai,branded,comparison,Competitive Comparisons,stable
+assets.zilliz.com,Competitor,1,1,1,,openai,branded,comparison,Hybrid Search & RAG,stable
+databricks.com,Competitor,1,1,1,,openai,branded,comparison,Competitive Comparisons,stable
+dev.mysql.com,Competitor,1,1,0,,openai,non_branded,discovery,Scale & Architecture,stable
+developers.openai.com,Other,1,1,0,,openai,non_branded,discovery,Hybrid Search & RAG,stable
+docs.zilliz.com,Competitor,1,1,0,Milvus (1),openai,non_branded,discovery,Hybrid Search & RAG,stable
+info.couchbase.com,Other,1,1,1,,openai,non_branded,discovery,Hybrid Search & RAG,stable
+pinecone.io,Competitor,1,1,0,,openai,non_branded,discovery,Hybrid Search & RAG,stable
+qdrant.tech,Competitor,1,1,0,,openai,non_branded,discovery,Hybrid Search & RAG,stable
+snowflake.com,Competitor,1,1,1,,openai,branded,comparison,Competitive Comparisons,stable
+zilliz.com,Competitor,1,1,1,Doris (1),openai,branded,comparison,Competitive Comparisons,stable

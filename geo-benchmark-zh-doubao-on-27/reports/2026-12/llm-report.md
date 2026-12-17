@@ -1,0 +1,688 @@
+# GEO Benchmark LLM Report - 2026-12
+
+Providers: doubao-zh-on
+Web search mode: on
+Saved raw records: 27
+Successfully scored answers: 27
+Failed raw records: 0
+Incomplete raw records: 0
+Scored target-answer rows: 1485
+
+## Executive KPI
+
+| Target | Consideration Rate | Mention Rate | Prominence Score | Citation Authority | Recommendation Rate | Comparison Win Rate | Stable Consideration Rate | Stable Mention Rate | Stable Prominence Score | Stable Recommendation Rate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CockroachDB | 0.00 | 3.70 | 0.63 | 0.53 | 0.00 | N/A | 0.00 | 3.70 | 0.63 | 0.00 |
+| TiDB | 10.00 | 30.00 | 14.00 | 8.31 | 10.00 | 100.00% (n = 1) — low sample | 10.00 | 30.00 | 14.00 | 10.00 |
+| YugabyteDB | 0.00 | 3.70 | 0.63 | 0.71 | 0.00 | N/A | 0.00 | 3.70 | 0.63 | 0.00 |
+| Neon | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| Supabase | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| PlanetScale | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| AlloyDB | 0.00 | 3.70 | 1.90 | 0.00 | 0.00 | N/A | 0.00 | 3.70 | 1.90 | 0.00 |
+| ApsaraDB RDS | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| Aurora | 0.00 | 28.00 | 15.17 | 3.90 | 13.04 | N/A | 0.00 | 28.00 | 15.17 | 13.04 |
+| AuroraDSQL | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| Chroma | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| ClickHouse | 0.00 | 13.04 | 6.42 | 1.70 | 0.00 | N/A | 0.00 | 13.04 | 6.42 | 0.00 |
+| Cloud SQL | 6.90 | 12.00 | 8.97 | 0.48 | 4.35 | 0.00% (n = 1) — low sample | 6.90 | 12.00 | 8.97 | 4.35 |
+| Databricks | 0.00 | 8.70 | 6.04 | 0.00 | 4.76 | N/A | 0.00 | 8.70 | 6.04 | 4.76 |
+| Daytona | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| Doris | 0.00 | 12.50 | 2.55 | 0.25 | 0.00 | N/A | 0.00 | 12.50 | 2.55 | 0.00 |
+| Druid | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| E2B | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| Elasticsearch | 3.17 | 7.41 | 2.54 | 2.86 | 4.17 | N/A | 3.17 | 7.41 | 2.54 | 4.17 |
+| GaussDB | 0.00 | 3.70 | 0.95 | 0.33 | 0.00 | N/A | 0.00 | 3.70 | 0.95 | 0.00 |
+| GoldenDB | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| Huawei Cloud RDS | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| MariaDB | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| Milvus | 0.00 | 8.70 | 3.02 | 1.70 | 5.00 | N/A | 0.00 | 8.70 | 3.02 | 5.00 |
+| MongoDB | 0.00 | 3.70 | 0.63 | 0.00 | 4.17 | N/A | 0.00 | 3.70 | 0.63 | 4.17 |
+| MySQL | 15.38 | 50.00 | 24.23 | 0.00 | 5.00 | 0.00% (n = 1) — low sample | 15.38 | 50.00 | 24.23 | 5.00 |
+| OceanBase | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| OpenSearch | 0.00 | 7.41 | 2.54 | 1.59 | 4.17 | N/A | 0.00 | 7.41 | 2.54 | 4.17 |
+| Percona | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| Pinecone | 0.00 | 3.70 | 0.63 | 0.00 | 4.17 | N/A | 0.00 | 3.70 | 0.63 | 4.17 |
+| PingkaiDB | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| Pinot | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| PolarDB | 0.00 | 8.00 | 4.14 | 0.72 | 0.00 | N/A | 0.00 | 8.00 | 4.14 | 0.00 |
+| PolarDB PG | 0.00 | 0.00 | 0.00 | 0.22 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| PostgreSQL | 0.00 | 29.63 | 10.16 | 0.00 | 4.17 | N/A | 0.00 | 29.63 | 10.16 | 4.17 |
+| Prisma Postgres | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| Qdrant | 0.00 | 3.70 | 0.63 | 1.43 | 0.00 | N/A | 0.00 | 3.70 | 0.63 | 0.00 |
+| RDS | 6.35 | 25.93 | 9.84 | 1.59 | 4.17 | N/A | 6.35 | 25.93 | 9.84 | 4.17 |
+| Redis | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| Redshift | 0.00 | 4.35 | 2.26 | 0.00 | 0.00 | N/A | 0.00 | 4.35 | 2.26 | 0.00 |
+| SingleStore | 0.00 | 3.70 | 0.63 | 0.00 | 4.17 | N/A | 0.00 | 3.70 | 0.63 | 4.17 |
+| Snowflake | 0.00 | 13.04 | 9.43 | 1.70 | 9.52 | N/A | 0.00 | 13.04 | 9.43 | 9.52 |
+| Spanner | 0.00 | 14.81 | 7.62 | 2.86 | 0.00 | N/A | 0.00 | 14.81 | 7.62 | 0.00 |
+| StarRocks | 0.00 | 7.41 | 1.27 | 1.43 | 0.00 | N/A | 0.00 | 7.41 | 1.27 | 0.00 |
+| TDSQL | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| TDSQL PG | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| TDSQL-C | 0.00 | 3.70 | 0.95 | 0.00 | 0.00 | N/A | 0.00 | 3.70 | 0.95 | 0.00 |
+| TencentDB | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| TimescaleDB | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| Turso AgentFS | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| Vercel Drives | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| Vespa | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| Vitess | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 |
+| Weaviate | 0.00 | 3.70 | 0.63 | 1.43 | 0.00 | N/A | 0.00 | 3.70 | 0.63 | 0.00 |
+| pgvector | 0.00 | 7.41 | 3.81 | 1.43 | 8.33 | N/A | 0.00 | 7.41 | 3.81 | 8.33 |
+
+## Branded Accuracy
+
+| Target | Prompts | Legacy accuracy | Legacy coverage | Semantic accuracy | Semantic decision coverage | Judge unavailable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| TiDB | 17 | 33.82 | 100.00% | N/A | 0.00% | 0 |
+| Aurora | 2 | N/A | 0.00% | N/A | 0.00% | 0 |
+| ClickHouse | 4 | N/A | 0.00% | N/A | 0.00% | 0 |
+| Cloud SQL | 2 | N/A | 0.00% | N/A | 0.00% | 0 |
+| Databricks | 4 | N/A | 0.00% | N/A | 0.00% | 0 |
+| Doris | 3 | N/A | 0.00% | N/A | 0.00% | 0 |
+| Milvus | 4 | N/A | 0.00% | N/A | 0.00% | 0 |
+| MySQL | 5 | N/A | 0.00% | N/A | 0.00% | 0 |
+| OceanBase | 2 | N/A | 0.00% | N/A | 0.00% | 0 |
+| PolarDB | 2 | N/A | 0.00% | N/A | 0.00% | 0 |
+| Redshift | 4 | N/A | 0.00% | N/A | 0.00% | 0 |
+| Snowflake | 4 | N/A | 0.00% | N/A | 0.00% | 0 |
+
+Semantic results are written alongside legacy substring scores; they do not replace the official metric during shadow mode.
+
+Overall columns use the saved scored answers in this report, which may be only a subset of the month. Stable columns use the stable subset; compare runs only when prompt and provider coverage also match.
+
+Mention Rate uses non-branded answer rows (questions that do not name the target). Prominence and Citation Authority average those answers per prompt, then apply prompt weights. Recommendation Rate uses only qualifying non-branded recommendation answers. Consideration uses only non-branded answers with captured queries or confirmed no-search status. Branded accuracy uses branded answers with fact decisions; comparison win rate uses valid comparison answers.
+
+N/A means no eligible observations; 0 means eligible observations were measured and the result was zero. CSV exports represent N/A as an empty cell; JSON uses null.
+
+## Prompt-Type Breakdown
+
+### Consideration Rate
+
+| Type | CockroachDB | TiDB | YugabyteDB | Neon | Supabase | PlanetScale | AlloyDB | ApsaraDB RDS | Aurora | AuroraDSQL | Chroma | ClickHouse | Cloud SQL | Databricks | Daytona | Doris | Druid | E2B | Elasticsearch | GaussDB | GoldenDB | Huawei Cloud RDS | MariaDB | Milvus | MongoDB | MySQL | OceanBase | OpenSearch | Percona | Pinecone | PingkaiDB | Pinot | PolarDB | PolarDB PG | PostgreSQL | Prisma Postgres | Qdrant | RDS | Redis | Redshift | SingleStore | Snowflake | Spanner | StarRocks | TDSQL | TDSQL PG | TDSQL-C | TencentDB | TimescaleDB | Turso AgentFS | Vercel Drives | Vespa | Vitess | Weaviate | pgvector |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `AI Agent Infrastructure` | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Competitive Comparisons` | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Deployment & Cloud` | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 50.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 50.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Enterprise & Compliance` | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 100.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 100.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Hybrid Search & RAG` | 0.00 | 33.33 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 18.18 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 18.18 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `MySQL Scale & Migration` | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 100.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Scale & Architecture` | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 27.27 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+
+### Mention Rate
+
+| Type | CockroachDB | TiDB | YugabyteDB | Neon | Supabase | PlanetScale | AlloyDB | ApsaraDB RDS | Aurora | AuroraDSQL | Chroma | ClickHouse | Cloud SQL | Databricks | Daytona | Doris | Druid | E2B | Elasticsearch | GaussDB | GoldenDB | Huawei Cloud RDS | MariaDB | Milvus | MongoDB | MySQL | OceanBase | OpenSearch | Percona | Pinecone | PingkaiDB | Pinot | PolarDB | PolarDB PG | PostgreSQL | Prisma Postgres | Qdrant | RDS | Redis | Redshift | SingleStore | Snowflake | Spanner | StarRocks | TDSQL | TDSQL PG | TDSQL-C | TencentDB | TimescaleDB | Turso AgentFS | Vercel Drives | Vespa | Vitess | Weaviate | pgvector |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `AI Agent Infrastructure` | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 100.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 100.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Competitive Comparisons` | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 20.00 | 0.00 | 0.00 | 11.11 | 0.00 | 0.00 | 0.00 | 10.00 | 0.00 | 0.00 | 0.00 | 9.09 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 57.14 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 20.00 | 0.00 | 9.09 | 0.00 | 0.00 | 18.18 | 0.00 | 0.00 | 0.00 | 11.11 | 0.00 | 0.00 | 0.00 | 0.00 | 9.09 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Deployment & Cloud` | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 100.00 | 0.00 | 0.00 | 0.00 | 100.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 50.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 50.00 | 0.00 | 0.00 | 50.00 | 0.00 | 0.00 | 0.00 | 0.00 | 50.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Enterprise & Compliance` | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 100.00 | 0.00 | 100.00 | 0.00 | 0.00 | 0.00 | 100.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 100.00 | 0.00 | 0.00 | 100.00 | 0.00 | 0.00 | 0.00 | 0.00 | 100.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Hybrid Search & RAG` | 0.00 | 33.33 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 40.00 | 0.00 | 0.00 | 0.00 | 0.00 | 100.00 | 20.00 | 20.00 | 0.00 | 40.00 | 0.00 | 20.00 | 0.00 | 0.00 | 0.00 | 0.00 | 40.00 | 0.00 | 20.00 | 0.00 | 0.00 | 0.00 | 20.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 20.00 | 40.00 |
+| `MySQL Scale & Migration` | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 100.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 50.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Scale & Architecture` | 20.00 | 50.00 | 20.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 40.00 | 0.00 | 0.00 | 50.00 | 0.00 | 50.00 | 0.00 | 40.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 60.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 40.00 | 0.00 | 0.00 | 40.00 | 0.00 | 25.00 | 0.00 | 50.00 | 40.00 | 40.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+
+### Prominence Score
+
+| Type | CockroachDB | TiDB | YugabyteDB | Neon | Supabase | PlanetScale | AlloyDB | ApsaraDB RDS | Aurora | AuroraDSQL | Chroma | ClickHouse | Cloud SQL | Databricks | Daytona | Doris | Druid | E2B | Elasticsearch | GaussDB | GoldenDB | Huawei Cloud RDS | MariaDB | Milvus | MongoDB | MySQL | OceanBase | OpenSearch | Percona | Pinecone | PingkaiDB | Pinot | PolarDB | PolarDB PG | PostgreSQL | Prisma Postgres | Qdrant | RDS | Redis | Redshift | SingleStore | Snowflake | Spanner | StarRocks | TDSQL | TDSQL PG | TDSQL-C | TencentDB | TimescaleDB | Turso AgentFS | Vercel Drives | Vespa | Vitess | Weaviate | pgvector |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `AI Agent Infrastructure` | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 20.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 20.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Competitive Comparisons` | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 4.80 | 0.00 | 0.00 | 8.18 | 0.00 | 0.00 | 0.00 | 2.50 | 0.00 | 0.00 | 0.00 | 2.22 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 34.74 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 9.60 | 0.00 | 6.67 | 0.00 | 0.00 | 4.44 | 0.00 | 0.00 | 0.00 | 8.18 | 0.00 | 0.00 | 0.00 | 0.00 | 2.22 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Deployment & Cloud` | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 80.00 | 0.00 | 0.00 | 0.00 | 80.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 30.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 10.00 | 0.00 | 0.00 | 10.00 | 0.00 | 0.00 | 0.00 | 0.00 | 30.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Enterprise & Compliance` | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 60.00 | 0.00 | 20.00 | 0.00 | 0.00 | 0.00 | 100.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 20.00 | 0.00 | 0.00 | 20.00 | 0.00 | 0.00 | 0.00 | 0.00 | 60.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Hybrid Search & RAG` | 0.00 | 33.33 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 14.55 | 0.00 | 0.00 | 0.00 | 0.00 | 40.00 | 3.64 | 10.91 | 0.00 | 14.55 | 0.00 | 3.64 | 0.00 | 0.00 | 0.00 | 0.00 | 21.82 | 0.00 | 3.64 | 0.00 | 0.00 | 0.00 | 3.64 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 3.64 | 21.82 |
+| `MySQL Scale & Migration` | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 60.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 30.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Scale & Architecture` | 3.64 | 10.00 | 3.64 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 36.36 | 0.00 | 0.00 | 20.00 | 0.00 | 40.00 | 0.00 | 7.27 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 12.73 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 9.09 | 0.00 | 0.00 | 21.82 | 0.00 | 15.00 | 0.00 | 40.00 | 21.82 | 7.27 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+
+### Citation Authority
+
+| Type | CockroachDB | TiDB | YugabyteDB | Neon | Supabase | PlanetScale | AlloyDB | ApsaraDB RDS | Aurora | AuroraDSQL | Chroma | ClickHouse | Cloud SQL | Databricks | Daytona | Doris | Druid | E2B | Elasticsearch | GaussDB | GoldenDB | Huawei Cloud RDS | MariaDB | Milvus | MongoDB | MySQL | OceanBase | OpenSearch | Percona | Pinecone | PingkaiDB | Pinot | PolarDB | PolarDB PG | PostgreSQL | Prisma Postgres | Qdrant | RDS | Redis | Redshift | SingleStore | Snowflake | Spanner | StarRocks | TDSQL | TDSQL PG | TDSQL-C | TencentDB | TimescaleDB | Turso AgentFS | Vercel Drives | Vespa | Vitess | Weaviate | pgvector |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `AI Agent Infrastructure` | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Competitive Comparisons` | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.78 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1.68 | 0.52 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Deployment & Cloud` | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 25.00 | 0.00 | 0.00 | 0.00 | 3.50 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 25.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Enterprise & Compliance` | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 7.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Hybrid Search & RAG` | 0.00 | 11.87 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 16.36 | 0.00 | 0.00 | 0.00 | 0.00 | 22.50 | 0.00 | 0.00 | 0.00 | 9.09 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 8.18 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 8.18 | 8.18 |
+| `MySQL Scale & Migration` | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Scale & Architecture` | 3.03 | 11.88 | 4.09 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 11.45 | 0.00 | 0.00 | 11.25 | 0.00 | 0.00 | 0.00 | 1.27 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 11.25 | 16.36 | 8.18 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+
+### Recommendation Rate
+
+| Type | CockroachDB | TiDB | YugabyteDB | Neon | Supabase | PlanetScale | AlloyDB | ApsaraDB RDS | Aurora | AuroraDSQL | Chroma | ClickHouse | Cloud SQL | Databricks | Daytona | Doris | Druid | E2B | Elasticsearch | GaussDB | GoldenDB | Huawei Cloud RDS | MariaDB | Milvus | MongoDB | MySQL | OceanBase | OpenSearch | Percona | Pinecone | PingkaiDB | Pinot | PolarDB | PolarDB PG | PostgreSQL | Prisma Postgres | Qdrant | RDS | Redis | Redshift | SingleStore | Snowflake | Spanner | StarRocks | TDSQL | TDSQL PG | TDSQL-C | TencentDB | TimescaleDB | Turso AgentFS | Vercel Drives | Vespa | Vitess | Weaviate | pgvector |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `AI Agent Infrastructure` | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | N/A | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Competitive Comparisons` | 0.00 | N/A | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 11.11 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Deployment & Cloud` | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 50.00 | 0.00 | 0.00 | 0.00 | 50.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Enterprise & Compliance` | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `Hybrid Search & RAG` | 0.00 | 33.33 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 20.00 | 0.00 | 0.00 | 0.00 | 0.00 | 50.00 | 20.00 | 20.00 | 0.00 | 20.00 | 0.00 | 20.00 | 0.00 | 0.00 | 0.00 | 0.00 | 20.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 20.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 40.00 |
+| `MySQL Scale & Migration` | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| `Scale & Architecture` | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 50.00 | 0.00 | 0.00 | 0.00 | 0.00 | 25.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 25.00 | 0.00 | 0.00 | 0.00 | 25.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+
+## Coverage
+
+| Target | Non-branded prompts | Branded prompts | Target-answer rows |
+| --- | ---: | ---: | ---: |
+| CockroachDB | 27 | 0 | 27 |
+| TiDB | 10 | 17 | 27 |
+| YugabyteDB | 27 | 0 | 27 |
+| Neon | 27 | 0 | 27 |
+| Supabase | 27 | 0 | 27 |
+| PlanetScale | 27 | 0 | 27 |
+| AlloyDB | 27 | 0 | 27 |
+| ApsaraDB RDS | 27 | 0 | 27 |
+| Aurora | 25 | 2 | 27 |
+| AuroraDSQL | 27 | 0 | 27 |
+| Chroma | 27 | 0 | 27 |
+| ClickHouse | 23 | 4 | 27 |
+| Cloud SQL | 25 | 2 | 27 |
+| Databricks | 23 | 4 | 27 |
+| Daytona | 27 | 0 | 27 |
+| Doris | 24 | 3 | 27 |
+| Druid | 27 | 0 | 27 |
+| E2B | 27 | 0 | 27 |
+| Elasticsearch | 27 | 0 | 27 |
+| GaussDB | 27 | 0 | 27 |
+| GoldenDB | 27 | 0 | 27 |
+| Huawei Cloud RDS | 27 | 0 | 27 |
+| MariaDB | 27 | 0 | 27 |
+| Milvus | 23 | 4 | 27 |
+| MongoDB | 27 | 0 | 27 |
+| MySQL | 22 | 5 | 27 |
+| OceanBase | 25 | 2 | 27 |
+| OpenSearch | 27 | 0 | 27 |
+| Percona | 27 | 0 | 27 |
+| Pinecone | 27 | 0 | 27 |
+| PingkaiDB | 27 | 0 | 27 |
+| Pinot | 27 | 0 | 27 |
+| PolarDB | 25 | 2 | 27 |
+| PolarDB PG | 27 | 0 | 27 |
+| PostgreSQL | 27 | 0 | 27 |
+| Prisma Postgres | 27 | 0 | 27 |
+| Qdrant | 27 | 0 | 27 |
+| RDS | 27 | 0 | 27 |
+| Redis | 27 | 0 | 27 |
+| Redshift | 23 | 4 | 27 |
+| SingleStore | 27 | 0 | 27 |
+| Snowflake | 23 | 4 | 27 |
+| Spanner | 27 | 0 | 27 |
+| StarRocks | 27 | 0 | 27 |
+| TDSQL | 27 | 0 | 27 |
+| TDSQL PG | 27 | 0 | 27 |
+| TDSQL-C | 27 | 0 | 27 |
+| TencentDB | 27 | 0 | 27 |
+| TimescaleDB | 27 | 0 | 27 |
+| Turso AgentFS | 27 | 0 | 27 |
+| Vercel Drives | 27 | 0 | 27 |
+| Vespa | 27 | 0 | 27 |
+| Vitess | 27 | 0 | 27 |
+| Weaviate | 27 | 0 | 27 |
+| pgvector | 27 | 0 | 27 |
+
+| Target | Visibility answers | Recommendation-eligible answers | Consideration-eligible answers |
+| --- | ---: | ---: | ---: |
+| CockroachDB | 27 | 24 | 27 |
+| TiDB | 10 | 10 | 10 |
+| YugabyteDB | 27 | 24 | 27 |
+| Neon | 27 | 24 | 27 |
+| Supabase | 27 | 24 | 27 |
+| PlanetScale | 27 | 24 | 27 |
+| AlloyDB | 27 | 24 | 27 |
+| ApsaraDB RDS | 27 | 24 | 27 |
+| Aurora | 25 | 23 | 25 |
+| AuroraDSQL | 27 | 24 | 27 |
+| Chroma | 27 | 24 | 27 |
+| ClickHouse | 23 | 21 | 23 |
+| Cloud SQL | 25 | 23 | 25 |
+| Databricks | 23 | 21 | 23 |
+| Daytona | 27 | 24 | 27 |
+| Doris | 24 | 21 | 24 |
+| Druid | 27 | 24 | 27 |
+| E2B | 27 | 24 | 27 |
+| Elasticsearch | 27 | 24 | 27 |
+| GaussDB | 27 | 24 | 27 |
+| GoldenDB | 27 | 24 | 27 |
+| Huawei Cloud RDS | 27 | 24 | 27 |
+| MariaDB | 27 | 24 | 27 |
+| Milvus | 23 | 20 | 23 |
+| MongoDB | 27 | 24 | 27 |
+| MySQL | 22 | 20 | 22 |
+| OceanBase | 25 | 23 | 25 |
+| OpenSearch | 27 | 24 | 27 |
+| Percona | 27 | 24 | 27 |
+| Pinecone | 27 | 24 | 27 |
+| PingkaiDB | 27 | 24 | 27 |
+| Pinot | 27 | 24 | 27 |
+| PolarDB | 25 | 23 | 25 |
+| PolarDB PG | 27 | 24 | 27 |
+| PostgreSQL | 27 | 24 | 27 |
+| Prisma Postgres | 27 | 24 | 27 |
+| Qdrant | 27 | 24 | 27 |
+| RDS | 27 | 24 | 27 |
+| Redis | 27 | 24 | 27 |
+| Redshift | 23 | 21 | 23 |
+| SingleStore | 27 | 24 | 27 |
+| Snowflake | 23 | 21 | 23 |
+| Spanner | 27 | 24 | 27 |
+| StarRocks | 27 | 24 | 27 |
+| TDSQL | 27 | 24 | 27 |
+| TDSQL PG | 27 | 24 | 27 |
+| TDSQL-C | 27 | 24 | 27 |
+| TencentDB | 27 | 24 | 27 |
+| TimescaleDB | 27 | 24 | 27 |
+| Turso AgentFS | 27 | 24 | 27 |
+| Vercel Drives | 27 | 24 | 27 |
+| Vespa | 27 | 24 | 27 |
+| Vitess | 27 | 24 | 27 |
+| Weaviate | 27 | 24 | 27 |
+| pgvector | 27 | 24 | 27 |
+
+### Visibility coverage warnings
+
+- AI Agent Infrastructure: 1 non-branded prompts for CockroachDB, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for CockroachDB, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for CockroachDB, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for CockroachDB, below the configured minimum of 3.
+- AI Agent Infrastructure: 0 non-branded prompts for TiDB, visibility KPIs are N/A by design.
+- Competitive Comparisons: 0 non-branded prompts for TiDB, visibility KPIs are N/A by design.
+- Deployment & Cloud: 2 non-branded prompts for TiDB, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for TiDB, below the configured minimum of 3.
+- MySQL Scale & Migration: 0 non-branded prompts for TiDB, visibility KPIs are N/A by design.
+- AI Agent Infrastructure: 1 non-branded prompts for YugabyteDB, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for YugabyteDB, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for YugabyteDB, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for YugabyteDB, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Neon, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Neon, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Neon, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Neon, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Supabase, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Supabase, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Supabase, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Supabase, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for PlanetScale, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for PlanetScale, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for PlanetScale, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for PlanetScale, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for AlloyDB, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for AlloyDB, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for AlloyDB, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for AlloyDB, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for ApsaraDB RDS, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for ApsaraDB RDS, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for ApsaraDB RDS, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for ApsaraDB RDS, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Aurora, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Aurora, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Aurora, below the configured minimum of 3.
+- MySQL Scale & Migration: 1 non-branded prompts for Aurora, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for AuroraDSQL, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for AuroraDSQL, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for AuroraDSQL, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for AuroraDSQL, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Chroma, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Chroma, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Chroma, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Chroma, below the configured minimum of 3.
+- AI Agent Infrastructure: 0 non-branded prompts for ClickHouse, visibility KPIs are N/A by design.
+- Deployment & Cloud: 2 non-branded prompts for ClickHouse, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for ClickHouse, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for ClickHouse, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Cloud SQL, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Cloud SQL, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Cloud SQL, below the configured minimum of 3.
+- MySQL Scale & Migration: 1 non-branded prompts for Cloud SQL, below the configured minimum of 3.
+- AI Agent Infrastructure: 0 non-branded prompts for Databricks, visibility KPIs are N/A by design.
+- Deployment & Cloud: 2 non-branded prompts for Databricks, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Databricks, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Databricks, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Daytona, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Daytona, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Daytona, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Daytona, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Doris, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Doris, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Doris, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Doris, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Druid, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Druid, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Druid, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Druid, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for E2B, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for E2B, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for E2B, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for E2B, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Elasticsearch, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Elasticsearch, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Elasticsearch, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Elasticsearch, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for GaussDB, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for GaussDB, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for GaussDB, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for GaussDB, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for GoldenDB, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for GoldenDB, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for GoldenDB, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for GoldenDB, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Huawei Cloud RDS, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Huawei Cloud RDS, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Huawei Cloud RDS, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Huawei Cloud RDS, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for MariaDB, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for MariaDB, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for MariaDB, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for MariaDB, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Milvus, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Milvus, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Milvus, below the configured minimum of 3.
+- Hybrid Search & RAG: 2 non-branded prompts for Milvus, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Milvus, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for MongoDB, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for MongoDB, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for MongoDB, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for MongoDB, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for MySQL, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for MySQL, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for MySQL, below the configured minimum of 3.
+- MySQL Scale & Migration: 1 non-branded prompts for MySQL, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for OceanBase, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for OceanBase, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for OceanBase, below the configured minimum of 3.
+- MySQL Scale & Migration: 1 non-branded prompts for OceanBase, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for OpenSearch, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for OpenSearch, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for OpenSearch, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for OpenSearch, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Percona, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Percona, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Percona, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Percona, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Pinecone, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Pinecone, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Pinecone, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Pinecone, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for PingkaiDB, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for PingkaiDB, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for PingkaiDB, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for PingkaiDB, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Pinot, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Pinot, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Pinot, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Pinot, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for PolarDB, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for PolarDB, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for PolarDB, below the configured minimum of 3.
+- MySQL Scale & Migration: 1 non-branded prompts for PolarDB, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for PolarDB PG, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for PolarDB PG, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for PolarDB PG, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for PolarDB PG, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for PostgreSQL, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for PostgreSQL, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for PostgreSQL, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for PostgreSQL, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Prisma Postgres, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Prisma Postgres, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Prisma Postgres, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Prisma Postgres, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Qdrant, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Qdrant, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Qdrant, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Qdrant, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for RDS, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for RDS, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for RDS, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for RDS, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Redis, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Redis, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Redis, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Redis, below the configured minimum of 3.
+- AI Agent Infrastructure: 0 non-branded prompts for Redshift, visibility KPIs are N/A by design.
+- Deployment & Cloud: 2 non-branded prompts for Redshift, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Redshift, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Redshift, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for SingleStore, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for SingleStore, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for SingleStore, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for SingleStore, below the configured minimum of 3.
+- AI Agent Infrastructure: 0 non-branded prompts for Snowflake, visibility KPIs are N/A by design.
+- Deployment & Cloud: 2 non-branded prompts for Snowflake, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Snowflake, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Snowflake, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Spanner, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Spanner, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Spanner, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Spanner, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for StarRocks, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for StarRocks, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for StarRocks, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for StarRocks, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for TDSQL, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for TDSQL, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for TDSQL, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for TDSQL, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for TDSQL PG, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for TDSQL PG, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for TDSQL PG, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for TDSQL PG, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for TDSQL-C, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for TDSQL-C, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for TDSQL-C, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for TDSQL-C, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for TencentDB, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for TencentDB, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for TencentDB, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for TencentDB, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for TimescaleDB, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for TimescaleDB, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for TimescaleDB, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for TimescaleDB, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Turso AgentFS, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Turso AgentFS, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Turso AgentFS, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Turso AgentFS, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Vercel Drives, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Vercel Drives, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Vercel Drives, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Vercel Drives, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Vespa, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Vespa, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Vespa, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Vespa, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Vitess, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Vitess, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Vitess, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Vitess, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for Weaviate, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for Weaviate, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for Weaviate, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for Weaviate, below the configured minimum of 3.
+- AI Agent Infrastructure: 1 non-branded prompts for pgvector, below the configured minimum of 3.
+- Deployment & Cloud: 2 non-branded prompts for pgvector, below the configured minimum of 3.
+- Enterprise & Compliance: 1 non-branded prompts for pgvector, below the configured minimum of 3.
+- MySQL Scale & Migration: 2 non-branded prompts for pgvector, below the configured minimum of 3.
+
+## Quality Signals
+
+- Average source authority shown below is target-specific in `target-kpi-summary.csv`.
+
+## Competitive
+
+### Aurora
+
+- Comparison answers: 1
+- Excluded pending prompt review: 0
+- Eligible answers without a detected winner: 1
+- Conditional / use-case split answers: 0
+- No clear winner answers: 1
+- Valid comparison answers (detected winners only): 0
+- Target win rate: N/A
+- Winner counts: {}
+
+### ClickHouse
+
+- Comparison answers: 3
+- Excluded pending prompt review: 0
+- Eligible answers without a detected winner: 3
+- Conditional / use-case split answers: 0
+- No clear winner answers: 3
+- Valid comparison answers (detected winners only): 0
+- Target win rate: N/A
+- Winner counts: {}
+
+### Cloud SQL
+
+- Comparison answers: 1
+- Excluded pending prompt review: 0
+- Eligible answers without a detected winner: 0
+- Conditional / use-case split answers: 0
+- No clear winner answers: 0
+- Valid comparison answers (detected winners only): 1
+- Target win rate: 0.00% (n = 1) — low sample
+- Winner counts: {'TiDB': 1}
+
+### Databricks
+
+- Comparison answers: 3
+- Excluded pending prompt review: 0
+- Eligible answers without a detected winner: 3
+- Conditional / use-case split answers: 0
+- No clear winner answers: 3
+- Valid comparison answers (detected winners only): 0
+- Target win rate: N/A
+- Winner counts: {}
+
+### Doris
+
+- Comparison answers: 3
+- Excluded pending prompt review: 0
+- Eligible answers without a detected winner: 3
+- Conditional / use-case split answers: 0
+- No clear winner answers: 3
+- Valid comparison answers (detected winners only): 0
+- Target win rate: N/A
+- Winner counts: {}
+
+### Milvus
+
+- Comparison answers: 3
+- Excluded pending prompt review: 0
+- Eligible answers without a detected winner: 3
+- Conditional / use-case split answers: 0
+- No clear winner answers: 3
+- Valid comparison answers (detected winners only): 0
+- Target win rate: N/A
+- Winner counts: {}
+
+### MySQL
+
+- Comparison answers: 4
+- Excluded pending prompt review: 0
+- Eligible answers without a detected winner: 3
+- Conditional / use-case split answers: 0
+- No clear winner answers: 3
+- Valid comparison answers (detected winners only): 1
+- Target win rate: 0.00% (n = 1) — low sample
+- Winner counts: {'TiDB': 1}
+
+### OceanBase
+
+- Comparison answers: 1
+- Excluded pending prompt review: 0
+- Eligible answers without a detected winner: 1
+- Conditional / use-case split answers: 0
+- No clear winner answers: 1
+- Valid comparison answers (detected winners only): 0
+- Target win rate: N/A
+- Winner counts: {}
+
+### PolarDB
+
+- Comparison answers: 1
+- Excluded pending prompt review: 0
+- Eligible answers without a detected winner: 1
+- Conditional / use-case split answers: 0
+- No clear winner answers: 1
+- Valid comparison answers (detected winners only): 0
+- Target win rate: N/A
+- Winner counts: {}
+
+### Redshift
+
+- Comparison answers: 3
+- Excluded pending prompt review: 0
+- Eligible answers without a detected winner: 3
+- Conditional / use-case split answers: 0
+- No clear winner answers: 3
+- Valid comparison answers (detected winners only): 0
+- Target win rate: N/A
+- Winner counts: {}
+
+### Snowflake
+
+- Comparison answers: 3
+- Excluded pending prompt review: 0
+- Eligible answers without a detected winner: 3
+- Conditional / use-case split answers: 0
+- No clear winner answers: 3
+- Valid comparison answers (detected winners only): 0
+- Target win rate: N/A
+- Winner counts: {}
+
+### TiDB
+
+- Comparison answers: 14
+- Excluded pending prompt review: 0
+- Eligible answers without a detected winner: 13
+- Conditional / use-case split answers: 0
+- No clear winner answers: 13
+- Valid comparison answers (detected winners only): 1
+- Target win rate: 100.00% (n = 1) — low sample
+- Winner counts: {'TiDB': 1}
+
+## Cost
+
+- Saved-answer usage estimate: $0.3189
+- Scope: Usage estimate for successful saved answers in this report's search mode. Not a billing ledger; excludes failed or overwritten attempts and may include answers collected previously.
+- Pricing version: 2026-12-09
+- Fact judge mode: off
+- Fact judge estimated cost: $0.0
+- Combined provider and judge cost: $0.3189
+- Judge cost covers this scoring invocation. Cache hits add no new judge calls; previous judge charges are not included. The combined figure is not lifetime project spend.
+
+- doubao-zh-on saved token cost: $0.29; saved web search cost: $0.0288.
+
+## Run Metadata
+
+- Prompt set hash (effective metadata): `9fb220060aa2436b55b7d911e56687fffb642ae96a0cbf751e8b4cfd3a848a6e`
+- Frozen source prompt hash: `9fb220060aa2436b55b7d911e56687fffb642ae96a0cbf751e8b4cfd3a848a6e`
+- Prompt metadata revision: `None`
+- Legacy facts version: `2026-07-30`
+- Semantic fact-base version: `None`
+- Source-authority version: `2026-09-25-path-aware`
+- Models config hash: `2217da6ea4a372b735588a3289fdf5a3781ad5ce54e5409d8562f43380a97a05`
+
+## Semantic Coverage Audit
+
+Decision coverage is not processing coverage. Comparison-only mappings can occur in any topic cluster. A legacy checked-fact count does not establish semantic eligibility.
+
+| Outcome | Branded answers | Explanation |
+| --- | ---: | --- |
+| disabled | 17 | Semantic judging was disabled for this answer. |
+
+Reconciled total: 17/17 branded answers. See `semantic-coverage-audit.csv` for exact prompt/provider IDs and pending fact IDs. Scored answers may still have pending review items. Existing accuracy and coverage denominators are unchanged.
+
+## Cited Domain Analysis
+
+Domains are ranked by the number of unique prompts for which they were cited. Open the [filterable cited-domain report](cited-domains.html) for answer-level evidence.
+
+| Domain | Type | Prompts | Cited answers | TiDB appeared | Recommended products |
+| --- | --- | ---: | ---: | ---: | --- |
+| docs.pingcap.com | PingCAP | 11 | 11 | 11 | TiDB (1) |
+| pingcap.com | PingCAP | 10 | 10 | 10 | TiDB (1) |
+| aws.amazon.com | Competitor | 7 | 7 | 6 | None |
+| cloud.google.com | Competitor | 7 | 7 | 3 | TiDB (1) |
+| doris.apache.org | Competitor | 4 | 4 | 3 | None |
+| help.aliyun.com | Competitor | 4 | 4 | 4 | None |
+| milvus.io | Competitor | 4 | 4 | 2 | None |
+| clickhouse.com | Competitor | 3 | 3 | 2 | None |
+| docs.aws.amazon.com | Competitor | 3 | 3 | 2 | None |
+| learn.microsoft.com | Other | 3 | 3 | 1 | None |
+
+Recommendations are observed in answers that cite the domain; this is an association, not proof of causation.

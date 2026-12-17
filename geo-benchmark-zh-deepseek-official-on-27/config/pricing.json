@@ -1,0 +1,101 @@
+{
+  "pricing_version": "2026-12-09",
+  "currency": "USD",
+  "notes": [
+    "Prices are editable planning defaults; always verify provider billing pages before a production run.",
+    "Per-token prices are per 1M tokens. Per-request prices are per request."
+  ],
+  "models": {
+    "gpt-5-mini": {
+      "input_per_1m": 0.25,
+      "output_per_1m": 2.0,
+      "request_fee": 0.0,
+      "web_search_fee": 0.01,
+      "source": "https://openai.com/index/introducing-gpt-5-for-developers/"
+    },
+    "gpt-4o-mini": {
+      "input_per_1m": 0.15,
+      "output_per_1m": 0.6,
+      "request_fee": 0.0,
+      "web_search_fee": 0.01,
+      "source": "https://developers.openai.com/api/docs/models/gpt-4o-mini"
+    },
+    "claude-sonnet-5": {
+      "input_per_1m": 2.0,
+      "output_per_1m": 10.0,
+      "request_fee": 0.0,
+      "web_search_fee": 0.01,
+      "source": "https://claude.com/pricing"
+    },
+    "gemini-3.5-flash-lite": {
+      "input_per_1m": 0.3,
+      "output_per_1m": 2.5,
+      "request_fee": 0.0,
+      "web_search_fee": 0.014,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    "sonar": {
+      "input_per_1m": 1.0,
+      "output_per_1m": 1.0,
+      "request_fee": 0.005,
+      "source": "https://docs.perplexity.ai/docs/getting-started/pricing"
+    },
+    "sonar-pro": {
+      "input_per_1m": 3.0,
+      "output_per_1m": 15.0,
+      "request_fee": 0.006,
+      "source": "https://docs.perplexity.ai/docs/getting-started/pricing"
+    },
+    "deepseek-flash": {
+      "input_per_1m": 0.3,
+      "output_per_1m": 1.2,
+      "request_fee": 0.0,
+      "web_search_fee": 0.0,
+      "source": "https://api-docs.deepseek.com/quick_start/pricing"
+    },
+    "deepseek-v4-pro": {
+      "input_per_1m": 1.32,
+      "output_per_1m": 3.96,
+      "request_fee": 0.0,
+      "web_search_fee": 0.0,
+      "source": "https://api-docs.deepseek.com/quick_start/pricing"
+    },
+    "deepseek-v4.1-flash-1017": {
+      "input_per_1m": 0.3,
+      "output_per_1m": 1.2,
+      "request_fee": 0.0,
+      "web_search_fee": 0.0,
+      "source": "https://www.alibabacloud.com/help/en/model-studio/deepseek-v4-1-flash",
+      "checked_on": "2026-12-09",
+      "note": "Singapore (International) peak rate, which our key uses. Off-peak (22:00-08:00 UTC+8) is half. Beijing peak is 0.283/1.131. No separate web search fee is listed."
+    },
+    "deepseek-v4.1-flash": {
+      "input_per_1m": null,
+      "output_per_1m": null,
+      "request_fee": 0.0,
+      "web_search_fee": 0.0,
+      "source": "Model Studio console, fill in before canonical runs"
+    },
+    "doubao-seed-2-1-pro-260915": {
+      "input_per_1m": 0.9009,
+      "output_per_1m": 4.5045,
+      "request_fee": 0.0,
+      "web_search_fee": 0.000601,
+      "native_currency": "CNY",
+      "fx_cny_per_usd": 6.66,
+      "native_input_per_1m": 6.0,
+      "native_output_per_1m": 30.0,
+      "native_web_search_fee": 0.004,
+      "source": "https://docs.volcengine.com/docs/82379/1544106",
+      "web_search_source": "https://ark.volcengine.com/region:cn-beijing/docs/online-content-plugin-pricing",
+      "checked_on": "2026-12-09",
+      "note": "Ark regular online inference, input tier 0-1024K. Search fee is the published public-web rate (4 RMB per 1,000 calls, first 20K a month free); the Doubao Search Custom rate is not published and may differ. USD converted at fx_cny_per_usd."
+    },
+    "mock-geo-buyer-v1": {
+      "input_per_1m": 0.0,
+      "output_per_1m": 0.0,
+      "request_fee": 0.0,
+      "source": "local mock provider"
+    }
+  }
+}

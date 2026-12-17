@@ -1,0 +1,185 @@
+domain,source_type,prompt_count,cited_answer_count,tidb_appeared_prompt_count,recommended_products,providers,brand_classes,groups,prompt_types,panels
+docs.pingcap.com,PingCAP,19,19,19,ClickHouse (1),deepseek-zh-on,branded; non_branded,accuracy; comparison; discovery,AI Agent Infrastructure; Competitive Comparisons; Hybrid Search & RAG; MySQL Scale & Migration; Scale & Architecture,stable
+pingcap.com,PingCAP,11,11,11,ClickHouse (1),deepseek-zh-on,branded; non_branded,accuracy; comparison; discovery,AI Agent Infrastructure; Competitive Comparisons; Hybrid Search & RAG; MySQL Scale & Migration; Scale & Architecture,stable
+blog.csdn.net,Other,9,9,6,ClickHouse (1),deepseek-zh-on,branded; non_branded,comparison; discovery,AI Agent Infrastructure; Competitive Comparisons; Hybrid Search & RAG; Scale & Architecture,stable
+zhuanlan.zhihu.com,Other,9,9,8,ClickHouse (1),deepseek-zh-on,branded; non_branded,accuracy; comparison; discovery,Competitive Comparisons; Hybrid Search & RAG; Scale & Architecture,stable
+alibabacloud.com,Competitor,8,8,4,,deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Deployment & Cloud; Hybrid Search & RAG; Scale & Architecture,stable
+aws.amazon.com,Competitor,8,8,4,ClickHouse (1),deepseek-zh-on,branded; non_branded,accuracy; comparison; discovery,Competitive Comparisons; Deployment & Cloud; Enterprise & Compliance; MySQL Scale & Migration; Scale & Architecture,stable
+docs.aws.amazon.com,Competitor,7,7,3,ClickHouse (1),deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Deployment & Cloud; Enterprise & Compliance; Scale & Architecture,stable
+github.com/pingcap,PingCAP,7,7,7,,deepseek-zh-on,branded,accuracy; comparison,Competitive Comparisons; Hybrid Search & RAG; MySQL Scale & Migration; Scale & Architecture,stable
+help.aliyun.com,Competitor,7,7,2,,deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Deployment & Cloud; Hybrid Search & RAG; Scale & Architecture,stable
+medium.com,Other,7,7,4,ClickHouse (1),deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Deployment & Cloud; Hybrid Search & RAG,stable
+my.oschina.net,Other,7,7,7,ClickHouse (1),deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Hybrid Search & RAG,stable
+clickhouse.com,Competitor,6,6,6,ClickHouse (1),deepseek-zh-on,branded; non_branded,accuracy; comparison; discovery,AI Agent Infrastructure; Competitive Comparisons; Hybrid Search & RAG; Scale & Architecture,stable
+cloud.google.com,Competitor,6,6,4,,deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Deployment & Cloud; Hybrid Search & RAG; Scale & Architecture,stable
+cloud.tencent.com,Other,6,6,4,,deepseek-zh-on,branded; non_branded,accuracy; comparison; discovery,Competitive Comparisons; Hybrid Search & RAG; MySQL Scale & Migration; Scale & Architecture,stable
+amazonaws.cn,Other,5,5,2,ClickHouse (1),deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Deployment & Cloud; Enterprise & Compliance,stable
+juejin.cn,Other,5,5,4,,deepseek-zh-on,branded; non_branded,accuracy; comparison; discovery,AI Agent Infrastructure; Competitive Comparisons; Scale & Architecture,stable
+reddit.com,Other,5,5,3,ClickHouse (1),deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Deployment & Cloud; Hybrid Search & RAG; Scale & Architecture,stable
+youtube.com,Other,5,5,2,,deepseek-zh-on,branded; non_branded,accuracy; discovery,Deployment & Cloud; Enterprise & Compliance; Hybrid Search & RAG; MySQL Scale & Migration,stable
+aliyun.com,Competitor,4,4,1,,deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Deployment & Cloud; Scale & Architecture,stable
+cloud.baidu.com,Other,4,4,3,,deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Scale & Architecture,stable
+dev.to,Other,4,4,2,,deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Deployment & Cloud; Hybrid Search & RAG,stable
+developer.aliyun.com,Other,4,4,2,,deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Deployment & Cloud; Hybrid Search & RAG,stable
+docs.cloud.google.com,Competitor,4,4,1,,deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Deployment & Cloud; Enterprise & Compliance; Scale & Architecture,stable
+milvus.io,Competitor,4,4,2,,deepseek-zh-on,branded; non_branded,comparison; discovery,Hybrid Search & RAG,stable
+pingcap.co.jp,PingCAP,4,4,4,ClickHouse (1),deepseek-zh-on,branded,accuracy; comparison,Competitive Comparisons; MySQL Scale & Migration; Scale & Architecture,stable
+bytebase.com,Other,3,3,3,,deepseek-zh-on,branded,accuracy; comparison,Competitive Comparisons; Scale & Architecture,stable
+datacamp.com,Other,3,3,0,,deepseek-zh-on,non_branded,discovery,Deployment & Cloud; Hybrid Search & RAG; Scale & Architecture,stable
+doris.apache.org,Competitor,3,3,3,,deepseek-zh-on,branded,comparison,Competitive Comparisons; Hybrid Search & RAG,stable
+learn.microsoft.com,Other,3,3,1,,deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Deployment & Cloud; Scale & Architecture,stable
+linkedin.com,Other,3,3,2,,deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Deployment & Cloud; Hybrid Search & RAG,stable
+oceanbase.com,Competitor,3,3,3,,deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Hybrid Search & RAG,stable
+openpolardb.com,Other,3,3,1,,deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Deployment & Cloud,stable
+repost.aws,Other,3,3,1,ClickHouse (1),deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Deployment & Cloud; Scale & Architecture,stable
+tigerdata.com,Other,3,3,3,,deepseek-zh-on,branded; non_branded,comparison; discovery,AI Agent Infrastructure; Hybrid Search & RAG,stable
+zilliz.com,Competitor,3,3,2,,deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Hybrid Search & RAG,stable
+zilliz.com.cn,Competitor,3,3,1,,deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Hybrid Search & RAG,stable
+azure.microsoft.com,Other,2,2,0,,deepseek-zh-on,non_branded,discovery,Enterprise & Compliance; Scale & Architecture,stable
+bigdataboutique.com,Other,2,2,1,,deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Hybrid Search & RAG,stable
+cnblogs.com,Other,2,2,2,,deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Hybrid Search & RAG,stable
+datapace.ai,Other,2,2,2,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+dawiso.com,Other,2,2,2,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+dbpro.app,Other,2,2,2,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+discuss.google.dev,Other,2,2,1,,deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Deployment & Cloud,stable
+docs.jdcloud.com,Other,2,2,2,ClickHouse (1),deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+docs.volcengine.com,Other,2,2,1,,deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Scale & Architecture,stable
+docs.zilliz.com,Competitor,2,2,1,,deepseek-zh-on,branded; non_branded,comparison; discovery,Hybrid Search & RAG,stable
+docs.zilliz.com.cn,Competitor,2,2,1,,deepseek-zh-on,branded; non_branded,comparison; discovery,Hybrid Search & RAG,stable
+en.oceanbase.com,Competitor,2,2,2,,deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Scale & Architecture,stable
+go-cloud.io,Other,2,2,2,ClickHouse (1),deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+ibm.com,Other,2,2,0,,deepseek-zh-on,non_branded,discovery,Enterprise & Compliance; Scale & Architecture,stable
+infoq.cn,Other,2,2,1,ClickHouse (1),deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Scale & Architecture,stable
+jusdb.com,Other,2,2,2,,deepseek-zh-on,branded,accuracy; comparison,Competitive Comparisons; MySQL Scale & Migration,stable
+leanopstech.com,Other,2,2,2,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+netapp.com,Other,2,2,1,,deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Enterprise & Compliance,stable
+redis.io,Competitor,2,2,1,,deepseek-zh-on,branded; non_branded,comparison; discovery,Hybrid Search & RAG,stable
+tencentcloud.com,Other,2,2,1,,deepseek-zh-on,branded; non_branded,comparison; discovery,Competitive Comparisons; Scale & Architecture,stable
+thinkingai.cn,Other,2,2,1,,deepseek-zh-on,branded; non_branded,comparison; discovery,AI Agent Infrastructure; Scale & Architecture,stable
+tidb.cloud,Other,2,2,2,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+tidbcloud.com,PingCAP,2,2,2,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+tinybird.co,Other,2,2,2,,deepseek-zh-on,branded,comparison,AI Agent Infrastructure; Competitive Comparisons,stable
+21cloudbox.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Enterprise & Compliance,stable
+51cto.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Hybrid Search & RAG,stable
+activepieces.com,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+aiapipk.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Hybrid Search & RAG,stable
+airbyte.com,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+aithinkerlab.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Hybrid Search & RAG,stable
+akalcloud.ai,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+amineamanzou.fr,Other,1,1,1,,deepseek-zh-on,branded,comparison,AI Agent Infrastructure,stable
+ask.oceanbase.com,Competitor,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+aws-experience.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Deployment & Cloud,stable
+beyondgta.com,Other,1,1,1,,deepseek-zh-on,branded,accuracy,Scale & Architecture,stable
+blog.nashtechglobal.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Deployment & Cloud,stable
+blog.vespa.ai,Competitor,1,1,0,,deepseek-zh-on,non_branded,discovery,Hybrid Search & RAG,stable
+blogs.oracle.com,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+bookstack.cn,Other,1,1,1,,deepseek-zh-on,branded,accuracy,MySQL Scale & Migration,stable
+cadence.withremote.ai,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Hybrid Search & RAG,stable
+cdn.amazon.science,Other,1,1,1,ClickHouse (1),deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+clickhouse.ac.cn,Other,1,1,1,ClickHouse (1),deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+cloud.webeye.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Scale & Architecture,stable
+cloudburn.io,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+cloudchipr.com,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+cloudflare.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Enterprise & Compliance,stable
+cloudzero.com,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+crimsonumbrella.com,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+crunchydata.com,Other,1,1,1,,deepseek-zh-on,non_branded,discovery,Hybrid Search & RAG,stable
+csdn.net,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Scale & Architecture,stable
+ctyun.cn,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+d1.awsstatic.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Deployment & Cloud,stable
+databricks.com,Competitor,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+datapao.com,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+datastorage.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Hybrid Search & RAG,stable
+datastudios.org,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+developer.cloud.tencent.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Deployment & Cloud,stable
+docs.azure.cn,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Deployment & Cloud,stable
+docs.selectdb.com,Competitor,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+docs.snowflake.cn,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Scale & Architecture,stable
+docs.snowflake.com,Competitor,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+docs.ucloud.cn,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+docs.umbrellacost.io,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+doit.com,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+elastic.co,Competitor,1,1,1,,deepseek-zh-on,branded,comparison,Hybrid Search & RAG,stable
+eon.io,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+fanruan.com,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+fde.academy,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+firecrawl.dev,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Hybrid Search & RAG,stable
+flexera.com,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+gcpstudyhub.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Deployment & Cloud,stable
+gist.github.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Deployment & Cloud,stable
+gitee.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Scale & Architecture,stable
+github.com/apache,Other,1,1,1,,deepseek-zh-on,branded,comparison,Hybrid Search & RAG,stable
+github.com/azure,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Deployment & Cloud,stable
+github.com/citusdata,Other,1,1,1,,deepseek-zh-on,non_branded,discovery,Scale & Architecture,stable
+github.com/fuenz943,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+github.com/joshleecreates,Other,1,1,1,,deepseek-zh-on,branded,comparison,AI Agent Infrastructure,stable
+github.com/milvus-io,Competitor,1,1,0,,deepseek-zh-on,non_branded,discovery,Hybrid Search & RAG,stable
+github.com/orgs,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+github.com/pgvector,Competitor,1,1,1,,deepseek-zh-on,non_branded,discovery,Hybrid Search & RAG,stable
+github.com/zilliztech,Other,1,1,1,,deepseek-zh-on,branded,comparison,Hybrid Search & RAG,stable
+google.com,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+greptime.cn,Other,1,1,1,ClickHouse (1),deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+heimdalldata.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Deployment & Cloud,stable
+help.adjust.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Enterprise & Compliance,stable
+hikmahtechnologies.com,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+hpe.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Scale & Architecture,stable
+huiyelaw.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Enterprise & Compliance,stable
+hypequery.com,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+improvado.io,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+it-consultis.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Enterprise & Compliance,stable
+itinycheng.github.io,Other,1,1,1,,deepseek-zh-on,branded,accuracy,Scale & Architecture,stable
+javaguide.cn,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Scale & Architecture,stable
+jkatz05.com,Other,1,1,1,,deepseek-zh-on,non_branded,discovery,Hybrid Search & RAG,stable
+kaiyan.net,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Hybrid Search & RAG,stable
+kelvinbz.medium.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Deployment & Cloud,stable
+labs.tidb.io,PingCAP,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+learnixo.io,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Hybrid Search & RAG,stable
+m.36kr.com,Other,1,1,1,ClickHouse (1),deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+mafiree.com,Other,1,1,1,,deepseek-zh-on,branded,accuracy,MySQL Scale & Migration,stable
+martinliu.cn,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Enterprise & Compliance,stable
+mongodb.com,Competitor,1,1,0,,deepseek-zh-on,non_branded,discovery,Enterprise & Compliance,stable
+morfless.com,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+mydbops.com,Other,1,1,1,,deepseek-zh-on,branded,accuracy,MySQL Scale & Migration,stable
+netdata.cloud,Other,1,1,1,,deepseek-zh-on,branded,comparison,AI Agent Infrastructure,stable
+oceanbase.csdn.net,Other,1,1,1,,deepseek-zh-on,non_branded,discovery,Hybrid Search & RAG,stable
+oneuptime.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Deployment & Cloud,stable
+open.oceanbase.com,Competitor,1,1,1,,deepseek-zh-on,non_branded,discovery,Hybrid Search & RAG,stable
+openobserve.ai,Other,1,1,1,,deepseek-zh-on,branded,comparison,AI Agent Infrastructure,stable
+opsima.ai,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+oreilly.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Deployment & Cloud,stable
+otoko.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Scale & Architecture,stable
+owox.com,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+pages.awscloud.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Deployment & Cloud,stable
+parseable.com,Other,1,1,1,,deepseek-zh-on,branded,comparison,AI Agent Infrastructure,stable
+percona.com,Competitor,1,1,1,,deepseek-zh-on,branded,accuracy,Scale & Architecture,stable
+phoenixdata.ai,Other,1,1,1,ClickHouse (1),deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+polardbx.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Deployment & Cloud,stable
+prachub.com,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+pwccn.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Enterprise & Compliance,stable
+qcon.infoq.cn,Other,1,1,1,ClickHouse (1),deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+rfp.wiki,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+rsm.global,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Enterprise & Compliance,stable
+rudderstack.com,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+secrss.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Enterprise & Compliance,stable
+securityboulevard.com,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+seemoredata.io,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+selectdb.com,Competitor,1,1,1,,deepseek-zh-on,branded,comparison,Hybrid Search & RAG,stable
+serenedb.com,Other,1,1,1,,deepseek-zh-on,non_branded,discovery,Hybrid Search & RAG,stable
+smartbridge.com,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+snowflake.com,Competitor,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+srvrlss.io,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+stackoverflow.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Deployment & Cloud,stable
+strongduanmu.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Scale & Architecture,stable
+support.huaweicloud.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Scale & Architecture,stable
+techcommunity.microsoft.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Deployment & Cloud,stable
+thedbadmin.com,Other,1,1,1,,deepseek-zh-on,branded,accuracy,MySQL Scale & Migration,stable
+trustradius.com,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+unstructured.io,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Hybrid Search & RAG,stable
+vantage.sh,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+velodb.io,Competitor,1,1,1,,deepseek-zh-on,branded,comparison,Hybrid Search & RAG,stable
+volcengine.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Deployment & Cloud,stable
+wring.co,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+xerj.org,Other,1,1,1,,deepseek-zh-on,branded,comparison,Hybrid Search & RAG,stable
+yangyitao.com,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Hybrid Search & RAG,stable
+zop.dev,Other,1,1,1,,deepseek-zh-on,branded,comparison,Competitive Comparisons,stable
+zte.com.cn,Other,1,1,0,,deepseek-zh-on,non_branded,discovery,Enterprise & Compliance,stable
