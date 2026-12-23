@@ -1,0 +1,8 @@
+segment,prompt_count,answer_count,mention_rate,prominence_score,answer_share,consideration_rate,consideration_coverage,consideration_answer_count,citation_authority,qualified_recommendation_rate,negative_recommendation_rate
+agentinfra,1,1,0.0,0.0,0.0,0.0,1.0,1,0.0,0.0,0.0
+compcomp,11,11,0.0,0.0,0.0,0.0,1.0,11,0.0,0.0,0.0
+deploycloud,2,2,0.0,0.0,0.0,0.0,1.0,2,0.0,0.0,0.0
+entcomp,1,1,0.0,0.0,0.0,0.0,1.0,1,0.0,0.0,0.0
+hybridrag,5,5,40.0,21.82,21.82,0.0,1.0,5,8.18,40.0,0.0
+mysqlscale,2,2,0.0,0.0,0.0,0.0,1.0,2,0.0,,
+scalearch,5,5,0.0,0.0,0.0,0.0,1.0,5,0.0,0.0,0.0

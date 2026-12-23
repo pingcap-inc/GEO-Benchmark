@@ -1,0 +1,2 @@
+segment,prompt_count,answer_count,mention_rate,prominence_score,answer_share,consideration_rate,consideration_coverage,consideration_answer_count,citation_authority,qualified_recommendation_rate,negative_recommendation_rate
+deepseek-official-zh-on,23,27,4.35,2.26,2.26,3.77,1.0,23,0.0,5.0,0.0

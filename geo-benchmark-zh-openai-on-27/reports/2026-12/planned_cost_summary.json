@@ -1,0 +1,41 @@
+{
+  "mode": "planned",
+  "runs_per_prompt": 1,
+  "prompt_count": 22,
+  "assumed_output_tokens": null,
+  "web_search_mode": "on",
+  "total_estimated_cost_usd": 0.3124,
+  "pricing_complete": true,
+  "scope": "Selected prompts and providers, assuming fresh collection; excludes fact judging, retries and fallback. Not an incremental bill for rerunning cached answers.",
+  "assumptions": "Input tokens are approximated from prompt text. Output tokens and searches per answer use previous saved usage when available, otherwise provider config; explicit output-token overrides take precedence.",
+  "providers": [
+    {
+      "provider": "openai",
+      "model": "gpt-5.4-mini",
+      "requests": 22,
+      "input_tokens": 1844,
+      "output_tokens": 10446,
+      "assumed_output_tokens_per_answer": 474.8,
+      "assumed_output_tokens_source": "previous cost_summary.json",
+      "input_rate_per_1m": 0.75,
+      "output_rate_per_1m": 4.5,
+      "request_fee": 0.0,
+      "web_search_mode": "on",
+      "web_search_requests": 26.4,
+      "searches_per_answer": 1.2,
+      "searches_per_answer_source": "previous cost_summary.json",
+      "web_search_fee": 0.01,
+      "input_cost_usd": 0.0014,
+      "output_cost_usd": 0.047,
+      "token_cost_usd": 0.0484,
+      "request_cost_usd": 0.0,
+      "web_search_cost_usd": 0.264,
+      "estimated_cost_usd": 0.3124,
+      "pricing_known": true,
+      "pricing_source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini",
+      "pricing_checked_on": "2026-12-16",
+      "pricing_stale": false
+    }
+  ],
+  "pricing_version": "2026-12-09"
+}
